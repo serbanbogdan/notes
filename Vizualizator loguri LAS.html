@@ -447,11 +447,16 @@ table.etable.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
 #toolbar.c3 .lg{display:none} #toolbar.c3 .sh{display:inline} #toolbar.c3 .sb.clb .lbl{display:none}
 #toolbar.c4 .afl{display:none} #toolbar.c4 #scaleRange{width:50px} #toolbar.c4 #tplSel{max-width:118px} #toolbar.c4 #flatSel{max-width:96px} #toolbar.c4 #gotoIn{width:58px !important}
 #toolbar.c5{gap:5px} #toolbar.c5 #scaleRange{display:none} #toolbar.c5 .grp>span{display:none} #toolbar.c5 .grp:first-child>span:first-child{display:inline} #toolbar.c5 #scaleIn{width:58px !important}
+/* v23: litolog */
+.lt-leg{margin-top:6px}
+.lt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 10px;margin:4px 0 10px;font-size:12px}
+.tvd-note{font-size:12px;color:#203d88;min-height:17px;margin-top:5px}
+.tvd-note.bad{color:#c62828;font-weight:bold}
 </style>
 </head>
 <body>
 <header id="topbar">
-  <div class="brand">Vizualizator loguri LAS<small>ROMGAZ · Serviciul Geologic · v22.0</small></div>
+  <div class="brand">Vizualizator loguri LAS<small>ROMGAZ · Serviciul Geologic · v23.0</small></div>
   <div class="menu" id="mFile"><button class="tb" type="button">Fișier ▾</button><div class="items">
     <button type="button" data-act="new">Proiect nou</button>
     <button type="button" data-act="open">Deschide proiect… <kbd>Ctrl+O</kbd></button>
@@ -487,6 +492,8 @@ table.etable.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
     <button type="button" data-act="tops" data-need="well">Topuri / markeri…</button>
     <button type="button" data-act="topsheet" data-need="well">▦ Tabel topuri (MD / TVD / TVDSS)…</button>
     <button type="button" data-act="paper" data-need="well">📜 Paper log (diagrafie scanată de pe hârtie)…</button>
+    <button type="button" data-act="lithoimp" data-need="well">▤ Litolog: încarcă procentele din Excel…</button>
+    <button type="button" data-act="litho" data-need="well">▤ Litolog: simboluri accesorii, legendă…</button>
     <button type="button" data-act="zones" data-need="well">Zone / complexe…</button>
     <button type="button" data-act="salinity" data-need="well">RAS: salinitate și parametri deduși…</button>
     <button type="button" data-act="spnorm" data-need="well">1. Normalizare SP (gaură liberă)…</button>
@@ -517,7 +524,7 @@ table.etable.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
 </header>
 <div id="toolbar">
   <div class="grp"><span>Scară 1:</span><input id="scaleIn" type="number" min="10" max="10000" step="10"><button class="sb" type="button" data-act="zin" title="Mai multe detalii (tasta +)">+</button><span class="rl">1:10</span><input id="scaleRange" type="range" min="0" max="25" step="1"><span class="rl">1:10.000</span><button class="sb" type="button" data-act="zout" title="Mai puține detalii (tasta −)">−</button><button class="sb" type="button" data-act="fit" title="Toată sonda în fereastră">Tot</button></div>
-  <div class="grp"><button class="sb spb" type="button" data-act="spnorm" data-need="well" title="Pasul 1 — normalizează SP din gaură liberă (linia nisipurilor → 10, linia argilelor → 90, implicit; limitele se aleg) — fereastră cu pașii, variante și alegerea variantei finale; doar la cerere">SP<sub>N</sub> normalizare…</button><button class="sb swb" type="button" data-act="swcalc" data-need="well" title="Pasul 2 — calculează saturația în apă din SP normalizat (sau SP original), M03A2B și B03A2M (metoda raportului) și o afișează pe o trasă separată, umplută (apă / hidrocarburi), lângă rezistivități — doar la cerere">S<sub>w</sub> din SP + rez.…</button><button class="sb clb" type="button" data-act="calc" data-need="well" title="Calculator de loguri, ca în Petrel: NUME = expresie — creează loguri noi sau modifică logurile existente (originalul se păstrează); fiecare funcție și operator are explicația lui">ƒx<span class="lbl"> Calculator…</span></button><button class="sb splb" id="bSplice" type="button" data-act="splice" data-need="well" title="🔗 Lipire loguri: lipește fișierele LAS ale sondei, date pe bucăți (intervale de adâncime diferite), într-un singur log — cu potrivirea valorilor (Δ, k) și potrivire automată">🔗</button><button class="sb" type="button" data-act="stats" data-need="well" title="📊 Statistici și grafice: min, max, medie, abatere standard, percentile, histogramă, crossplot — pentru logurile sondei (și pe interval: clic dreapta după selectarea unui interval)">📊</button><button class="sb ghb" id="bGhost" type="button" data-act="ghost" data-need="well" title="👻 Ghost curve (ca în Petrel): când e activ, trageți vertical pe o curbă ca să copiați o bucată din ea, apoi mutați-o liber cu drag &amp; drop — sus / jos, stânga / dreapta, peste altă trasă sau sondă — pentru corelare (Shift = doar vertical; clic dreapta pe fantomă = opțiuni; Esc sau încă un clic = ieșire, fantomele se ascund)">👻</button><button class="sb icb" type="button" id="bFills" data-act="fills" data-need="well" title="Editează umplerile (margine ↔ log, log ↔ log)…">🎨</button><button class="sb icb" type="button" id="bTracks" data-act="dndcurves" data-need="well" title="Trase și curbe: adaugă o trasă, redenumește, mută sau dublează curbe…">▥⁺</button><button class="sb icb vlb" type="button" id="bVline" data-act="vline" title="Linia verticală a cursorului, pe toată înălțimea logului — activă / dezactivată (tasta V)">│↕</button></div>
+  <div class="grp"><button class="sb spb" type="button" data-act="spnorm" data-need="well" title="Pasul 1 — normalizează SP din gaură liberă (linia nisipurilor → 10, linia argilelor → 90, implicit; limitele se aleg) — fereastră cu pașii, variante și alegerea variantei finale; doar la cerere">SP<sub>N</sub> normalizare…</button><button class="sb swb" type="button" data-act="swcalc" data-need="well" title="Pasul 2 — calculează saturația în apă din SP normalizat (sau SP original), M03A2B și B03A2M (metoda raportului) și o afișează pe o trasă separată, umplută (apă / hidrocarburi), lângă rezistivități — doar la cerere">S<sub>w</sub> din SP + rez.…</button><button class="sb clb" type="button" data-act="calc" data-need="well" title="Calculator de loguri, ca în Petrel: NUME = expresie — creează loguri noi sau modifică logurile existente (originalul se păstrează); fiecare funcție și operator are explicația lui">ƒx<span class="lbl"> Calculator…</span></button><button class="sb splb" id="bSplice" type="button" data-act="splice" data-need="well" title="🔗 Lipire loguri: lipește fișierele LAS ale sondei, date pe bucăți (intervale de adâncime diferite), într-un singur log — cu potrivirea valorilor (Δ, k) și potrivire automată">🔗</button><button class="sb" type="button" data-act="stats" data-need="well" title="📊 Statistici și grafice: min, max, medie, abatere standard, percentile, histogramă, crossplot — pentru logurile sondei (și pe interval: clic dreapta după selectarea unui interval)">📊</button><button class="sb ghb" id="bGhost" type="button" data-act="ghost" data-need="well" title="👻 Ghost curve (ca în Petrel): când e activ, trageți vertical pe o curbă ca să copiați o bucată din ea, apoi mutați-o liber cu drag &amp; drop — sus / jos, stânga / dreapta, peste altă trasă sau sondă — pentru corelare (Shift = doar vertical; clic dreapta pe fantomă = opțiuni; Esc sau încă un clic = ieșire, fantomele se ascund)">👻</button><button class="sb icb" type="button" id="bFills" data-act="fills" data-need="well" title="Editează umplerile (margine ↔ log, log ↔ log)…">🎨</button><button class="sb icb" type="button" id="bTracks" data-act="dndcurves" data-need="well" title="Trase și curbe: adaugă o trasă, redenumește, mută sau dublează curbe…">▥⁺</button><button class="sb icb" type="button" id="bLitho" data-act="litho" data-need="well" title="Litolog (cuttings): încarcă procentele din Excel, simboluri accesorii, legendă…">▤</button><button class="sb icb vlb" type="button" id="bVline" data-act="vline" title="Linia verticală a cursorului, pe toată înălțimea logului — activă / dezactivată (tasta V)">│↕</button></div>
   <div class="grp"><span class="afl">Afișare</span><select id="tplSel" title="Șablonul de afișare al sondei: Standard (SP, M03A2B, B03A2M), RAS sau carotaj modern (laterolog, neutron–densitate, sonic — ca diagramele Weatherford)"><option value="std">Standard (gaură liberă)</option><option value="ras">RAS (gaură tubată)</option><option value="mod">Modern: compozit RES + NUC + SON</option><option value="mres">Modern: rezistivitate (RES)</option><option value="mnuc">Modern: neutron – densitate (NUC)</option><option value="mson">Modern: sonic (SON)</option></select></div>
   <div class="grp"><span class="lg">Axa verticală</span><span class="sh">Axa</span><select id="axisSel" title="Adâncimea principală (axa verticală) — se alege și din antetul trasei Adâncime"><option value="MD">MD</option><option value="TVD">TVD</option><option value="TVDSS">TVDSS</option></select></div>
   <div class="grp"><span>Flatten</span><select id="flatSel" title="Aliniere a sondelor: pe MD, TVD, TVDSS (aceeași adâncime la aceeași înălțime) sau pe un top de formațiune cu același nume în sonde"></select></div>
@@ -955,7 +962,7 @@ function markDirty(){ S.dirty = true; updateTitle(); undoSchedule(); }
 function newWell(name){
   return { id: uid(), name: name || 'Sondă nouă',
     info: {field:'', location:'', company:'', date:'', x:'', y:'', elevSol:null, dfm:null, mr:null, td:null, uwi:'', notes:''},
-    datasets: [], otherStyles: {}, dev: null, casing: [], equip: [], perfs: [], comments: [], tops: [], zones: [], template: 'std', view: {top:null}, offCurves: {}, offWell: {}, trkMap: {}, discMap: {}, trkDup: {}, paper: [], paperCols: {}, show: false };
+    datasets: [], otherStyles: {}, dev: null, casing: [], equip: [], perfs: [], comments: [], tops: [], zones: [], template: 'std', view: {top:null}, offCurves: {}, offWell: {}, trkMap: {}, discMap: {}, trkDup: {}, paper: [], paperCols: {}, litho: null, lithoCol: null, show: false };
 }
 let VER_SEQ = 0;   // contor global: după Undo sondele refăcute primesc versiuni noi (cache-urile de axă nu se confundă)
 function invalidate(w){ if (!w) return; delete w._traj; w._ranges = {}; w._ver = ++VER_SEQ; }
@@ -2037,6 +2044,7 @@ function wellRange(w){
   w.perfs.forEach(p => ann.push(p.top, p.bot)); w.comments.forEach(c => ann.push(c.md, c.base));
   w.tops.forEach(t => ann.push(t.md)); (w.zones || []).forEach(z => ann.push(z.top, z.base)); ann.push(w.info.td);
   (w.paper || []).forEach(p => ann.push(p.top, p.base));
+  if (w.litho) ann.push(w.litho.base[0], w.litho.base[w.litho.base.length - 1], w.litho.start);
   for (const v of ann) if (isNum(v)){ lo = Math.min(lo, v); hi = Math.max(hi, v); }
   if (!isFinite(lo)){ lo = 0; hi = 1000; }
   if (hi - lo < 10) hi = lo + 10;
@@ -2099,6 +2107,10 @@ function addExtraTracks(w, L){
     else if (col.pos === 'last' || after < 0) L.push(item);
     else L.splice(++after, 0, item);
   }
+  if (w.litho && lithoColOf(w).visible){   // v23: litologul, imediat lângă Adâncime
+    const col = lithoColOf(w), item = {id:col.id, def:col, x:0, w:col.width}, d = L.findIndex(t => tkind(t.def) === 'depth');
+    if (col.pos === 'first') L.unshift(item); else if (col.pos === 'last' || d < 0) L.push(item); else L.splice(d + 1, 0, item);
+  }
   let x = 0; for (const t of L){ t.x = x; x += t.w; }
   return x;
 }
@@ -2110,6 +2122,7 @@ function trackHdrH(w, t){
   if (k === 'depth') return 26 + 24 * trackEntries(w, t.def).length + 46;
   if (k === 'well') return 26 + WELL_ROW * Math.max(1, wellEls(w).length) + 6;
   if (k === 'paper') return paperHdrH(w, t);
+  if (k === 'litho') return lithoHdrH(w);
   return 0;
 }
 function headerHeight(w, L){
@@ -2712,6 +2725,7 @@ function drawHeader(ctx, w, L, H, mode, nat, scr){
       ctx.fillStyle = '#6a7591'; ctx.font = '11px ' + FONT; ctx.fillText('1:' + fmt(S.scale, 0), t.x + t.w / 2, nat - 9);
     } else if (k === 'well') drawWellLegend(ctx, w, t);
     else if (k === 'paper') drawPaperHeader(ctx, w, t);
+    else if (k === 'litho') drawLithoHeader(ctx, w, t);
     ctx.restore();
     // curbe ascunse de limita de înălțime: „▴ +N” (deasupra) și „▾ +N” (dedesubt); rotița mausului pe antet derulează
     if (cut){
@@ -2833,6 +2847,7 @@ function drawBody(ctx, w, L, axTop, H, mode, collect){
     }
   }
   for (const t of L.tracks) if (tkind(t.def) === 'paper') drawPaperTrack(ctx, w, t, axTop, H, mode);
+    else if (tkind(t.def) === 'litho') drawLithoTrack(ctx, w, t, axTop, H, mode);
   const depthT = L.tracks.find(t => tkind(t.def) === 'depth'), wellT = L.tracks.find(t => tkind(t.def) === 'well'), zoneT = L.tracks.find(t => tkind(t.def) === 'zones');
   if (depthT) drawDepthTrack(ctx, w, depthT, ents[depthT.id] || [], axTop, axBot, ppm, mode, g, H);
   if (zoneT) drawZoneTrack(ctx, w, zoneT, yOf, H, hits);
@@ -3319,6 +3334,8 @@ function updateStatus(){
   const parts = [`<b>MD</b> ${fmt(md, 2)} m`];
   const T = trajOf(w);
   if (T && isNum(md)){ const tvd = mdToTvd(T, md); parts.push(`<b>TVD</b> ${fmt(tvd, 2)}`); const mr = mrOf(w); if (isNum(mr)) parts.push(`<b>TVDSS</b> ${fmt(dispSS(tvd - mr), 2)}`); }
+  const lt = lithoText(w, md), under = V.mouse ? trackAt(p, V.mouse.x + $('#scroller').scrollLeft) : null;
+  if (lt && under && tkind(under.def) === 'litho'){ $('#stRead').innerHTML = (nS > 1 ? `<b>${esc(w.name)}</b> · ` : '') + parts.concat(lt).join(' &nbsp;·&nbsp; '); return; }
   const seen = new Set();
   for (const t of p.L.tracks){ const k = tkind(t.def); if (k !== 'curves' && k !== 'depth') continue; for (const e of trackEntries(w, t.def)){
     const sk = e.role === 'OTHER' ? e.key + '|' + e.src : e.role + '|' + e.src; if (seen.has(sk)) continue; seen.add(sk);
@@ -3327,6 +3344,7 @@ function updateStatus(){
   } }
   const zn = (w.zones || []).find(z => isNum(z.top) && isNum(z.base) && md >= z.top && md <= z.base);
   if (zn) parts.push(`<b>Zona</b> ${esc(zn.name || '')}`);
+  if (lt) parts.push(lt);
   $('#stRead').innerHTML = (V.ghostMode ? '<b style="color:#6b3fa0">👻</b> ' : '') + (nS > 1 ? `<b>${esc(w.name)}</b> · ` : '') + parts.join(' &nbsp;·&nbsp; ');
 }
 function hitTest(x, y){
@@ -3404,7 +3422,7 @@ function nearBoundary(cx){ for (const p of V.panels) for (const t of p.L.tracks)
 function startResize(nb, clientX){ V.resize = {id:nb.t.id, def:nb.t.def, x0:clientX, w0:nb.t.w, w:nb.p.w}; document.body.style.cursor = 'col-resize'; }
 window.addEventListener('mousemove', e => {
   if (!V.resize) return;
-  const def = activeTracks(V.resize.w).find(t => t.id === V.resize.id) || (tkind(V.resize.def) === 'paper' ? V.resize.def : null); if (!def) return;
+  const def = activeTracks(V.resize.w).find(t => t.id === V.resize.id) || (['paper', 'litho'].includes(tkind(V.resize.def)) ? V.resize.def : null); if (!def) return;
   def.width = clamp(Math.round(V.resize.w0 + e.clientX - V.resize.x0), tkind(def) === 'depth' ? 50 : 40, 1200);
   updateGeometry(); render();
 });
@@ -3466,6 +3484,7 @@ function initMouse(){
     const k = tkind(t.def);
     if (k === 'well'){ const els = wellEls(p.w), i = Math.round((y - 31) / WELL_ROW); return (i >= 0 && i < els.length && Math.abs(y - 31 - i * WELL_ROW) <= WELL_ROW / 2) ? {wel:els[i], p, w:p.w} : null; }
     if (k === 'paper') return {paper:t.def, p, w:p.w};
+    if (k === 'litho') return {litho:t.def, p, w:p.w};
     if (k !== 'curves' && k !== 'depth') return null;
     const i = Math.floor((y - 23) / 24), ents = trackEntries(p.w, t.def);
     if (y >= 23 && i >= 0 && i < ents.length) return {w:p.w, d:t.def, e:ents[i], p};
@@ -3479,13 +3498,14 @@ function initMouse(){
     hdr.title = !hit ? '' : hit.grip ? 'Trageți în sus / jos: antet mai mic / mai mare (curbele care nu mai încap se văd derulând cu rotița mausului pe antet) · dublu-clic: antet complet ↔ compact'
       : hit.strip === 'hide' ? 'Scoate sonda ' + hit.w.name + ' din secțiune (rămâne în proiect; o reafișați din panoul „Sonde”)'
       : hit.strip ? 'Clic: sonda activă · dublu-clic: Info sondă și curbe' : hit.depth ? 'Clic: alegeți adâncimea principală (implicită) și a doua coloană'
+      : hit.litho ? 'Litolog (cuttings) · dublu-clic: simboluri accesorii, lățime, legendă'
       : hit.paper ? 'Paper log · dublu-clic: reglare (top, bază, ancore)'
       : hit.wel ? (wellOff(hit.w, hit.wel.k) ? 'Clic: afișează ' : 'Clic: ascunde ') + hit.wel.l + ' · Ctrl + clic: doar acest element · Shift + clic: în toate sondele afișate'
       : (hit.e.off ? 'Clic: afișează ' : 'Clic: ascunde ') + hit.e.label + ' · Ctrl + clic: doar această curbă pe trasă (încă o dată: toate) · Shift + clic: în toate sondele afișate · clic dreapta: deplasare în adâncime · dublu-clic: setări';
   });
   hdr.addEventListener('click', e => {
     const pos = evPos(e, hdr); if ((pos.y < NAME_H + V.trkH && nearBoundary(cxOf(pos))) || e.detail > 1){ clearTimeout(hdrTmr); return; }
-    const hit = hdrHit(pos); if (!hit || hit.grip) return; if (hit.paper){ setActive(hit.w); return; } const solo = e.ctrlKey || e.metaKey, all = e.shiftKey;
+    const hit = hdrHit(pos); if (!hit || hit.grip) return; if (hit.paper || hit.litho){ setActive(hit.w); return; } const solo = e.ctrlKey || e.metaKey, all = e.shiftKey;
     if (hit.strip === 'hide'){ hideFromSection(hit.w); return; }
     if (hit.strip){ setActive(hit.w); return; }
     if (hit.depth){ setActive(hit.w); openDepthMenu(e.clientX, e.clientY); return; }
@@ -3509,7 +3529,7 @@ function initMouse(){
     if (pos.y >= NAME_H + V.trkH){ toggleHdrCompact(); return; }
     if (nearBoundary(cxOf(pos))) return; const hit = hdrHit(pos);
     if (hit && hit.strip === 'hide') return; if (hit) setActive(hit.w);
-    if (hit && hit.strip) dlgInfo(); else if (hit && hit.paper) dlgPaper(); else if (!hit || !hit.depth) dlgSettings('curbe'); });
+    if (hit && hit.strip) dlgInfo(); else if (hit && hit.paper) dlgPaper(); else if (hit && hit.litho){ setActive(hit.w); dlgLitho(); } else if (!hit || !hit.depth) dlgSettings('curbe'); });
   const gdragMove = e => {   // tragerea unei fantome (mutare sau întindere); și în afara secțiunii (cursorul poate ieși din canvas)
     const pos = evPos(e, ov), gd = V.gdrag; V.mouse = pos;
     if (!(e.buttons & 1)){ V.gdrag = null; gd.g.at = {...gd.at0}; gd.g.kn = gd.kn0.map(k => ({...k})); ov.style.cursor = ''; showTip(null); render(); return; }   // butonul a fost eliberat în afara ferestrei: tragerea se anulează
@@ -3699,6 +3719,10 @@ function openCtx(cx, cy, md, hh){
     sep(); add('Anulează selecția', () => { V.sel = null; drawOverlay(); });
   } else {
     const d = r1(md), ct = V.ctxTrack;
+    if (ct && tkind(ct.def) === 'litho'){
+      add(`＋ Simbol accesoriu la ${fmt(d, 1)} m…`, () => dlgLitho({md:d}));
+      add('▤ Litolog: simboluri, lățime, legendă…', () => dlgLitho()); sep();
+    }
     if (ct && tkind(ct.def) === 'paper'){
       const pl = paperMdUnder(w, ct.def.title, md);
       if (pl) add(`📌 Paper log: punct de ancorare aici (${fmt(md, 2)} m)…`, () => paperAnchorAt(w, pl, md));
@@ -4088,24 +4112,25 @@ function dlgComments(prefill, hlId){
 function dlgTops(prefill, hlId){
   const w = needWell(); if (!w) return;
   const cols = [{k:'tip', l:'Tip', t:'sel', opts:MK_TIP.map(m => ({v:m.v, l:m.l})), w:170}, {k:'name', l:'Denumire', t:'text', list:topNames().map(o => o.name), tip:'Același nume în mai multe sonde = același top: linii de corelare și flatten. Lista propune numele folosite în proiect.'},
-    {k:'md', l:'MD (m)', t:'num', w:100}, {k:'tvd', l:'TVD (m)', t:'ro', w:80}, {k:'tvdss', l:'TVDSS (m)', t:'ro', w:80}, {k:'color', l:'Culoare', t:'color', w:50, def:'#203d88'}];
+    {k:'md', l:'MD (m)', t:'num', w:100}, {k:'tvd', l:'TVD (m)', t:'num', w:90, tip:'Se poate scrie: MD și TVDSS se calculează'}, {k:'tvdss', l:S.settings.display.tvdssNeg ? 'TVDSS (m, − sub mare)' : 'TVDSS (m, + sub mare)', t:'num', w:100, tip:'Se poate scrie: MD și TVD se calculează'}, {k:'color', l:'Culoare', t:'color', w:50, def:'#203d88'}];
   const T = trajOf(w), errBox = h('div');
-  const depthsTxt = md => { const d = topDepths(w, md); return {tvd:isNum(d.tvd) ? fmt(d.tvd, 2) : '', tvdss:isNum(d.tvdss) ? fmt(d.tvdss, 2) : ''}; };
-  const tb = etable(cols, sortBy(w.tops, 'md').map(t => Object.assign({}, t, depthsTxt(t.md))));
-  tb.tbody.addEventListener('input', e => { if (e.target.dataset.k !== 'md') return; const tr = e.target.closest('tr'), d = depthsTxt(parseNum(e.target.value)); for (const k of ['tvd', 'tvdss']) tr.querySelector(`[data-k=${k}]`).textContent = d[k]; });
+  const depthsNum = md => { const d = topDepths(w, md), r = v => isNum(v) ? Math.round(v * 100) / 100 : null; return {tvd:r(d.tvd), tvdss:r(d.tvdss)}; };
+  const tvdNote = h('div', {class:'tvd-note'});
+  const tb = etable(cols, sortBy(w.tops, 'md').map(t => Object.assign({}, t, depthsNum(t.md))));
+  depthSync(w, tb, tvdNote);
   tb.tbody.addEventListener('change', e => {
     if (e.target.dataset.k === 'tip'){ const tr = e.target.closest('tr'), c = tr.querySelector('[data-k=color]'); c.value = (MK_MAP[e.target.value] || MK_MAP.top).c; }
   });
   const body = h('div', {}, h('div', {class:'row'}, h('button', {class:'btn small', type:'button', onclick:() => tb.addRow({tip:'top', color:'#203d88'}, true)}, '+ Marker'),
-    h('span', {class:'hint'}, 'Liniile se trasează pe toate trasele (se pot ascunde din Setări → Afișare). Același nume în mai multe sonde (fără diferențe de litere mari / mici) = același top: linii de corelare între sonde și flatten; denumirea propune numele folosite deja în proiect.')), tb.el, errBox);
+    h('span', {class:'hint'}, 'Adâncimea se poate scrie în MD, TVD sau TVDSS — celelalte două se calculează din deviație și elevație. Liniile se trasează pe toate trasele (se pot ascunde din Setări → Afișare). Același nume în mai multe sonde (fără diferențe de litere mari / mici) = același top: linii de corelare între sonde și flatten; denumirea propune numele folosite deja în proiect.')), tb.el, tvdNote, errBox);
   modal({title:'Topuri / markeri — ' + w.name, width:900, body, head:wellSwitch(w, () => dlgTops()), buttons:[{label:'▦ Tabel MD / TVDSS…', left:true, onClick:a => { a.close(); dlgTopsSheet(); }}, {label:'Anulează'}, {label:'Aplică', cls:'primary', onClick:a => {
     const {rows, errs} = tb.getRows();
-    rows.forEach(r => { if (!isNum(r.md)){ errs.push(`Rândul ${r._row}: lipsește adâncimea MD.`); tb.markBad(r._tr, 'md'); } });
+    rows.forEach(r => { if (r._tr.dataset.err){ errs.push(`Rândul ${r._row}: ${r._tr.dataset.err}`); } else if (!isNum(r.md)){ errs.push(`Rândul ${r._row}: lipsește adâncimea (MD, TVD sau TVDSS).`); tb.markBad(r._tr, 'md'); } });
     if (errs.length){ showErrs(errBox, errs); return; }
     w.tops = sortBy(rows.map(r => { const o = w.tops.find(t => t.id === r.id); return Object.assign({id:r.id, tip:r.tip, name:r.name, md:r.md, color:r.color}, o && o.off ? {off:true} : {}); }), 'md');
     a.close(); afterEdit();
   }}]});
-  if (prefill) tb.addRow(Object.assign({color:(MK_MAP[prefill.tip] || MK_MAP.top).c}, prefill), true);
+  if (prefill) tb.addRow(Object.assign({color:(MK_MAP[prefill.tip] || MK_MAP.top).c}, prefill, depthsNum(prefill.md)), true);
   if (hlId) tb.highlight(hlId);
 }
 
@@ -7709,7 +7734,7 @@ function normalizeWell(o){
   if (!w.trkMap || typeof w.trkMap !== 'object' || Array.isArray(w.trkMap)) w.trkMap = {};
   for (const k of Object.keys(w.trkMap)) if (!TPL[k] || !w.trkMap[k] || typeof w.trkMap[k] !== 'object') delete w.trkMap[k];
   if (!w.discMap || typeof w.discMap !== 'object' || Array.isArray(w.discMap)) w.discMap = {};
-  fixDups(w); fixPaper(w);
+  fixDups(w); fixPaper(w); fixLitho(w);
   for (const ds of w.datasets){
     ds.id = ds.id || uid(); ds.depth = (ds.depth || []).map(Number); ds.ras = !!ds.ras;
     if (!(ds.kind === 'oh' || (ds.kind && KIND_ROLES[ds.kind]))){ delete ds.kind; delete ds.kindSplit; }
@@ -7890,6 +7915,15 @@ function dlgHelp(){
 <li><b>Puncte de ancorare</b>: dacă hârtia e întinsă neuniform, legați un rând din scan de adâncimea lui reală (în fereastră: „＋ Punct de ancorare”; pe log: clic dreapta pe trasă). Scanul se întinde separat între ancore.</li>
 <li><b>Corelare</b>: scanul urmează adâncimea și scara logului (și axele TVD / TVDSS), iar topurile îl traversează. <b>Shift + trage</b> pe trasă îl mută în sus / jos (Ctrl+Z anulează); marginea trasei se trage pentru lățime; dublu-clic pe antet = reglare. Pagini ale aceleiași diagrafii cu același nume de trasă apar în aceeași coloană.</li>
 <li>Imaginea se salvează în fișierul de proiect, care devine mai mare.</li></ul>
+<h4>▤ Litolog — coloana „Cuttings” din procente (Date sondă → Litolog, butonul ▤)</h4><ul>
+<li><b>Încărcare</b>: un tabel Excel (.xlsx) sau CSV cu o coloană de adâncime (Depth) și câte o coloană pentru fiecare litologie, în procente. Se alege din meniu sau se trage peste aplicație. În fereastră verificați ce înseamnă fiecare coloană (se recunosc numele din legendă: Claystone (Calcareous), Sand (Medium), Tuff…).</li>
+<li><b>Adâncimi</b>: fiecare rând acoperă intervalul de la adâncimea rândului anterior până la adâncimea lui. „Primul interval începe la” e implicit prima adâncime din tabel (primul rând nu are atunci grosime); scrieți o valoare mai mică dacă vreți să se vadă și el.</li>
+<li>Litologiile se așază de la stânga la dreapta în ordinea coloanelor din fișier, cu hașurile din legendă (Lithology Symbols), ancorate la adâncime.</li>
+<li><b>Accesorii (Accessory Symbols)</b>: fie coloane în Excel cu numele accesoriului (Micaceous, Carbonaceous, Pyritic… — orice valoare în celulă pune simbolul în acel interval), fie de mână: clic dreapta pe trasă → „Simbol accesoriu”, sau butonul ▤ → „＋ Simbol” (cu „Până la” se pune în fiecare interval de probe).</li>
+<li>Cu cursorul pe trasă, bara de jos arată intervalul și procentele. Lățimea se trage de margine; dublu-clic pe antet = simboluri, titlu, poziție, legenda completă. Litologul se salvează în proiectul sondei.</li></ul>
+<h4>Markeri în MD, TVD sau TVDSS</h4><ul>
+<li>În <b>Topuri / markeri</b> scrieți adâncimea în oricare din cele trei coloane; celelalte două se calculează din deviație (minimum curvature) și din elevația MR. Se salvează MD. Semnul TVDSS este cel din antetul coloanei (cel ales în Setări).</li>
+<li>TVD / TVDSS cer deviație (sau „Verticală”) în „Deviație și elevații”; TVDSS cere și elevația. Dacă o sondă urcă și atinge de două ori aceeași TVD, se ia prima adâncime și se afișează toate.</li></ul>
 <h4>│↕ Linia verticală a cursorului</h4><ul>
 <li>Pe lângă linia orizontală, o linie verticală pe toată înălțimea logului urmează cursorul. E activă implicit; se oprește / pornește cu butonul <b>│↕</b>, cu tasta <b>V</b> sau din Setări → Afișare.</li></ul>
 <h4>▦ Tabel topuri (MD / TVD / TVDSS) și export pentru Petrel</h4><ul>
@@ -8544,9 +8578,10 @@ function switchWell(id){
   setActive(w); scrollWellIntoView(w);
 }
 async function handleFiles(files){
-  const las = [], json = [], dev = [], unk = [];
+  const las = [], json = [], dev = [], unk = [], xls = [];
   for (const f of files){
     if (/\.las$/i.test(f.name)) las.push(f);
+    else if (/\.(xlsx|xlsm|xls)$/i.test(f.name)) xls.push(f);
     else if (/\.json$/i.test(f.name)) json.push(f);
     else {
       try { const t = (await readFileText(f)).slice(0, 4000); if (/^\s*~V/im.test(t) && /^\s*~A/im.test(await readFileText(f))) las.push(f); else if (/\.(dev|txt|csv|dat|prn|tsv|wdev)$/i.test(f.name)) dev.push(f); else unk.push(f); }
@@ -8554,6 +8589,8 @@ async function handleFiles(files){
     }
   }
   if (las.length) openImport(las);
+  if (xls.length && las.length) toast('Litologul (' + esc(xls[0].name) + ') se încarcă separat: trageți-l din nou după ce se termină încărcarea logurilor.', 7000);
+  if (xls.length && !las.length){ if (W()) dlgLithoImport(xls[0]); else toast('Încărcați întâi logurile sondei (sau creați sonda), apoi litologul.'); }
   if (json.length){
     const f = json[0];
     try {
@@ -8565,13 +8602,13 @@ async function handleFiles(files){
     } catch (e){ toast('Fișierul ' + esc(f.name) + ' nu este un JSON valid.'); }
   }
   if (dev.length && !las.length){ if (W()) dlgDeviation(dev[0]); else toast('Încărcați întâi logurile sondei, apoi deviația.'); }
-  if (unk.length) toast('Tip de fișier nerecunoscut: ' + esc(unk.map(f => f.name).join(', ')) + '. Se acceptă .las, proiecte .json și fișiere de deviație (.dev, .txt, .csv).');
+  if (unk.length) toast('Tip de fișier nerecunoscut: ' + esc(unk.map(f => f.name).join(', ')) + '. Se acceptă .las, proiecte .json, litolog .xlsx și fișiere de deviație (.dev, .txt, .csv).');
 }
 const ACTIONS = {
   new:newProject, open:openProject, save:() => saveProject(false), saveas:() => saveProject(true),
   las:() => openImport(), addlas:() => { const w = needWell(); if (w) openImport(null, {targetId:w.id}); }, addwell:() => openImport(null, {addWell:true}), newwell:newEmptyWell,
   undo:() => undo(), redo:() => redo(), wpanel:() => wpToggle(), dev:() => dlgDeviation(), schita:() => $('#fileSchita').click(), png:dlgPNG, lasexp:() => dlgLasExport(), tpls:() => dlgViewTpl(),
-  info:dlgInfo, casing:() => dlgCasing(), perfs:() => dlgPerfs(), comments:() => dlgComments(), tops:() => dlgTops(), zones:() => dlgZones(), salinity:() => dlgSalinity(), swcalc:() => dlgSwCalc(), spnorm:() => dlgSpNorm(), shift:() => openShiftPanel(), calc:() => dlgCalc(), stats:() => dlgStats(), fills:() => { if (needWell()) dlgFills(); }, paper:() => dlgPaper(), topsheet:() => dlgTopsSheet(), devexp:() => dlgDevExport(), vline:() => toggleVline(), dndcurves:() => dlgSettings('dnd'), delwell:deleteWell, licenta:dlgLicenta, ghost:() => toggleGhost(), ctable:dlgCurveTableActive, newcurve:() => dlgNewCurve(), splice:() => dlgSplice(),
+  info:dlgInfo, casing:() => dlgCasing(), perfs:() => dlgPerfs(), comments:() => dlgComments(), tops:() => dlgTops(), zones:() => dlgZones(), salinity:() => dlgSalinity(), swcalc:() => dlgSwCalc(), spnorm:() => dlgSpNorm(), shift:() => openShiftPanel(), calc:() => dlgCalc(), stats:() => dlgStats(), fills:() => { if (needWell()) dlgFills(); }, paper:() => dlgPaper(), litho:() => dlgLitho(), lithoimp:() => lithoPickFile(), topsheet:() => dlgTopsSheet(), devexp:() => dlgDevExport(), vline:() => toggleVline(), dndcurves:() => dlgSettings('dnd'), delwell:deleteWell, licenta:dlgLicenta, ghost:() => toggleGhost(), ctable:dlgCurveTableActive, newcurve:() => dlgNewCurve(), splice:() => dlgSplice(),
   settings:() => dlgSettings(), help:dlgHelp, zin:() => zoomStep(-1), zout:() => zoomStep(1), fit:fitAll,
   goto:() => { const v = parseNum($('#gotoIn').value); if (isNum(v)) gotoMd(v); else toast('Introduceți o adâncime MD validă.'); }
 };
@@ -9309,6 +9346,586 @@ function dlgDevExport(){
     ws.forEach((x, i) => setTimeout(() => download(new Blob([buildPetrel(x, kind.value, coord.value).replace(/\n/g, '\r\n')], {type:'text/plain'}), safeName(x.name) + DEV_EXT[kind.value]), i * 350));
     toast(ws.length === 1 ? 'Fișierul pentru Petrel a fost descărcat.' : `${ws.length} fișiere pentru Petrel se descarcă (dacă browserul întreabă, permiteți descărcările multiple).`);
   }}]});
+}
+/* ======================= v23: litolog (cuttings) din procente Excel ======================= */
+/* desene vectoriale în „puncte” ale raportului de noroi (coloana Cuttings de 85 pt = lățimea trasei) */
+const lDot = (g, x, y, r) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832); };
+function lDots(g, pts, r){ g.beginPath(); for (const [x, y] of pts) lDot(g, x, y, r); g.fill(); }
+function lPath(g, segs, lw){ g.lineWidth = lw; g.beginPath(); for (const s of segs){ g.moveTo(s[0], s[1]); for (let i = 2; i < s.length; i += 2) g.lineTo(s[i], s[i + 1]); } g.stroke(); }
+function lPoly(g, pts, fill, lw){ g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.closePath(); if (fill){ g.save(); g.fillStyle = fill; g.fill(); g.restore(); } if (lw){ g.lineWidth = lw; g.stroke(); } }
+const SS_DOTS = [[1.6,1.6],[9.7,1.8],[16,1.3],[27.5,3.2],[35,1.6],[3.5,4.7],[21.2,4.4],[13,6.6],[32.3,6.4],[7.8,6.9],[1.6,8.8],[23.9,9],[35,8.8],[30.8,10.7],[16.7,10.9],[5.9,12.1],[10.7,13.8],[27.7,14],[22.5,16],[1.8,16.6],[17,16.5],[32.8,17.6],[12.6,18.4]];
+const tDash = g => lPath(g, [[0,2.4,17,2.4], [12.75,7.2,25.5,7.2], [0,7.2,4.25,7.2]], 0.55);
+const tCalcTick = g => lPath(g, [[8.5,2.4,8.5,-0.1], [21.2,7.2,21.2,4.7]], 0.55);
+const tPerp = (g, x, y) => lPath(g, [[x - 2.6, y, x + 2.6, y], [x, y, x, y - 3]], 0.6);
+const tBrick = g => lPath(g, [[0,0,18,0], [0,5.5,18,5.5], [4,0,4,5.5], [13,5.5,13,11]], 0.45);
+const tSlant = g => lPath(g, [[0,0,18,0], [0,5.5,18,5.5], [5.5,0,3,5.5], [14.5,5.5,12,11]], 0.45);
+const LITHO = [];
+function lDef(code, name, bg, W, H, draw, alias){ LITHO.push({code, name, bg, W, H, draw, alias:alias || []}); }
+lDef('nosample', 'No Sample', '#e2e1da', 0, 0, null, ['fara proba', 'fără probă']);
+lDef('cement', 'Cement', '#aeb0a2', 18, 12, g => lPath(g, [[4,1.5,4,6], [13,7,13,11.2]], 1.3), ['ciment']);
+lDef('sandstone', 'Sandstone', '#ffff00', 36, 20, g => lDots(g, SS_DOTS, 0.84), ['gresie']);
+lDef('sandstone_calc', 'Sandstone (Calc)', '#f7f4a2', 16, 14, g => { lDots(g, [[2,2], [10,2], [6,11], [14,11]], 0.8); tPerp(g, 6, 7); tPerp(g, 14, 6); }, ['sandstone calcareous', 'gresie calcaroasa']);
+lDef('sandstone_silty', 'Sandstone (Silty)', '#f8f495', 24, 12, g => { lDots(g, [[2,3], [6,3], [19,3], [7,9], [17,9], [21,9]], 0.8); lPath(g, [[9,3,15.5,3], [0,9,4,9], [10,9,14,9]], 0.9); }, ['gresie siltica']);
+lDef('sand_fine', 'Sand (Fine)', '#ffff40', 9, 9, g => lDots(g, [[2.25,2.25], [6.75,6.75]], 0.45), ['nisip fin']);
+lDef('sand', 'Sand (Medium)', '#ffff40', 11.3, 11.3, g => lDots(g, [[2.8,2.8], [8.45,8.45]], 0.7), ['sand', 'nisip', 'nisip mediu']);
+lDef('sand_coarse', 'Sand (Coarse)', '#ffff40', 13, 13, g => lDots(g, [[3.25,3.25], [9.75,9.75]], 1.15), ['nisip grosier']);
+lDef('siltstone', 'Siltstone', '#c68a2b', 20, 11, g => { lPath(g, [[0,2.5,7.5,2.5], [9,8,16.5,8]], 0.8); lDots(g, [[12.5,2.5], [3.5,8]], 0.75); }, ['silt', 'siltit', 'aleurit']);
+lDef('siltstone_calc', 'Siltstone (Calc)', '#c59436', 22, 13, g => { lPath(g, [[0,3,7,3], [11,9.5,17,9.5]], 0.8); lDots(g, [[11,3], [3,9.5]], 0.75); tPerp(g, 17.5, 4); tPerp(g, 7, 11); }, ['siltstone calcareous', 'siltit calcaros']);
+lDef('clay', 'Clay', '#6e4229', 22, 10, g => lPath(g, [[1,2.5,12,2.5], [12,7.5,22,7.5], [0,7.5,1,7.5]], 1.1), ['argila', 'argilă']);
+lDef('clay_sandy', 'Clay (Sandy)', '#8a5b2a', 22, 12, g => { lPath(g, [[1,3,11,3], [12,9,21,9]], 1.1); lDots(g, [[16,3], [6,9]], 0.85); }, ['sandy clay', 'argila nisipoasa']);
+lDef('claystone', 'Claystone', '#785a1d', 25.5, 9.6, g => tDash(g), ['argilit']);
+lDef('claystone_calc', 'Claystone (Calc)', '#785a1d', 25.5, 9.6, g => { tDash(g); tCalcTick(g); }, ['claystone calcareous', 'calcareous claystone', 'argilit calcaros']);
+lDef('shale_sandy', 'Shale (Sandy)', '#7f7c72', 18, 8, g => { lPath(g, [[0,2,18,2], [0,6,18,6]], 0.5); lDots(g, [[5,4], [14,8], [14,0]], 0.8); }, ['sandy shale']);
+lDef('shale', 'Shale', '#7e7970', 18, 4, g => lPath(g, [[0,2,18,2]], 0.6), ['sist argilos', 'șist argilos']);
+lDef('slate', 'Slate', '#b9b1aa', 24, 9, g => lPath(g, [[0,2,9,2], [13,2,24,2], [3,6.5,19,6.5]], 0.7), ['ardezie']);
+lDef('coal', 'Coal', '#111111', 0, 0, null, ['carbune', 'cărbune', 'lignit', 'lignite']);
+lDef('conglomerate', 'Conglomerate', '#f7f270', 20, 13, g => { for (const [x, y, rx, ry] of [[5,3.5,3.2,2.2], [15,9.5,3.2,2.2]]){ g.beginPath(); g.ellipse(x, y, rx, ry, -0.3, 0, 6.2832); g.save(); g.fillStyle = '#fff'; g.fill(); g.restore(); g.lineWidth = 0.4; g.stroke(); } lDots(g, [[13,2.5], [3,10]], 0.8); }, ['conglomerat']);
+lDef('breccia', 'Breccia', '#c5c758', 22, 15, g => { lPoly(g, [2,2, 8,1, 6,6], '#fff', 0.35); lPoly(g, [12,4, 19,3, 17,8, 14,7], '#fff', 0.35); lPoly(g, [5,9, 10,11, 4,13], '#fff', 0.35); lPoly(g, [14,11, 19,13, 13,14], '#fff', 0.35); }, ['brecie']);
+lDef('breccia_fault', 'Breccia (Fault)', '#3fb0d8', 22, 15, g => { lPoly(g, [2,3, 7,1, 9,7], '#fff', 0.35); lPoly(g, [13,2, 20,5, 14,7], '#fff', 0.35); lPoly(g, [3,10, 11,9, 6,14], '#fff', 0.35); lPoly(g, [14,11, 18,9, 20,14], '#fff', 0.35); }, ['fault breccia', 'brecie de falie']);
+lDef('chert', 'Chert', '#d1c8c4', 16, 14, g => { lPoly(g, [1.5,6, 4.5,1, 7.5,6], null, 0.6); lPoly(g, [9.5,13, 12.5,8, 15.5,13], null, 0.6); }, ['silex']);
+lDef('chalk', 'Chalk', '#89c8d1', 12, 9, g => lPath(g, [[0,0,12,0], [0,4.5,12,4.5], [3,0,3,4.5], [9,4.5,9,9]], 0.5), ['creta', 'cretă']);
+lDef('dolomite', 'Dolomite', '#a3d2d1', 18, 11, g => tSlant(g), ['dolomit']);
+lDef('dolomite_arg', 'Dolomite (Arg)', '#acd2d2', 18, 11, g => { tSlant(g); lPath(g, [[8,2.8,12,2.8], [2,8.2,6,8.2]], 0.7); }, ['dolomite argillaceous', 'argillaceous dolomite']);
+lDef('dolomite_calc', 'Dolomite (Calc)', '#add3d2', 18, 11, g => { tSlant(g); lPath(g, [[10,0,10,5.5], [6,5.5,6,11]], 0.45); }, ['dolomite calcareous', 'calcareous dolomite']);
+lDef('limestone', 'Limestone', '#7ec6d0', 18, 11, g => tBrick(g), ['calcar']);
+lDef('limestone_arg', 'Limestone (Arg)', '#89c6d3', 18, 11, g => { tBrick(g); lPath(g, [[7,2.8,11,2.8], [1,8.2,6,8.2]], 0.8); }, ['limestone argillaceous', 'argillaceous limestone', 'calcar argilos']);
+lDef('limestone_dolo', 'Limestone (Dolomitic)', '#7ec7d2', 18, 11, g => { tBrick(g); lPath(g, [[10,0,8,5.5], [4,5.5,2,11]], 0.45); }, ['dolomitic limestone', 'calcar dolomitic']);
+lDef('limestone_sandy', 'Limestone (Sandy)', '#89c5d3', 18, 11, g => { tBrick(g); lDots(g, [[9,2.8], [3,8.2], [8,8.2]], 0.85); }, ['sandy limestone', 'calcar nisipos']);
+lDef('limestone_silty', 'Limestone (Silty)', '#89c7d2', 18, 11, g => { tBrick(g); lDots(g, [[9,2.8], [3,8.2]], 0.7); lPath(g, [[11,2.8,15,2.8], [5.5,8.2,10,8.2]], 0.7); }, ['silty limestone', 'calcar siltic']);
+lDef('marl', 'Marl', '#a0c6bb', 20, 12, g => { lPath(g, [[0,6,20,6], [0,12,20,12]], 0.45); lPath(g, [[5,6,5,2.5], [8.5,6,8.5,2.5], [3,6,10.5,6], [15,12,15,8.5], [18.5,12,18.5,8.5]], 0.6); }, ['marna', 'marnă', 'marlstone']);
+lDef('anhydrite', 'Anhydrite', '#7f377d', 16, 14, g => lPath(g, [[1,7,4.5,1,8,7], [9,14,12.5,8,16,14]], 0.8), ['anhidrit']);
+lDef('gypsum', 'Gypsum', '#de297e', 18, 14, g => lPath(g, [[7,1,2,4,7,7], [16,8,11,11,16,14]], 0.8), ['gips']);
+lDef('salt_k', 'Salt (K-Potassium)', '#f596b8', 9, 9, g => lPath(g, [[0,0,9,9], [9,0,0,9]], 0.35), ['potassium salt', 'silvina']);
+lDef('salt_na', 'Salt (Na-Sodium)', '#f496b8', 7, 8, g => lPath(g, [[0,0,7,0], [0,0,0,8]], 0.5), ['salt', 'halite', 'sare', 'sodium salt']);
+lDef('tuff', 'Tuff', '#ff0000', 14, 14, g => lPath(g, [[1.3,1.3,5.7,5.7], [5.7,1.3,1.3,5.7], [8.3,8.3,12.7,12.7], [12.7,8.3,8.3,12.7]], 0.45), ['tuf']);
+lDef('ign_ext', 'Igneous (Extrusive)', '#f7a589', 14, 12, g => lPath(g, [[2,2,5,5], [5,2,2,5], [9,8,12,11], [12,8,9,11]], 0.6), ['extrusive']);
+lDef('ign_int', 'Igneous (Intrusive)', '#f7a28a', 14, 12, g => lPath(g, [[1.5,3.5,5.5,3.5], [3.5,1.5,3.5,5.5], [8.5,9.5,12.5,9.5], [10.5,7.5,10.5,11.5]], 0.6), ['intrusive']);
+lDef('ign_vol', 'Igneous (Volcanic)', '#dd354f', 14, 14, g => lPath(g, [[1,1,3.5,7,6,1], [8,8,10.5,14,13,8]], 0.8), ['volcanic']);
+lDef('metam', 'Metamorphic', '#1d8941', 16, 8, g => { g.lineWidth = 0.35; g.beginPath(); g.moveTo(0, 4); g.bezierCurveTo(4, 0, 4, 0, 8, 4); g.bezierCurveTo(12, 8, 12, 8, 16, 4); g.stroke(); }, ['metamorfic']);
+const LITHO_MAP = Object.fromEntries(LITHO.map(l => [l.code, l]));
+
+/* simbolurile accesorii: desenate în jurul originii, într-o căsuță de cca 11 × 9 pt */
+const ACCS = [];
+function aDef(code, name, draw, alias){ ACCS.push({code, name, draw, alias:alias || []}); }
+const aText = (g, t, s) => { g.fillStyle = '#111'; g.font = `${s || 6.5}px Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 0, 0.4); };
+const aOval = (g, fill, rx, ry) => { g.beginPath(); g.ellipse(0, 0, rx || 5.6, ry || 4, 0, 0, 6.2832); g.fillStyle = fill; g.fill(); };
+const aBox = (g, fill, w, hh) => { g.fillStyle = fill; g.fillRect(-w / 2, -hh / 2, w, hh); };
+const aCirc = (g, x, y, r, fill) => { g.beginPath(); g.arc(x, y, r, 0, 6.2832); if (fill){ g.fillStyle = fill; g.fill(); } g.lineWidth = 0.55; g.stroke(); };
+aDef('anhydritic', 'Anhydritic', g => lPoly(g, [-4.5,3.5, 0,-4, 4.5,3.5], '#7f2b6b'));
+aDef('argillaceous', 'Argillaceous', g => aBox(g, '#8a6414', 10, 1.8), ['argilos']);
+aDef('bituminous', 'Bituminous', g => { aOval(g, '#d9d7d0', 5.6, 3.6); g.lineWidth = 0.5; g.stroke(); lPath(g, [[-6,0,6,0]], 1); lDots(g, [[0,0]], 2); }, ['bituminos']);
+aDef('calcareous', 'Calcareous', g => { g.strokeStyle = '#0d5c6b'; lPath(g, [[-5.5,2,5.5,2], [0,2,0,-2.5]], 1.1); }, ['calcaros']);
+aDef('calcitic', 'Calcitic', g => lPoly(g, [-2.5,-3.5, 4.5,-3.5, 2.5,3.5, -4.5,3.5], '#5fc1bd'));
+aDef('carbonaceous', 'Carbonaceous', g => aBox(g, '#000', 11, 5.3), ['carbonaceu', 'carbonaceous material', 'material carbunos']);
+aDef('cherty', 'Cherty', g => lPoly(g, [-3.2,2.6, 0,-3, 3.2,2.6], '#8287a8', 0.3));
+aDef('chloritic', 'Chloritic', g => { aOval(g, '#109b45'); aText(g, 'Cl', 6); }, ['cloritic']);
+aDef('conglomeratic', 'Conglomeratic', g => { g.beginPath(); g.moveTo(-2.6, -3.6); g.bezierCurveTo(5.5, -3.6, 5.5, 3.6, -2.6, 3.6); g.closePath(); g.fillStyle = '#fbf47a'; g.fill(); g.lineWidth = 0.7; g.stroke(); });
+aDef('dolomitic', 'Dolomitic', g => { g.strokeStyle = '#123f46'; lPath(g, [[-5.5,2,5.5,2], [-0.5,2,1.8,-2]], 1); });
+aDef('epidotic', 'Epidotic', g => { aOval(g, '#43ad4c'); aText(g, 'Ep', 6); });
+aDef('feldspathic', 'Feldspathic', g => { lPoly(g, [-1,-4.5, 2,-4.5, 2.5,-3, 2.5,3, 1,4.5, -2,4.5, -2.5,3, -2.5,-3], '#d67fbd', 0.6); }, ['feldspatic']);
+aDef('ferruginous', 'Ferruginous', g => { aOval(g, '#ee8a35'); aText(g, 'Fe', 6); }, ['feruginos']);
+aDef('fossiliferous', 'Fossiliferous', g => { aBox(g, '#d5d3ca', 8, 8); g.lineWidth = 0.5; g.beginPath(); g.arc(0.5, 0.3, 2.6, 0.5, 5.6); g.arc(0.5, 0.3, 1.1, 5.6, 2.5, true); g.stroke(); }, ['fosilifer', 'fossils']);
+aDef('glauconitic', 'Glauconitic', g => { lPoly(g, [-3,-4.3, 3,-4.3, 4.3,-3, 4.3,3, 3,4.3, -3,4.3, -4.3,3, -4.3,-3], '#2c8f55', 0.4); lPath(g, [[-2.6,0,2.6,0], [0,-2.6,0,2.6], [-1.9,-1.9,1.9,1.9], [-1.9,1.9,1.9,-1.9]], 0.45); }, ['glauconitic']);
+aDef('gypsiferous', 'Gypsiferous', g => lPoly(g, [-4,0, 3.5,-4.2, 3.5,4.2], '#d4559b'));
+aDef('kaolinitic', 'Kaolinitic', g => { aBox(g, '#d5d3ca', 8, 9); aText(g, 'k', 8); }, ['caolinitic']);
+aDef('marly', 'Marly', g => { g.save(); g.strokeStyle = '#8fd8ee'; g.lineWidth = 3; const p = () => { g.beginPath(); g.moveTo(-5, 1.5); g.bezierCurveTo(-2.5, -4.5, 1.5, 4.5, 5, -1.5); g.stroke(); }; p(); g.strokeStyle = '#111'; g.lineWidth = 1.3; p(); g.restore(); }, ['marnos']);
+aDef('micaceous', 'Micaceous', g => { aBox(g, '#80ff80', 9.4, 8.2); lPath(g, [[-3.7,2.9,-3.7,-2.9], [-4.3,-2.9,-2.4,-2.9], [-3.7,-2.9,0,2.2,3.7,-2.9], [3.7,-2.9,3.7,2.9], [2.4,-2.9,4.3,-2.9]], 0.45); }, ['mica', 'micacee', 'mic']);
+aDef('microfossil', 'Micro-Fossiliferous', g => { for (const [x, y] of [[0,-2.6], [-2.6,1.8], [2.6,1.8]]) aCirc(g, x, y, 2.5, '#d9d9d9'); }, ['micro fossiliferous', 'microfossils', 'microfosilifer']);
+aDef('oncolithic', 'Oncolithic', g => { aCirc(g, 0, 0, 4.4, '#e6e6e6'); aCirc(g, 0, 0, 2.4); }, ['oncolitic']);
+aDef('oolithic', 'Oolithic', g => { aCirc(g, 0, 0, 3.8, '#e6e6e6'); g.fillStyle = '#111'; lDots(g, [[0,0]], 1.3); }, ['oolitic']);
+aDef('pebbly', 'Pebbly', g => { g.save(); g.fillStyle = '#fbf000'; g.fillRect(-6, -2.3, 12, 4.6); g.restore(); for (const x of [-3.8, 0, 3.8]) aCirc(g, x, 0, 1.6); });
+aDef('pelletal', 'Pelletal', g => { aOval(g, '#4fc0ea', 5, 4); lPath(g, [[-2.5,0,2.5,0], [0,-2.5,0,2.5]], 0.6); });
+aDef('peloidal', 'Peloidal', g => { aCirc(g, 0, 0, 4, '#fff'); aCirc(g, -1.2, -1.2, 1.3); });
+aDef('plant', 'Plant Debris', g => { g.fillStyle = '#0f7b3c'; g.beginPath(); g.moveTo(0, -5); g.bezierCurveTo(1, -2.5, 5, -1, 4.5, 1.5); g.bezierCurveTo(4, 3.6, 1.5, 3, 0.4, 1.8); g.lineTo(1.4, 4.8); g.lineTo(-1.4, 4.8); g.lineTo(-0.4, 1.8); g.bezierCurveTo(-1.5, 3, -4, 3.6, -4.5, 1.5); g.bezierCurveTo(-5, -1, -1, -2.5, 0, -5); g.fill(); }, ['plant', 'resturi vegetale']);
+aDef('pyritic', 'Pyritic', g => lPoly(g, [0,-4.3, 4.3,0, 0,4.3, -4.3,0], '#000'), ['pirita', 'pyrite', 'piritic']);
+aDef('salty', 'Salty', g => { aOval(g, '#f79ac0', 4.6, 4.2); lPath(g, [[-2.4,-1,2.4,-1], [-2.4,1,2.4,1], [-1,-2.4,-1,2.4], [1,-2.4,1,2.4]], 0.45); }, ['salin']);
+aDef('sandy', 'Sandy', g => { aBox(g, '#fbf000', 12, 3); g.fillStyle = '#5a4a00'; lDots(g, [[-3.8,0], [0,0], [3.8,0]], 0.7); }, ['nisipos']);
+aDef('sideritic', 'Sideritic', g => { lPath(g, [[-6.5,0,6.5,0]], 0.55); aCirc(g, 0, 0, 3.8, '#fff'); }, ['sideritic', 'siderite']);
+aDef('silty', 'Silty', g => { aBox(g, '#d9a33c', 12, 3); g.strokeStyle = '#4a3200'; lPath(g, [[-4.8,0,-2.6,0], [-1.1,0,1.1,0], [2.6,0,4.8,0]], 0.9); }, ['siltic']);
+aDef('spicular', 'Spicular', g => lPath(g, [[-6,0,1,0,6,-4], [1,0,6,4]], 0.7));
+aDef('stylolite', 'Styolite', g => { aBox(g, '#bfe3e6', 12, 5.5); lPath(g, [[-6,1,-4,-2,-2,2,0,-2,2,2,4,-2,6,1]], 0.55); }, ['stylolite', 'stilolit']);
+aDef('tuffaceous', 'Tuffaceous', g => { aBox(g, '#e8332c', 9, 9); lPath(g, [[-3.6,-3.6,3.6,3.6], [3.6,-3.6,-3.6,3.6], [-3.6,0,0,-3.6], [0,3.6,3.6,0]], 0.45); }, ['tufaceu', 'tufitic']);
+aDef('dolo_stringer', 'Dolomite Stringer', g => { aBox(g, '#a9dfe0', 14, 5); lPath(g, [[-7,-2.5,7,-2.5], [-7,2.5,7,2.5], [3,-2.5,1,2.5]], 0.7); });
+aDef('ls_stringer', 'Limestone Stringer', g => { aBox(g, '#8ccfd8', 14, 5); lPath(g, [[-7,-2.5,7,-2.5], [-7,2.5,7,2.5], [3,-2.5,3,2.5]], 0.7); });
+const ACC_MAP = Object.fromEntries(ACCS.map(a => [a.code, a]));
+
+/* umplerea unui set de dreptunghiuri cu modelul unei litologii; modelul e ancorat la (ox, oy), deci nu „fuge” la derulare */
+function lithoPaint(ctx, code, rects, ox, oy, k){
+  const L = LITHO_MAP[code] || LITHO_MAP.nosample; if (!rects.length) return;
+  ctx.save();
+  ctx.beginPath(); let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const r of rects){ ctx.rect(r[0], r[1], r[2], r[3]); x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[0] + r[2]); y0 = Math.min(y0, r[1]); y1 = Math.max(y1, r[1] + r[3]); }
+  ctx.fillStyle = L.bg; ctx.fill();
+  if (L.draw){
+    ctx.clip(); ctx.strokeStyle = '#000'; ctx.fillStyle = '#000'; ctx.lineCap = 'butt'; ctx.setLineDash([]);
+    const W2 = L.W * k, H2 = L.H * k, rs = rects.slice().sort((a, b) => a[1] - b[1]);
+    let done = -Infinity;
+    for (const r of rs){   // numai rândurile de dale care chiar ating un dreptunghi
+      let j = Math.max(Math.floor((r[1] - oy) / H2) - 1, done + 1); const j1 = Math.floor((r[1] + r[3] - oy) / H2) + 1;
+      for (; j <= j1; j++){
+        for (let i = Math.floor((x0 - ox) / W2); ox + i * W2 < x1; i++){
+          ctx.save(); ctx.translate(ox + i * W2, oy + j * H2); ctx.scale(k, k); L.draw(ctx); ctx.restore();
+        }
+        done = j;
+      }
+    }
+  }
+  ctx.restore();
+}
+function accPaint(ctx, code, x, y, k){
+  const a = ACC_MAP[code]; if (!a) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.strokeStyle = '#000'; ctx.fillStyle = '#000'; ctx.setLineDash([]); ctx.lineWidth = 0.6; a.draw(ctx); ctx.restore();
+}
+/* pătrățel pentru legendă / dialoguri */
+function lithoSwatch(code, w = 34, hh = 17, isAcc){
+  const c = document.createElement('canvas'), r = window.devicePixelRatio || 1;
+  c.width = w * r; c.height = hh * r; c.style.width = w + 'px'; c.style.height = hh + 'px'; c.style.verticalAlign = 'middle';
+  const g = c.getContext('2d'); g.scale(r, r);
+  if (isAcc) accPaint(g, code, w / 2, hh / 2, Math.min(w / 16, hh / 11));
+  else { lithoPaint(g, code, [[0, 0, w, hh]], 0, 0, 1.3); g.strokeStyle = '#555'; g.strokeRect(0.5, 0.5, w - 1, hh - 1); }
+  return c;
+}
+
+/* ---------- modelul de date ---------- */
+function lithoColOf(w){
+  if (!w.lithoCol) w.lithoCol = {id:'LT:cuttings', kind:'litho', title:'Cuttings', width:170, visible:true, pos:'depth'};
+  return w.lithoCol;
+}
+/* intervalele: rândul cu adâncimea d acoperă (adâncimea anterioară, d] — ca în raportul de noroi */
+function lithoRows(w){
+  const L = w.litho; if (!L) return [];
+  if (L._rows) return L._rows;
+  const out = []; let prev = L.start;
+  for (let i = 0; i < L.base.length; i++){
+    const base = L.base[i], top = L.top ? L.top[i] : prev;
+    if (base > top) out.push({top, base, v:L.vals[i]});
+    prev = base;
+  }
+  Object.defineProperty(L, '_rows', {value:out, writable:true, configurable:true, enumerable:false});
+  return out;
+}
+function lithoRowAt(w, md){
+  const R = lithoRows(w); let lo = 0, hi = R.length - 1;
+  while (lo <= hi){ const m = (lo + hi) >> 1; if (md <= R[m].top) hi = m - 1; else if (md > R[m].base) lo = m + 1; else return R[m]; }
+  return null;
+}
+function fixLitho(w){
+  const L = w.litho;
+  if (!L || typeof L !== 'object' || !Array.isArray(L.codes) || !Array.isArray(L.base) || !Array.isArray(L.vals) || !L.base.length || L.base.length !== L.vals.length){ w.litho = null; return; }
+  L.file = String(L.file || '');
+  L.codes = L.codes.map(c => LITHO_MAP[c] ? c : 'nosample');
+  L.base = L.base.map(Number); L.vals = L.vals.map(v => L.codes.map((c, i) => Math.max(0, +((v || [])[i]) || 0)));
+  if (L.top && !(Array.isArray(L.top) && L.top.length === L.base.length)) delete L.top;
+  L.start = isNum(L.start) ? L.start : L.base[0];
+  L.acc = (Array.isArray(L.acc) ? L.acc : []).filter(a => a && isNum(a.md) && ACC_MAP[a.code]).map(a => Object.assign({md:a.md, code:a.code}, isNum(a.x) ? {x:clamp(a.x, 0, 1)} : {}));
+  L.acc.sort((a, b) => a.md - b.md);
+  const c = lithoColOf(w);
+  c.kind = 'litho'; c.id = 'LT:cuttings'; c.title = String(c.title || 'Cuttings'); c.width = clamp(+c.width || 170, 40, 1200); c.visible = c.visible !== false;
+  c.pos = ['first', 'depth', 'last'].includes(c.pos) ? c.pos : 'depth';
+}
+const lithoUsed = w => w.litho ? w.litho.codes.filter((c, i) => w.litho.vals.some(v => v[i] > 0)) : [];
+const accUsed = w => w.litho ? ACCS.filter(a => w.litho.acc.some(x => x.code === a.code)).map(a => a.code) : [];
+/* unde se pune orizontal un accesoriu fără poziție dată: cele de rocă fină în argilă, celelalte în nisip / gresie (ca în raport) */
+const ACC_FINE = ['carbonaceous', 'pyritic', 'plant', 'bituminous', 'calcareous', 'argillaceous', 'marly', 'sideritic', 'fossiliferous', 'microfossil'];
+const LITHO_COARSE = ['sandstone', 'sandstone_calc', 'sandstone_silty', 'sand_fine', 'sand', 'sand_coarse', 'conglomerate', 'breccia', 'breccia_fault'];
+function accX(w, a){
+  if (isNum(a.x)) return a.x;
+  const row = lithoRowAt(w, a.md), s = Math.sin(a.md * 12.9898 + a.code.length * 78.233) * 43758.5453, rnd = s - Math.floor(s);
+  if (!row) return 0.15 + 0.7 * rnd;
+  const sum = row.v.reduce((p, q) => p + q, 0) || 100, fine = ACC_FINE.includes(a.code);
+  let cum = 0, best = null, any = null;
+  row.v.forEach((v, i) => {
+    if (!(v > 0)) return;
+    const seg = [cum / sum, (cum + v) / sum]; cum += v;
+    if (!any || v > any.v) any = {seg, v};
+    if (fine !== LITHO_COARSE.includes(w.litho.codes[i]) && (!best || v > best.v)) best = {seg, v};
+  });
+  const [p, q] = (best || any || {seg:[0, 1]}).seg;
+  return p + (q - p) * (0.2 + 0.6 * rnd);
+}
+
+/* ---------- desenarea ---------- */
+function drawLithoTrack(ctx, w, t, axTop, H, mode){
+  const L = w.litho; if (!L) return;
+  const ppm = pxPerM(), yOf = md => (axisOfMd(w, md, mode) - axTop) * ppm, k = clamp(t.w / 85, 0.8, 2.4);
+  const rows = lithoRows(w), vis = [];
+  for (const r of rows){
+    const ya = yOf(r.top), yb = yOf(r.base);
+    if (!(yb >= -2 && ya <= H + 2)) continue;
+    const sum = r.v.reduce((p, q) => p + q, 0), den = Math.max(100, sum);
+    let cum = 0; const xs = [t.x], codes = [];
+    r.v.forEach((v, i) => { if (v > 0){ cum += v; xs.push(t.x + t.w * cum / den); codes.push(L.codes[i]); } });
+    vis.push({r, ya, yb, xs, codes});
+  }
+  ctx.save(); clipRect(ctx, t.x, 0, t.w, H);
+  const by = {};
+  for (const s of vis) s.codes.forEach((c, i) => (by[c] = by[c] || []).push([s.xs[i], s.ya, s.xs[i + 1] - s.xs[i], s.yb - s.ya + 0.3]));
+  const oy = -axTop * ppm;
+  for (const c in by) lithoPaint(ctx, c, by[c], t.x, oy, k);
+  // conturul în trepte
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 0.8; ctx.setLineDash([]); ctx.beginPath();
+  let prev = null;
+  for (const s of vis){
+    const thin = s.yb - s.ya < 3;
+    if (!thin) for (let i = 1; i < s.xs.length; i++){ const x = s.xs[i]; if (x < t.x + t.w - 0.5){ ctx.moveTo(x, s.ya); ctx.lineTo(x, s.yb); } }
+    if (!prev || Math.abs(s.ya - prev.yb) > 0.5){
+      ctx.moveTo(t.x, s.ya); ctx.lineTo(s.xs[s.xs.length - 1], s.ya);
+      if (prev){ ctx.moveTo(t.x, prev.yb); ctx.lineTo(prev.xs[prev.xs.length - 1], prev.yb); }
+    } else if (!thin){
+      const n = Math.max(s.xs.length, prev.xs.length);
+      for (let i = 1; i < n; i++){
+        const a = prev.xs[Math.min(i, prev.xs.length - 1)], b = s.xs[Math.min(i, s.xs.length - 1)], ca = prev.codes[Math.min(i, prev.codes.length) - 1], cb = s.codes[Math.min(i, s.codes.length) - 1];
+        if (Math.abs(a - b) > 0.5 || ca !== cb){ ctx.moveTo(Math.min(a, b), s.ya); ctx.lineTo(Math.max(a, b), s.ya); }
+      }
+    }
+    prev = s;
+  }
+  if (prev){ ctx.moveTo(t.x, prev.yb); ctx.lineTo(prev.xs[prev.xs.length - 1], prev.yb); }
+  ctx.stroke();
+  // simbolurile accesorii (la scări mici se sar cele care s-ar suprapune)
+  const ak = k * 0.95 * clamp(ppm / 2, 0.6, 1), placed = [];
+  for (const a of L.acc){
+    const y = yOf(a.md); if (!(y > -8 && y < H + 8)) continue;
+    const x = clamp(t.x + accX(w, a) * t.w, t.x + 6 * ak, t.x + t.w - 6 * ak);
+    let hit = false;
+    for (let i = placed.length - 1; i >= 0 && i >= placed.length - 8; i--) if (Math.abs(placed[i][1] - y) < 6.5 * ak && Math.abs(placed[i][0] - x) < 9 * ak){ hit = true; break; }
+    if (hit) continue;
+    placed.push([x, y]); accPaint(ctx, a.code, x, y, ak);
+  }
+  ctx.restore();
+}
+function drawLithoHeader(ctx, w, t){
+  if (!w.litho) return;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center'; ctx.fillStyle = '#4a5675'; ctx.font = '10px ' + FONT;
+  let fn = w.litho.file || 'litolog';
+  while (fn.length > 4 && ctx.measureText(fn).width > t.w - 8) fn = fn.slice(0, -2).replace(/…$/, '') + '…';
+  ctx.fillText(fn, t.x + t.w / 2, 29);
+  let y = 42;
+  const item = (code, name, isAcc) => {
+    if (isAcc) accPaint(ctx, code, t.x + 14, y, 1.05);
+    else { lithoPaint(ctx, code, [[t.x + 5, y - 5.5, 19, 11]], t.x + 5, y - 5.5, 1.1); ctx.strokeStyle = '#333'; ctx.lineWidth = 0.6; ctx.strokeRect(t.x + 5, y - 5.5, 19, 11); }
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1d2433'; ctx.font = '10.5px ' + FONT; ctx.fillText(name, t.x + 28, y + 0.5, t.w - 32); y += 13;
+  };
+  for (const c of lithoUsed(w)) item(c, LITHO_MAP[c].name);
+  for (const c of accUsed(w)) item(c, ACC_MAP[c].name, true);
+}
+const lithoHdrH = w => w.litho ? 42 + 13 * (lithoUsed(w).length + accUsed(w).length) : 60;
+function lithoText(w, md){
+  const r = w.litho && lithoRowAt(w, md); if (!r) return '';
+  const parts = r.v.map((v, i) => [v, w.litho.codes[i]]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).map(([v, c]) => `${esc(LITHO_MAP[c].name)} ${fmt(v, 0)}%`);
+  const acc = [...new Set(w.litho.acc.filter(a => a.md > r.top && a.md <= r.base).map(a => ACC_MAP[a.code].name))];
+  return `<b>Cuttings</b> ${fmt(r.top, 1)}–${fmt(r.base, 1)} m: ${parts.join(', ') || 'fără probă'}${acc.length ? ' + ' + acc.join(', ') : ''}`;
+}
+
+/* ---------- citirea Excel (.xlsx) direct în browser ---------- */
+async function xlsxSheets(file){
+  const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer);
+  if (buf.length < 22 || buf[0] !== 0x50 || buf[1] !== 0x4b) throw new Error('Fișierul nu este un .xlsx. Un fișier vechi .xls trebuie salvat din Excel ca „Registru de lucru Excel (.xlsx)”.');
+  let e = buf.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('Fișier .xlsx deteriorat.');
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  const files = {}, td = new TextDecoder();
+  for (let i = 0; i < n; i++){
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    files[td.decode(buf.subarray(p + 46, p + 46 + nl))] = {method, csize, off};
+    p += 46 + nl + xl + cl;
+  }
+  const read = async name => {
+    const f = files[name]; if (!f) return null;
+    const start = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true), data = buf.subarray(start, start + f.csize);
+    if (f.method === 0) return td.decode(data);
+    if (typeof DecompressionStream === 'undefined') throw new Error('Browserul este prea vechi pentru a citi .xlsx — folosiți Chrome sau Edge la zi, ori salvați tabelul ca CSV.');
+    return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  };
+  const xml = s => new DOMParser().parseFromString(s, 'application/xml'), all = (d, tag) => [...d.getElementsByTagName('*')].filter(x => x.localName === tag);
+  const wb = await read('xl/workbook.xml'); if (!wb) throw new Error('Fișierul nu conține un registru Excel.');
+  const rels = {}; for (const r of all(xml(await read('xl/_rels/workbook.xml.rels') || '<a/>'), 'Relationship')) rels[r.getAttribute('Id')] = r.getAttribute('Target');
+  const sst = await read('xl/sharedStrings.xml');
+  const shared = sst ? all(xml(sst), 'si').map(si => all(si, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('')) : [];
+  const colNo = ref => { let c = 0; for (const ch of ref){ if (ch < 'A' || ch > 'Z') break; c = c * 26 + ch.charCodeAt(0) - 64; } return c - 1; };
+  const out = [];
+  for (const s of all(xml(wb), 'sheet')){
+    const rid = s.getAttribute('r:id') || [...s.attributes].find(a => a.localName === 'id')?.value;
+    let target = rels[rid] || ''; target = target.startsWith('/') ? target.slice(1) : 'xl/' + target;
+    const sx = await read(target); if (!sx) continue;
+    const rows = [];
+    for (const row of all(xml(sx), 'row')){
+      const cells = []; let next = 0;
+      for (const c of row.children){
+        if (c.localName !== 'c') continue;
+        const ref = c.getAttribute('r'), j = ref ? colNo(ref) : next; next = j + 1;
+        const t = c.getAttribute('t'), v = [...c.children].find(x => x.localName === 'v');
+        if (t === 'inlineStr') cells[j] = all(c, 't').map(x => x.textContent).join('');
+        else if (!v) continue;
+        else if (t === 's') cells[j] = shared[+v.textContent] || '';
+        else if (t === 'str' || t === 'e') cells[j] = v.textContent;
+        else cells[j] = +v.textContent;
+      }
+      rows.push(cells);
+    }
+    out.push({name:s.getAttribute('name'), rows});
+  }
+  if (!out.length) throw new Error('Registrul nu are nicio foaie citibilă.');
+  return out;
+}
+async function lithoSheets(file){
+  if (/\.(csv|tsv|txt)$/i.test(file.name)){
+    const txt = (await readFileText(file)).replace(/\r/g, ''), first = txt.split('\n')[0] || '';
+    const sep = first.includes('\t') ? '\t' : first.includes(';') ? ';' : ',';
+    return [{name:file.name, rows:txt.split('\n').map(l => l.split(sep).map(c => c.trim().replace(/^"|"$/g, '')))}];
+  }
+  return xlsxSheets(file);
+}
+const lNorm = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/calcareous/g, 'calc').replace(/argillaceous/g, 'arg').replace(/[^a-z0-9]+/g, ' ').trim();
+function lithoGuess(header){
+  const n = lNorm(header); if (!n) return 'skip';
+  if (/^(depth|md|adancime|adancimea|base|baza|to|pana la|bottom)( m| md| m md)?$/.test(n)) return 'depth';
+  if (/^(top|from|de la)( m| md| m md)?$/.test(n)) return 'top';
+  const hit = list => list.find(x => [x.name, x.code, ...x.alias].some(a => lNorm(a) === n));
+  const l = hit(LITHO); if (l) return 'L:' + l.code;
+  const a = hit(ACCS); if (a) return 'A:' + a.code;
+  return 'skip';
+}
+/* rândurile foii + potrivirea coloanelor → litolog (sau lista problemelor) */
+function lithoBuild(sheet, hdr, map, startTxt, file){
+  const errs = [], warn = [];
+  const di = map.indexOf('depth'), ti = map.indexOf('top');
+  if (di < 0) errs.push('Alegeți coloana de adâncime.');
+  const lc = [], ac = [];
+  map.forEach((m, j) => { if (m.startsWith('L:')) lc.push({j, code:m.slice(2)}); else if (m.startsWith('A:')) ac.push({j, code:m.slice(2)}); });
+  if (!lc.length) errs.push('Nicio coloană nu este potrivită cu o litologie.');
+  if (new Set(lc.map(x => x.code)).size !== lc.length) errs.push('Două coloane sunt potrivite cu aceeași litologie.');
+  if (errs.length) return {errs, warn};
+  const num = v => typeof v === 'number' ? v : parseNum(v);
+  const data = [];
+  let bad = 0;
+  for (const r of sheet.rows.slice(hdr + 1)){
+    const d = num(r[di]); if (d == null) continue;
+    if (!isNum(d)){ bad++; continue; }
+    const vals = lc.map(x => { const v = num(r[x.j]); if (v != null && (!isNum(v) || v < 0)) bad++; return isNum(v) && v > 0 ? v : 0; });
+    const acc = ac.filter(x => { const v = r[x.j]; return v != null && String(v).trim() !== '' && String(v).trim() !== '0' && String(v).trim() !== '-'; }).map(x => x.code);
+    data.push({d, top:ti >= 0 ? num(r[ti]) : null, vals, acc});
+  }
+  if (!data.length) return {errs:['Nu am găsit niciun rând cu adâncime.'], warn};
+  data.sort((a, b) => a.d - b.d);
+  for (let i = 1; i < data.length; i++) if (data[i].d <= data[i - 1].d){ errs.push(`Adâncimea ${fmt(data[i].d, 2)} m apare de două ori.`); break; }
+  let factor = 1;
+  if (data.every(r => r.vals.every(v => v <= 1.0001)) && data.some(r => r.vals.some(v => v > 0))) factor = 100;   // celule formatate ca procent în Excel
+  data.forEach(r => r.vals = r.vals.map(v => Math.round(v * factor * 100) / 100));
+  const off = data.filter(r => { const s = r.vals.reduce((p, q) => p + q, 0); return Math.abs(s - 100) > 1; });
+  if (off.length) warn.push(`${off.length} rând(uri) nu însumează 100 % (primul: ${fmt(off[0].d, 2)} m). Sub 100 % rămâne gol în dreapta; peste 100 % se micșorează proporțional.`);
+  if (bad) warn.push(`${bad} celulă(e) nenumerice sau negative au fost ignorate.`);
+  let start = parseNum(startTxt); if (!isNum(start)) start = data[0].d;
+  const litho = {file, codes:lc.map(x => x.code), base:data.map(r => r.d), vals:data.map(r => r.vals), start, acc:[]};
+  if (ti >= 0){
+    litho.top = data.map(r => isNum(r.top) ? r.top : NaN);
+    if (litho.top.some(v => !isNum(v))) errs.push('Coloana de top are rânduri goale.');
+    else if (data.some((r, i) => r.top >= r.d || (i && r.top < data[i - 1].d - 1e-6))) errs.push('Intervalele top–bază se suprapun sau au topul sub bază.');
+  } else if (start > data[0].d) errs.push('Primul interval trebuie să înceapă deasupra primei adâncimi.');
+  let prev = start;
+  data.forEach((r, i) => {
+    const top = ti >= 0 ? r.top : prev, md = r.d > top ? (top + r.d) / 2 : r.d;
+    r.acc.forEach(code => litho.acc.push({md:Math.round(md * 100) / 100, code}));
+    prev = r.d;
+  });
+  return {errs, warn, litho};
+}
+async function dlgLithoImport(file){
+  const w = needWell(); if (!w) return;
+  let sheets;
+  try { sheets = await lithoSheets(file); } catch (e){ toast(esc(e.message || 'Fișierul nu poate fi citit.'), 7000); return; }
+  const body = h('div'), errBox = h('div'), tableBox = h('div');
+  const sSheet = h('select'); sheets.forEach((s, i) => sSheet.appendChild(h('option', {value:String(i)}, s.name)));
+  const fStart = h('input', {type:'text', style:'width:90px'});
+  let hdr = 0, map = [];
+  const sheet = () => sheets[+sSheet.value];
+  const setup = () => {
+    const rows = sheet().rows;
+    hdr = rows.findIndex(r => r.some(c => ['depth', 'top'].includes(lithoGuess(c))));
+    if (hdr < 0) hdr = Math.max(0, rows.findIndex(r => r.filter(c => c != null && c !== '').length > 1));
+    const head = rows[hdr] || [];
+    map = []; for (let j = 0; j < head.length; j++){ let g = lithoGuess(head[j]); if ((g === 'depth' || g === 'top' || g.startsWith('L:')) && map.includes(g)) g = 'skip'; map.push(g); }
+    if (!map.includes('depth') && map.length) map[0] = 'depth';
+    const di = map.indexOf('depth'), first = rows.slice(hdr + 1).map(r => typeof r[di] === 'number' ? r[di] : parseNum(r[di])).filter(isNum);
+    fStart.value = first.length ? numIn(Math.min(...first)) : '';
+    draw();
+  };
+  const draw = () => {
+    const rows = sheet().rows, head = rows[hdr] || [];
+    const tb = h('tbody');
+    map.forEach((m, j) => {
+      const sel = h('select');
+      [['skip', '— se ignoră —'], ['depth', 'Adâncime (baza intervalului, m MD)'], ['top', 'Top interval (m MD)']].forEach(([v, l]) => sel.appendChild(h('option', {value:v}, l)));
+      const g1 = h('optgroup', {label:'Litologie (procent)'}); LITHO.forEach(l => g1.appendChild(h('option', {value:'L:' + l.code}, l.name))); sel.appendChild(g1);
+      const g2 = h('optgroup', {label:'Accesoriu (orice valoare în celulă = simbol)'}); ACCS.forEach(a => g2.appendChild(h('option', {value:'A:' + a.code}, a.name))); sel.appendChild(g2);
+      sel.value = m;
+      sel.addEventListener('change', () => { map[j] = sel.value; draw(); });
+      const sw = m.startsWith('L:') ? lithoSwatch(m.slice(2)) : m.startsWith('A:') ? lithoSwatch(m.slice(2), 34, 17, true) : h('span');
+      const n = rows.slice(hdr + 1).filter(r => r[j] != null && r[j] !== '' && r[j] !== 0).length;
+      tb.appendChild(h('tr', {}, h('td', {}, h('b', {}, String(head[j] == null ? '(fără titlu)' : head[j]))), h('td', {}, sel), h('td', {style:'text-align:center'}, sw), h('td', {class:'ro'}, String(n))));
+    });
+    tableBox.innerHTML = '';
+    tableBox.appendChild(h('div', {class:'etwrap', style:'max-height:46vh'}, h('table', {class:'etable'}, h('thead', {}, h('tr', {}, ['Coloana din fișier', 'Înseamnă', 'Simbol', 'Rânduri cu valoare'].map(x => h('th', {}, x)))), tb)));
+    const r = lithoBuild(sheet(), hdr, map, fStart.value, file.name);
+    showErrs(errBox, r.errs.length ? r.errs : r.warn, r.errs.length ? undefined : 'warn');
+    if (!r.errs.length) tableBox.appendChild(h('div', {class:'hint', style:'margin-top:6px'}, `${r.litho.base.length} intervale, ${fmt(r.litho.start, 1)} – ${fmt(r.litho.base[r.litho.base.length - 1], 1)} m MD${r.litho.acc.length ? ', ' + r.litho.acc.length + ' simboluri accesorii' : ''}. Coloanele se așază de la stânga la dreapta în ordinea din fișier.`));
+  };
+  sSheet.addEventListener('change', setup); fStart.addEventListener('change', draw);
+  body.appendChild(h('div', {class:'row'}, sheets.length > 1 ? h('label', {}, 'Foaia ', sSheet) : null,
+    h('label', {}, 'Primul interval începe la (m MD) ', fStart),
+    h('span', {class:'hint'}, 'Fiecare rând acoperă intervalul de la adâncimea rândului anterior până la adâncimea lui. Ignorat dacă există o coloană de top.')));
+  body.appendChild(tableBox); body.appendChild(errBox);
+  setup();
+  modal({title:'Litolog din Excel — ' + w.name + ' — ' + file.name, width:820, body, buttons:[{label:'Anulează'}, {label:'Aplică pe log', cls:'primary', onClick:async a => {
+    const r = lithoBuild(sheet(), hdr, map, fStart.value, file.name);
+    if (r.errs.length){ showErrs(errBox, r.errs); return; }
+    if (w.litho && !(await askConfirm(`Sonda ${esc(w.name)} are deja un litolog (${esc(w.litho.file)}). Îl înlocuiesc? Simbolurile accesorii puse manual pe cel vechi se pierd.`, 'Înlocuiește', true))) return;
+    w.litho = r.litho; fixLitho(w); lithoColOf(w).visible = true;
+    a.close(); afterEdit();
+    setTimeout(() => { const q = panelOf(w); if (q) scrollToSec(secOfMd(q, w.litho.start), 40); render(); }, 30);
+  }}]});
+}
+function lithoPickFile(){
+  if (!needWell()) return;
+  const fin = h('input', {type:'file', accept:'.xlsx,.xlsm,.csv,.tsv,.txt', hidden:true});
+  fin.addEventListener('change', () => { const f = fin.files[0]; fin.remove(); if (f) dlgLithoImport(f); });
+  document.body.appendChild(fin); fin.click();
+}
+/* administrarea litologului și a simbolurilor accesorii */
+function dlgLitho(prefill){
+  const w = needWell(); if (!w) return;
+  const body = h('div'), errBox = h('div');
+  if (!w.litho){
+    body.appendChild(h('div', {class:'msg info'}, 'Sonda nu are încă litolog. Încărcați un tabel Excel (.xlsx) sau CSV cu o coloană de adâncime (Depth) și câte o coloană pentru fiecare litologie, în procente (ex. Claystone, Marl, Sandstone, Tuff). Coloanele cu nume de accesorii (Micaceous, Pyritic…) pun simbolul respectiv. Fișierul se poate trage și direct peste aplicație.'));
+    modal({title:'Litolog — ' + w.name, width:640, body, head:wellSwitch(w, () => dlgLitho()), buttons:[{label:'Închide'}, {label:'Încarcă fișier Excel…', cls:'primary', onClick:a => { a.close(); lithoPickFile(); }}]});
+    return;
+  }
+  const col = lithoColOf(w), L = w.litho;
+  const vis = h('input', {type:'checkbox', checked:col.visible});
+  const fW = h('input', {type:'text', value:String(col.width), style:'width:70px'});
+  const fPos = h('select'); [['depth', 'lângă trasa Adâncime'], ['first', 'prima (stânga)'], ['last', 'ultima (dreapta)']].forEach(([v, l]) => fPos.appendChild(h('option', {value:v}, l))); fPos.value = col.pos;
+  const fTitle = h('input', {type:'text', value:col.title, style:'width:140px'});
+  const fStart = h('input', {type:'text', value:numIn(L.start), style:'width:80px'});
+  const cols = [{k:'md', l:'MD (m)', t:'num', w:100}, {k:'to', l:'Până la (m) — opțional', t:'num', w:150, tip:'Cu „până la”, simbolul se pune în fiecare interval de probe dintre cele două adâncimi'},
+    {k:'code', l:'Simbol accesoriu', t:'sel', opts:ACCS.map(a => ({v:a.code, l:a.name})), w:220}, {k:'sym', l:'', t:'ro', w:40}];
+  const tb = etable(cols, L.acc.map((a, i) => Object.assign({id:'a' + i}, a)), {maxH:'38vh'});
+  const paintSym = () => { for (const tr of tb.tbody.children){ const td = tr.querySelector('[data-k=sym]'), c = tr.querySelector('[data-k=code]').value; if (td.dataset.c !== c){ td.dataset.c = c; td.innerHTML = ''; td.appendChild(lithoSwatch(c, 30, 18, true)); } } };
+  tb.tbody.addEventListener('change', paintSym);
+  const addRow = d => { tb.addRow(Object.assign({code:'micaceous'}, d), true); paintSym(); };
+  const legend = h('div', {class:'lt-leg'},
+    h('b', {}, 'Lithology Symbols'), h('div', {class:'lt-grid'}, LITHO.map(l => h('span', {}, lithoSwatch(l.code), ' ' + l.name))),
+    h('b', {}, 'Accessory Symbols'), h('div', {class:'lt-grid'}, ACCS.map(a => h('span', {}, lithoSwatch(a.code, 34, 17, true), ' ' + a.name))));
+  body.appendChild(h('div', {class:'row'}, h('label', {class:'chk'}, vis, 'Afișează trasa'), h('label', {}, 'Titlu ', fTitle), h('label', {}, 'Lățime (px) ', fW), h('label', {}, 'Poziție ', fPos), L.top ? null : h('label', {}, 'Primul interval de la (m) ', fStart)));
+  body.appendChild(h('div', {class:'hint', style:'margin:4px 0 8px'}, `Fișier: ${L.file} · ${L.base.length} intervale până la ${fmt(L.base[L.base.length - 1], 1)} m MD · ${lithoUsed(w).map(c => LITHO_MAP[c].name).join(', ')}`));
+  body.appendChild(h('div', {class:'row'}, h('b', {}, 'Simboluri accesorii'), h('button', {class:'btn small', type:'button', onclick:() => addRow({})}, '+ Simbol')));
+  body.appendChild(tb.el); body.appendChild(errBox);
+  body.appendChild(h('details', {}, h('summary', {}, 'Legenda completă'), legend));
+  modal({title:'Litolog — ' + w.name, width:860, body, head:wellSwitch(w, () => dlgLitho()), buttons:[
+    {label:'Șterge litologul', left:true, cls:'danger', onClick:async a => { if (!(await askConfirm(`Ștergeți litologul din sonda ${esc(w.name)}?`, 'Șterge', true))) return; w.litho = null; a.close(); afterEdit(); }},
+    {label:'Încarcă alt Excel…', left:true, onClick:a => { a.close(); lithoPickFile(); }},
+    {label:'Anulează'},
+    {label:'Aplică', cls:'primary', onClick:a => {
+      const {rows, errs} = tb.getRows(), width = parseNum(fW.value), start = parseNum(fStart.value), acc = [];
+      if (!isNum(width) || width < 40 || width > 1200) errs.push('Lățimea trebuie să fie între 40 și 1200 px.');
+      if (!L.top && !(isNum(start) && start <= L.base[0])) errs.push('Primul interval trebuie să înceapă deasupra primei adâncimi (' + fmt(L.base[0], 2) + ' m).');
+      for (const r of rows){
+        if (!isNum(r.md)){ errs.push(`Rândul ${r._row}: lipsește adâncimea.`); tb.markBad(r._tr, 'md'); continue; }
+        const old = L.acc.find((x, i) => 'a' + i === r.id), x = old && Math.abs(old.md - r.md) < 1e-9 && old.code === r.code && isNum(old.x) ? {x:old.x} : {};
+        if (!isNum(r.to)){ acc.push(Object.assign({md:r.md, code:r.code}, x)); continue; }
+        const inside = lithoRows(w).filter(s => s.base > r.md && s.top < r.to);
+        if (r.to <= r.md || !inside.length){ errs.push(`Rândul ${r._row}: „Până la” trebuie să fie sub adâncimea de început și în zona cu probe.`); tb.markBad(r._tr, 'to'); continue; }
+        inside.forEach(s => acc.push({md:Math.round((Math.max(s.top, r.md) + Math.min(s.base, r.to)) * 50) / 100, code:r.code}));
+      }
+      if (errs.length){ showErrs(errBox, errs); return; }
+      col.visible = vis.checked; col.width = width; col.pos = fPos.value; col.title = fTitle.value.trim() || 'Cuttings';
+      if (!L.top) L.start = start;
+      L.acc = acc.sort((p, q) => p.md - q.md); if (L._rows) L._rows = null;
+      a.close(); afterEdit();
+    }}]});
+  paintSym();
+  if (prefill) addRow(prefill);
+}
+/* ======================= v23: adâncime dată în TVD / TVDSS → MD ======================= */
+/* toate MD-urile la care traiectoria atinge TVD = z (o sondă care urcă poate avea mai multe) */
+function mdsForTvd(T, z){
+  if (T.vertical) return z >= -1e-6 ? [Math.max(0, z)] : [];
+  const n = T.n, xs = [Math.min(0, T.md[0]), T.md[0]];
+  for (let j = 0; j < n - 1; j++) for (let s = 1; s <= 32; s++) xs.push(T.md[j] + (T.md[j + 1] - T.md[j]) * s / 32);
+  const c = Math.cos(T.inc[n - 1] * RAD);
+  if (z > T.tvd[n - 1] && c > 1e-6) xs.push(T.md[n - 1] + (z - T.tvd[n - 1]) / c + 1);
+  const f = x => trajAt(T, x).tvd - z, out = [];
+  const add = x => { if (x >= -1e-6 && !out.some(v => Math.abs(v - x) < 0.02)) out.push(Math.max(0, x)); };
+  let a = xs[0], fa = f(a);
+  for (let i = 1; i < xs.length; i++){
+    const b = xs[i], fb = f(b);
+    if (Math.abs(fa) < 1e-7) add(a);
+    else if (fa * fb < 0){
+      let lo = a, hi = b;
+      for (let k = 0; k < 60; k++){ const m = (lo + hi) / 2; if ((f(m) < 0) === (fa < 0)) lo = m; else hi = m; }
+      add((lo + hi) / 2);
+    }
+    a = b; fa = fb;
+  }
+  if (Math.abs(fa) < 1e-7) add(a);
+  return out.sort((p, q) => p - q);
+}
+/* kind: 'tvd' sau 'tvdss' (valoarea cu semnul afișat în aplicație) → {md, tvd, note} ori {err} */
+function mdFromVertical(w, kind, val){
+  const T = trajOf(w);
+  if (!T) return {err:'Sonda nu are deviație definită — deschideți Sondă → „Deviație și elevații” și alegeți „Verticală” sau încărcați survey-ul.'};
+  let tvd = val, note = '';
+  if (kind === 'tvdss'){
+    const mr = mrOf(w);
+    if (!isNum(mr)) return {err:'Sonda nu are elevația de referință (MR) — completați-o în „Deviație și elevații”.'};
+    const v = dispSS(val);   // tvd − MR
+    tvd = mr + v;
+    if (tvd < -1e-6 && mr - v >= 0){ tvd = mr - v; note = `TVDSS ${fmt(val, 2)} ar fi deasupra mesei rotative — am luat ${fmt(-val, 2)}. `; }
+  }
+  if (tvd < -1e-6) return {err:`TVD ${fmt(tvd, 2)} m ar fi deasupra mesei rotative.`};
+  const mds = mdsForTvd(T, tvd);
+  if (!mds.length){ let mx = -Infinity; if (!T.vertical) for (const t of T.tvd) mx = Math.max(mx, t); return {err:`Traiectoria nu atinge TVD ${fmt(tvd, 2)} m${isFinite(mx) ? ' (TVD maxim ' + fmt(mx, 2) + ' m)' : ''}.`}; }
+  const md = Math.round(mds[0] * 100) / 100;
+  if (mds.length > 1) note += `Atenție: TVD ${fmt(tvd, 2)} m este atins la mai multe adâncimi (MD ${mds.map(x => fmt(x, 2)).join(' ; ')}) — am pus prima; scrieți MD dacă doriți alta. `;
+  if (!T.vertical && mds[0] > T.md[T.n - 1] + 0.01) note += `Sub ultima stație de deviație (${fmt(T.md[T.n - 1], 2)} m MD) — prelungit tangent. `;
+  return {md, tvd, note};
+}
+/* leagă coloanele MD / TVD / TVDSS dintr-un tabel: scrieți oricare, celelalte se calculează */
+function depthSync(w, tb, noteEl){
+  const F = ['md', 'tvd', 'tvdss'], r2 = v => isNum(v) ? numIn(Math.round(v * 100) / 100) : '';
+  const inp = (tr, k) => tr.querySelector(`[data-k=${k}]`);
+  const put = (tr, k, v) => { const e = inp(tr, k); e.value = v; e.dataset.auto = v; e.classList.remove('bad'); };
+  const fill = (tr, md, skip) => {
+    const d = topDepths(w, md);
+    if (skip !== 'md') put(tr, 'md', isNum(md) ? numIn(md) : '');
+    if (skip !== 'tvd') put(tr, 'tvd', r2(d.tvd));
+    if (skip !== 'tvdss') put(tr, 'tvdss', r2(d.tvdss));
+  };
+  const run = (tr, src) => {
+    const e = inp(tr, src), v = parseNum(e.value);
+    e.dataset.auto = e.value; delete tr.dataset.err;
+    let msg = '';
+    if (src === 'md'){ F.forEach(k => inp(tr, k).classList.remove('bad')); fill(tr, isNum(v) ? v : NaN, 'md'); }
+    else if (v === null) return;                       // câmp golit: se păstrează MD
+    else if (!isNum(v)) return;                        // „-” în curs de scriere
+    else {
+      const r = mdFromVertical(w, src, v);
+      if (r.err){ tr.dataset.err = r.err; put(tr, 'md', ''); put(tr, src === 'tvd' ? 'tvdss' : 'tvd', ''); e.classList.add('bad'); msg = r.err; }
+      else { e.classList.remove('bad'); fill(tr, r.md, src); msg = r.note + `MD ${fmt(r.md, 2)} m.`; }
+    }
+    if (noteEl){ noteEl.textContent = msg; noteEl.classList.toggle('bad', !!tr.dataset.err); }
+  };
+  const changedCols = tr => F.filter(k => inp(tr, k).value !== (inp(tr, k).dataset.auto || ''));
+  for (const tr of tb.tbody.children) F.forEach(k => inp(tr, k).dataset.auto = inp(tr, k).value);
+  tb.tbody.addEventListener('input', e => { const k = e.target.dataset.k; if (F.includes(k)) run(e.target.closest('tr'), k); });
+  // la ieșirea din câmp: se afișează valoarea corespunzătoare MD-ului obținut (și semnul corect)
+  tb.tbody.addEventListener('change', e => {
+    const k = e.target.dataset.k; if (!F.includes(k)) return;
+    const tr = e.target.closest('tr'); if (tr.dataset.err) return;
+    const md = parseNum(inp(tr, 'md').value); if (isNum(md)) fill(tr, md, k === 'md' ? 'md' : null);
+  });
+  // lipire din Excel: se calculează din coloana lipită (MD are prioritate)
+  tb.tbody.addEventListener('paste', () => setTimeout(() => { for (const tr of tb.tbody.children){ const ch = changedCols(tr); if (ch.length) run(tr, ch.includes('md') ? 'md' : ch.includes('tvdss') ? 'tvdss' : 'tvd'); } }, 0));
 }
 window.addEventListener('resize', () => fitToolbar());
 initUI(); updateWellSel(); updateTitle(); refresh(); undoReset(); syncLic(); fitToolbar();
