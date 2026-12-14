@@ -364,11 +364,94 @@ table.calc-res td{padding:3px 6px}
 #tplSel{max-width:168px}
 .namehint{font-size:11.5px;margin-left:4px}
 .namehint.new{color:#0b6b3a}.namehint.add{color:#203d88}
+
+/* v22: editorul de umpleri (fereastră andocată în dreapta, logul rămâne vizibil) */
+.mback.dock{justify-content:flex-end;background:rgba(20,30,60,.10)}
+.mback.dock .modal{margin-right:10px;max-height:96vh;height:96vh;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mback.dock .mh{cursor:move}
+.fl{display:flex;flex-direction:column;height:100%;min-height:0;gap:6px}
+.fl-h{font-weight:bold;color:var(--blue);font-size:12.5px;margin-top:4px}
+.fl-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.fl-tab{display:flex;flex-direction:column;align-items:flex-start;max-width:190px;background:#f0f2f7;border:1px solid #c5ccd9;border-radius:6px;padding:4px 9px;cursor:pointer;text-align:left}
+.fl-tab span{font-size:10.5px;color:#6a7591;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.fl-tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.fl-tab.on span{color:#dbe3f7}
+.fl-quick{display:flex;flex-direction:column;gap:4px;max-height:18vh;overflow:auto;flex:0 0 auto}
+.fl-qrow{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.fl-qrow i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.fl-qrow b{min-width:74px}
+.fl-chip{background:#fff;border:1px dashed #8d9abb;border-radius:12px;padding:2px 9px;cursor:pointer;font-size:12px}
+.fl-chip:hover{background:#eef2fb;border-style:solid;border-color:var(--blue)}
+.fl-list{flex:1 1 auto;min-height:120px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.fl-card{border:1px solid #c5ccd9;border-radius:7px;padding:6px 8px;background:#fafbfe;display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
+.fl-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.fl-r select{padding:3px 4px;border:1px solid #c5ccd9;border-radius:4px;max-width:200px}
+.fl-r input[type=text]{flex:1;min-width:80px;padding:3px 6px;border:1px solid #c5ccd9;border-radius:4px}
+.fl-r input.fl-v{flex:0 0 70px;min-width:60px;text-align:right}
+.fl-r input.bad{background:#ffe0e0}
+.fl-r input[type=color]{width:34px;height:24px;padding:0;border:1px solid #c5ccd9}
+.fl-r input[type=range]{width:120px}
+.fl-pct{width:36px;font-variant-numeric:tabular-nums}
+.fl-pal{display:inline-flex;gap:2px}
+.fl-pal button{width:16px;height:16px;border:1px solid #9aa3b5;border-radius:3px;cursor:pointer;padding:0}
+.fl-pal button.on{outline:2px solid var(--ink);outline-offset:0}
+.fl-seg{display:inline-flex;flex-wrap:wrap}
+.fl-seg button{background:#fff;border:1px solid #c5ccd9;margin-left:-1px;padding:2px 8px;cursor:pointer;font-size:12px}
+.fl-seg button.on{background:var(--blue);border-color:var(--blue);color:#fff;position:relative}
+/* v22: trase proprii și copii de curbe */
+.dnd-h{display:flex;gap:2px;align-items:center;margin-bottom:3px}
+.dnd-h .dnd-title{flex:1;min-width:0;font-weight:bold;color:var(--blue);border:1px solid transparent;background:transparent;border-radius:3px;padding:1px 3px;font-size:12px}
+.dnd-h .dnd-title:hover,.dnd-h .dnd-title:focus{border-color:#c5ccd9;background:#fff}
+.dnd-h button{background:none;border:0;cursor:pointer;color:#6a7591;padding:0 2px;font-size:10px}
+.dnd-h button.b-x{color:#c62828;font-size:12px}
+.dnd-col.custom{border-color:var(--blue);border-style:dashed}
+.dnd-chead{display:flex;align-items:center;gap:3px}
+.dnd-chead b{flex:1;overflow-wrap:anywhere}
+.dnd-chead button{background:none;border:0;cursor:pointer;color:#6a7591;padding:0 2px;font-size:12px}
+.dnd-chead button:hover{color:var(--blue)}
+.dnd-chead button.b-del{color:#c62828}
+.dnd-chip.dup{background:#f6f2fb}
+.dnd-st{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:11px}
+.dnd-st input[type=text]{width:54px;text-align:right;padding:1px 3px;border:1px solid #c5ccd9;border-radius:3px}
+.dnd-st input[type=color]{width:28px;height:20px;padding:0}
+/* v22: paper log */
+.pl-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+.pl-view{height:70vh;overflow:auto;background:#5d6473;border-radius:6px;padding:0 24px}
+.pl-in{position:relative;margin:14px auto;cursor:crosshair;user-select:none}
+.pl-in img{display:block;width:100%;pointer-events:none}
+.pl-in.adding{cursor:copy;outline:3px dashed #1565c0}
+.pl-line{position:absolute;z-index:2;touch-action:none}
+.pl-line.h{left:-14px;right:-14px;height:11px;margin-top:-5px;cursor:ns-resize}
+.pl-line.h::after{content:"";position:absolute;left:0;right:0;top:5px;border-top:2px solid #00a862}
+.pl-line.h span{position:absolute;left:0;bottom:7px;font-size:11px;font-weight:bold;background:#00a862;color:#fff;padding:0 5px;border-radius:3px;white-space:nowrap}
+.pl-line.h.base::after{border-color:#c62828}.pl-line.h.base span{background:#c62828;top:7px;bottom:auto}
+.pl-line.h.tie::after{border-color:#1565c0;border-top-style:dashed}.pl-line.h.tie span{background:#1565c0}
+.pl-line.v{top:0;bottom:0;width:11px;margin-left:-5px;cursor:ew-resize}
+.pl-line.v::after{content:"";position:absolute;top:0;bottom:0;left:5px;border-left:2px dotted #ee7623}
+.pl-form{display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:70vh}
+.pl-form label{display:flex;flex-direction:column;font-size:12px;color:#4a5675;gap:2px}
+.pl-form input[type=text],.pl-form select{padding:4px 6px;border:1px solid #c5ccd9;border-radius:4px;color:var(--ink)}
+.pl-form .row{margin:0;align-items:flex-end}
+.pl-read{font-weight:bold;color:var(--blue);font-variant-numeric:tabular-nums;min-height:18px}
+/* v22: tabel topuri și export deviație */
+.etwrap.sheet{max-height:55vh;user-select:text}
+table.etable.sheet td{border:1px solid #e1e6f0;padding:3px 8px;white-space:nowrap}
+table.etable.sheet th{border:1px solid #d3d9e5}
+table.etable.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
+.dev-prev{width:100%;font:11.5px Consolas,monospace;border:1px solid #c5ccd9;border-radius:5px;padding:6px;white-space:pre;overflow:auto}
+.sb.vlb.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sb.icb{padding:3px 7px}
+@media (max-width:1450px){#toolbar .sb.icb{padding:3px 4px}}
+#toolbar.c1 .rl{display:none}
+#toolbar.c2{gap:8px} #toolbar.c2 .sb{padding:3px 6px} #toolbar.c2 .sb.icb{padding:3px 4px} #toolbar.c2 .grp{gap:4px} #toolbar.c2 #scaleRange{width:80px}
+#toolbar.c3 .lg{display:none} #toolbar.c3 .sh{display:inline} #toolbar.c3 .sb.clb .lbl{display:none}
+#toolbar.c4 .afl{display:none} #toolbar.c4 #scaleRange{width:50px} #toolbar.c4 #tplSel{max-width:118px} #toolbar.c4 #flatSel{max-width:96px} #toolbar.c4 #gotoIn{width:58px !important}
+#toolbar.c5{gap:5px} #toolbar.c5 #scaleRange{display:none} #toolbar.c5 .grp>span{display:none} #toolbar.c5 .grp:first-child>span:first-child{display:inline} #toolbar.c5 #scaleIn{width:58px !important}
 </style>
 </head>
 <body>
 <header id="topbar">
-  <div class="brand">Vizualizator loguri LAS<small>ROMGAZ · Serviciul Geologic · v21.4</small></div>
+  <div class="brand">Vizualizator loguri LAS<small>ROMGAZ · Serviciul Geologic · v22.0</small></div>
   <div class="menu" id="mFile"><button class="tb" type="button">Fișier ▾</button><div class="items">
     <button type="button" data-act="new">Proiect nou</button>
     <button type="button" data-act="open">Deschide proiect… <kbd>Ctrl+O</kbd></button>
@@ -382,6 +465,7 @@ table.calc-res td{padding:3px 6px}
     <button type="button" data-act="addwell">Adaugă altă sondă (LAS) în secțiune… <kbd>Ctrl+Alt+L</kbd></button>
     <button type="button" data-act="newwell">Sondă nouă fără LAS…</button>
     <button type="button" data-act="dev" data-need="well">Deviație și elevații…</button>
+    <button type="button" data-act="devexp" data-need="well">Export deviație pentru Petrel…</button>
     <button type="button" data-act="schita">Importă construcția din Schița sondei (.json)…</button>
     <hr>
     <button type="button" data-act="png" data-need="well">Export imagine PNG…</button>
@@ -401,6 +485,8 @@ table.calc-res td{padding:3px 6px}
     <button type="button" data-act="perfs" data-need="well">Perforaturi (vechi și propuse)…</button>
     <button type="button" data-act="comments" data-need="well">Comentarii…</button>
     <button type="button" data-act="tops" data-need="well">Topuri / markeri…</button>
+    <button type="button" data-act="topsheet" data-need="well">▦ Tabel topuri (MD / TVD / TVDSS)…</button>
+    <button type="button" data-act="paper" data-need="well">📜 Paper log (diagrafie scanată de pe hârtie)…</button>
     <button type="button" data-act="zones" data-need="well">Zone / complexe…</button>
     <button type="button" data-act="salinity" data-need="well">RAS: salinitate și parametri deduși…</button>
     <button type="button" data-act="spnorm" data-need="well">1. Normalizare SP (gaură liberă)…</button>
@@ -412,9 +498,10 @@ table.calc-res td{padding:3px 6px}
     <button type="button" data-act="newcurve" data-need="well">＋ Curbă nouă (goală, editabilă în tabel)…</button>
     <button type="button" data-act="splice" data-need="well">🔗 Lipire loguri (LAS pe bucăți, cu potrivire automată)…</button>
     <button type="button" data-act="ghost" data-need="well">👻 Ghost curve — copiază o bucată de curbă și mut-o pentru corelare</button>
-    <button type="button" data-act="fills" data-need="well">🎨 Umpleri pe trase…</button>
-    <button type="button" data-act="dndcurves" data-need="well">Mută curbele între trase (drag &amp; drop)…</button>
+    <button type="button" data-act="fills" data-need="well">🎨 Editează umplerile (margine ↔ log, log ↔ log)…</button>
+    <button type="button" data-act="dndcurves" data-need="well">▥⁺ Trase și curbe (trasă nouă, redenumire, mutare, dublare)…</button>
     <button type="button" data-act="dev" data-need="well">Deviație și elevații…</button>
+    <button type="button" data-act="devexp" data-need="well">Export deviație pentru Petrel…</button>
     <hr>
     <button type="button" data-act="delwell" data-need="well">Șterge sonda din proiect…</button>
   </div></div>
@@ -430,7 +517,7 @@ table.calc-res td{padding:3px 6px}
 </header>
 <div id="toolbar">
   <div class="grp"><span>Scară 1:</span><input id="scaleIn" type="number" min="10" max="10000" step="10"><button class="sb" type="button" data-act="zin" title="Mai multe detalii (tasta +)">+</button><span class="rl">1:10</span><input id="scaleRange" type="range" min="0" max="25" step="1"><span class="rl">1:10.000</span><button class="sb" type="button" data-act="zout" title="Mai puține detalii (tasta −)">−</button><button class="sb" type="button" data-act="fit" title="Toată sonda în fereastră">Tot</button></div>
-  <div class="grp"><button class="sb spb" type="button" data-act="spnorm" data-need="well" title="Pasul 1 — normalizează SP din gaură liberă (linia nisipurilor → 10, linia argilelor → 90, implicit; limitele se aleg) — fereastră cu pașii, variante și alegerea variantei finale; doar la cerere">SP<sub>N</sub> normalizare…</button><button class="sb swb" type="button" data-act="swcalc" data-need="well" title="Pasul 2 — calculează saturația în apă din SP normalizat (sau SP original), M03A2B și B03A2M (metoda raportului) și o afișează pe o trasă separată, umplută (apă / hidrocarburi), lângă rezistivități — doar la cerere">S<sub>w</sub> din SP + rez.…</button><button class="sb clb" type="button" data-act="calc" data-need="well" title="Calculator de loguri, ca în Petrel: NUME = expresie — creează loguri noi sau modifică logurile existente (originalul se păstrează); fiecare funcție și operator are explicația lui">ƒx<span class="lbl"> Calculator…</span></button><button class="sb splb" id="bSplice" type="button" data-act="splice" data-need="well" title="🔗 Lipire loguri: lipește fișierele LAS ale sondei, date pe bucăți (intervale de adâncime diferite), într-un singur log — cu potrivirea valorilor (Δ, k) și potrivire automată">🔗</button><button class="sb" type="button" data-act="stats" data-need="well" title="📊 Statistici și grafice: min, max, medie, abatere standard, percentile, histogramă, crossplot — pentru logurile sondei (și pe interval: clic dreapta după selectarea unui interval)">📊</button><button class="sb ghb" id="bGhost" type="button" data-act="ghost" data-need="well" title="👻 Ghost curve (ca în Petrel): când e activ, trageți vertical pe o curbă ca să copiați o bucată din ea, apoi mutați-o liber cu drag &amp; drop — sus / jos, stânga / dreapta, peste altă trasă sau sondă — pentru corelare (Shift = doar vertical; clic dreapta pe fantomă = opțiuni; Esc sau încă un clic = ieșire, fantomele se ascund)">👻</button></div>
+  <div class="grp"><button class="sb spb" type="button" data-act="spnorm" data-need="well" title="Pasul 1 — normalizează SP din gaură liberă (linia nisipurilor → 10, linia argilelor → 90, implicit; limitele se aleg) — fereastră cu pașii, variante și alegerea variantei finale; doar la cerere">SP<sub>N</sub> normalizare…</button><button class="sb swb" type="button" data-act="swcalc" data-need="well" title="Pasul 2 — calculează saturația în apă din SP normalizat (sau SP original), M03A2B și B03A2M (metoda raportului) și o afișează pe o trasă separată, umplută (apă / hidrocarburi), lângă rezistivități — doar la cerere">S<sub>w</sub> din SP + rez.…</button><button class="sb clb" type="button" data-act="calc" data-need="well" title="Calculator de loguri, ca în Petrel: NUME = expresie — creează loguri noi sau modifică logurile existente (originalul se păstrează); fiecare funcție și operator are explicația lui">ƒx<span class="lbl"> Calculator…</span></button><button class="sb splb" id="bSplice" type="button" data-act="splice" data-need="well" title="🔗 Lipire loguri: lipește fișierele LAS ale sondei, date pe bucăți (intervale de adâncime diferite), într-un singur log — cu potrivirea valorilor (Δ, k) și potrivire automată">🔗</button><button class="sb" type="button" data-act="stats" data-need="well" title="📊 Statistici și grafice: min, max, medie, abatere standard, percentile, histogramă, crossplot — pentru logurile sondei (și pe interval: clic dreapta după selectarea unui interval)">📊</button><button class="sb ghb" id="bGhost" type="button" data-act="ghost" data-need="well" title="👻 Ghost curve (ca în Petrel): când e activ, trageți vertical pe o curbă ca să copiați o bucată din ea, apoi mutați-o liber cu drag &amp; drop — sus / jos, stânga / dreapta, peste altă trasă sau sondă — pentru corelare (Shift = doar vertical; clic dreapta pe fantomă = opțiuni; Esc sau încă un clic = ieșire, fantomele se ascund)">👻</button><button class="sb icb" type="button" id="bFills" data-act="fills" data-need="well" title="Editează umplerile (margine ↔ log, log ↔ log)…">🎨</button><button class="sb icb" type="button" id="bTracks" data-act="dndcurves" data-need="well" title="Trase și curbe: adaugă o trasă, redenumește, mută sau dublează curbe…">▥⁺</button><button class="sb icb vlb" type="button" id="bVline" data-act="vline" title="Linia verticală a cursorului, pe toată înălțimea logului — activă / dezactivată (tasta V)">│↕</button></div>
   <div class="grp"><span class="afl">Afișare</span><select id="tplSel" title="Șablonul de afișare al sondei: Standard (SP, M03A2B, B03A2M), RAS sau carotaj modern (laterolog, neutron–densitate, sonic — ca diagramele Weatherford)"><option value="std">Standard (gaură liberă)</option><option value="ras">RAS (gaură tubată)</option><option value="mod">Modern: compozit RES + NUC + SON</option><option value="mres">Modern: rezistivitate (RES)</option><option value="mnuc">Modern: neutron – densitate (NUC)</option><option value="mson">Modern: sonic (SON)</option></select></div>
   <div class="grp"><span class="lg">Axa verticală</span><span class="sh">Axa</span><select id="axisSel" title="Adâncimea principală (axa verticală) — se alege și din antetul trasei Adâncime"><option value="MD">MD</option><option value="TVD">TVD</option><option value="TVDSS">TVDSS</option></select></div>
   <div class="grp"><span>Flatten</span><select id="flatSel" title="Aliniere a sondelor: pe MD, TVD, TVDSS (aceeași adâncime la aceeași înălțime) sau pe un top de formațiune cu același nume în sonde"></select></div>
@@ -606,7 +693,7 @@ const DEFAULT_SETTINGS = {
   display: {
     grid:true, gridMinor:'#e3e3e3', gridMajor:'#a9a9a9', perfBands:true, tops:true, commentLines:false,
     spFill:false, spBaseAuto:true, spBase:0, spFillColor:'#f3d250',
-    second:'TVDSS', tvdssNeg:true, pxPerCm:37.795, backupFactor:10, zoneLines:true, zoneLineColor:'#b0207a', axis:'MD', hdrCap:0
+    second:'TVDSS', tvdssNeg:true, vLine:true, xyOrder:'st70', pxPerCm:37.795, backupFactor:10, zoneLines:true, zoneLineColor:'#b0207a', axis:'MD', hdrCap:0
   },
   disc: DISC_DEF.map(t => ({id:t.id, name:t.name, codes:t.codes.map(c => Object.assign({}, c))})),
   rasTracks: [
@@ -775,7 +862,7 @@ function deepMerge(base, over){
       return out;
     }
     if (base.length && base[0] && base[0].id !== undefined){
-      const out = over.filter(o => o && base.some(b => b.id === o.id)).map(o => deepMerge(base.find(b => b.id === o.id), o));
+      const out = over.filter(o => o && (o.custom === true || base.some(b => b.id === o.id))).map(o => { const b = base.find(x => x.id === o.id); return b ? deepMerge(b, o) : clone(o); });   // v22: trasele proprii (custom) se păstrează
       base.forEach((b, bi) => {
         if (out.some(o => o.id === b.id)) return;
         let pos = 0;
@@ -844,6 +931,7 @@ function fixSettings(st){
   if (!Array.isArray(st.disc) || !st.disc.length) st.disc = clone(DISC_DEF);
   st.disc = st.disc.filter(t => t && t.id && Array.isArray(t.codes)).map(t => ({id:String(t.id), name:String(t.name || t.id), codes:t.codes.filter(c => c && isNum(+c.v)).map(c => ({v:Math.round(+c.v), color:/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#cccccc', label:String(c.label || '')}))}));
   if (!st.disc.length) st.disc = clone(DISC_DEF);
+  fixCustomTracks(st);
   // v21.4: înălțimea maximă a antetului traselor (px; 0 = automat, se vede tot)
   if (st.display){ const hc = +st.display.hdrCap; st.display.hdrCap = isFinite(hc) && hc > 0 ? Math.min(1200, Math.max(44, Math.round(hc))) : 0; }
   return st;
@@ -867,7 +955,7 @@ function markDirty(){ S.dirty = true; updateTitle(); undoSchedule(); }
 function newWell(name){
   return { id: uid(), name: name || 'Sondă nouă',
     info: {field:'', location:'', company:'', date:'', x:'', y:'', elevSol:null, dfm:null, mr:null, td:null, uwi:'', notes:''},
-    datasets: [], otherStyles: {}, dev: null, casing: [], equip: [], perfs: [], comments: [], tops: [], zones: [], template: 'std', view: {top:null}, offCurves: {}, offWell: {}, trkMap: {}, discMap: {}, show: false };
+    datasets: [], otherStyles: {}, dev: null, casing: [], equip: [], perfs: [], comments: [], tops: [], zones: [], template: 'std', view: {top:null}, offCurves: {}, offWell: {}, trkMap: {}, discMap: {}, trkDup: {}, paper: [], paperCols: {}, show: false };
 }
 let VER_SEQ = 0;   // contor global: după Undo sondele refăcute primesc versiuni noi (cache-urile de axă nu se confundă)
 function invalidate(w){ if (!w) return; delete w._traj; w._ranges = {}; w._ver = ++VER_SEQ; }
@@ -1849,7 +1937,7 @@ function openShiftPanel(pick){
   SHIFT.show(); SHIFT.el.focus({preventScroll:true});
 }
 /* curbe ascunse temporar din antetul trasei (clic pe numele curbei); cheia: trasă | curbă */
-function offKey(d, e){ return d.id + '|' + e.role + (e.role === 'OTHER' ? ':' + e.label.toUpperCase() : ''); }
+function offKey(d, e){ return d.id + '|' + e.role + (e.role === 'OTHER' ? ':' + e.label.toUpperCase() : '') + (e.dup ? '=' + e.dup.id : ''); }
 function markOff(w, d, out){ const o = w && w.offCurves; for (const e of out) e.off = !!(o && o[offKey(d, e)]); return out; }
 function toggleCurve(w, d, e, solo, all){
   w.offCurves = w.offCurves || {};
@@ -1876,7 +1964,8 @@ function toggleCurve(w, d, e, solo, all){
 }
 /* cheia unei curbe pentru mutarea între trase (Setări → Curbe pe trase) și pentru afișarea discretă: rolul (sau O:MNEMONIC), cu prefix R| la fișierele RAS */
 function ekey(ds, c){ return (ds && ds.ras ? 'R|' : '') + (c.role === 'OTHER' ? 'O:' + String(c.mnem).toUpperCase() : c.role); }
-function trkOv(w, ds, c){ const m = w && w.trkMap && w.trkMap[w.template && TPL[w.template] ? w.template : 'std']; return (m && m[ekey(ds, c)]) || null; }
+function trkOv(w, ds, c){ const m = w && w.trkMap && w.trkMap[w.template && TPL[w.template] ? w.template : 'std']; const t = (m && m[ekey(ds, c)]) || null;
+  return t && isCustomId(t) && !activeTracks(w).some(x => x.id === t) ? null : t; }   // v22: trasa proprie ștearsă → curba revine în trasa ei
 function discTpl(id){ return (S.settings.disc || []).find(t => t.id === id) || null; }
 function discOf(w, ds, c){ const id = w && w.discMap && w.discMap[ekey(ds, c)]; return id ? discTpl(id) : null; }
 /* stilul unei curbe mutate din trasa ei: stilul slotului din șablon (dacă există), altfel cel implicit */
@@ -1917,7 +2006,7 @@ function trackEntries(w, d){
     for (const e of ex.values()){ const {ds, c} = e.curves[0]; e.style = movedStyle(w, ds, c, e); e.label = [...e.mn].join('/'); e.unit = [...e.un].join('/'); e.disc = discOf(w, ds, c); out.push(e); }
     const spE = out.find(e => e.role === 'SP');   // anvelopa SP pe scara SP a aceleiași trase
     for (const e of out) if ((e.role === 'SPENVMAX' || e.role === 'SPENVMIN') && spE){ e.style.min = spE.style.min; e.style.max = spE.style.max; e.style.log = false; }
-    return markOff(w, d, out);
+    return markOff(w, d, addDups(w, d, out));
   }
   // trasele „rest” din șablonul RAS: toate curbele sursei care nu au deja o trasă cu sloturi
   const rasOther = d.restAll ? allSlotRoles(activeTracks(w)) : (src === 'ras' || d.rest) ? rasSlotRoles(src) : null;
@@ -1938,7 +2027,7 @@ function trackEntries(w, d){
   }
   const out = [...map.values()].map(e => Object.assign(e, {label:[...e.mn].join('/'), unit:[...e.un].join('/')}));
   out.sort((a, b) => (ROLE_ORDER[a.role] - ROLE_ORDER[b.role]) || a.label.localeCompare(b.label));
-  return markOff(w, d, out);
+  return markOff(w, d, addDups(w, d, out));
 }
 function wellRange(w){
   let lo = Infinity, hi = -Infinity;
@@ -1947,6 +2036,7 @@ function wellRange(w){
   w.casing.forEach(c => ann.push(c.top, c.bot)); w.equip.forEach(e => ann.push(e.top, e.bot));
   w.perfs.forEach(p => ann.push(p.top, p.bot)); w.comments.forEach(c => ann.push(c.md, c.base));
   w.tops.forEach(t => ann.push(t.md)); (w.zones || []).forEach(z => ann.push(z.top, z.base)); ann.push(w.info.td);
+  (w.paper || []).forEach(p => ann.push(p.top, p.base));
   for (const v of ann) if (isNum(v)){ lo = Math.min(lo, v); hi = Math.max(hi, v); }
   if (!isFinite(lo)){ lo = 0; hi = 1000; }
   if (hi - lo < 10) hi = lo + 10;
@@ -1996,7 +2086,21 @@ function layout(w){
     if (k === 'zones' && !(w && w.zones && w.zones.length)) continue;
     L.push({id:t.id, def:t, x, w:t.width}); x += t.width;
   }
+  if (w) x = addExtraTracks(w, L);
   return {tracks:L, totalW:Math.max(x, 1)};
+}
+/* v22: trasele proprii sondei (paper log), intercalate între trasele șablonului */
+function addExtraTracks(w, L){
+  let after = L.findIndex(t => tkind(t.def) === 'depth'), first = 0;
+  for (const name of [...new Set((w.paper || []).map(p => p.name))]){
+    const col = paperCol(w, name); if (!col.visible) continue;
+    const item = {id:col.id, def:col, x:0, w:col.width};
+    if (col.pos === 'first') L.splice(first++, 0, item), after++;
+    else if (col.pos === 'last' || after < 0) L.push(item);
+    else L.splice(++after, 0, item);
+  }
+  let x = 0; for (const t of L){ t.x = x; x += t.w; }
+  return x;
 }
 function fillRows(t){ const nf = (t.def.fills || []).length; return nf ? Math.ceil(nf / (t.w >= 170 ? 2 : 1)) : 0; }
 /* înălțimea naturală a antetului unei trase (toate curbele, umplerile și notele) */
@@ -2005,6 +2109,7 @@ function trackHdrH(w, t){
   if (k === 'curves'){ const fr = fillRows(t), en = trackEntries(w, t.def), nl = trackNotes(w, en).length; return 26 + 24 * en.length + (fr ? 6 + 16 * fr : 0) + (nl ? 6 + 13 * nl : 0); }
   if (k === 'depth') return 26 + 24 * trackEntries(w, t.def).length + 46;
   if (k === 'well') return 26 + WELL_ROW * Math.max(1, wellEls(w).length) + 6;
+  if (k === 'paper') return paperHdrH(w, t);
   return 0;
 }
 function headerHeight(w, L){
@@ -2526,12 +2631,12 @@ function drawEntryHeader(ctx, t, ents, y0){
       return;
     }
     const shs = e.curves.map(x => x.c.shift || 0).filter(v => v), y = y0 + i * 24, st = e.style, col = e.off ? '#aab1c2' : st.color;
-    let lab = e.label + (e.unit ? ' [' + e.unit + ']' : '') + (shs.length ? ' ⇅' + shiftTxt(shs[0]).replace(' m', '') + (shs.some(v => v !== shs[0]) ? '…' : '') : '');
+    let lab = (e.dup ? '⧉ ' : '') + e.label + (e.unit ? ' [' + e.unit + ']' : '') + (shs.length ? ' ⇅' + shiftTxt(shs[0]).replace(' m', '') + (shs.some(v => v !== shs[0]) ? '…' : '') : '');
     const [hx, hw] = halfBox(t, st);   // curbele pe jumătate de trasă (PE, corecția de densitate, timpii de tranzit) au scara pe jumătatea lor
     ctx.fillStyle = col; ctx.font = 'bold 11.5px ' + FONT; ctx.textAlign = 'center';
     if (st.half){   // pe jumătate de trasă: dacă nu încape între valorile scării, se scrie mai mic și fără unitate
       ctx.font = '11px ' + FONT; const room = 2 * (hw / 2 - Math.max(ctx.measureText(fmtScale(st.min)).width, ctx.measureText(fmtScale(st.max) + (st.log ? ' (log)' : '')).width) - 8);
-      ctx.font = 'bold 11px ' + FONT; if (ctx.measureText(lab).width > room){ lab = e.label; ctx.font = 'bold 10px ' + FONT; }
+      ctx.font = 'bold 11px ' + FONT; if (ctx.measureText(lab).width > room){ lab = (e.dup ? '⧉ ' : '') + e.label; ctx.font = 'bold 10px ' + FONT; }
     }
     ctx.fillText(lab, hx + hw / 2, y + 7);
     if (e.off){ const tw = ctx.measureText(lab).width; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx + hw / 2 - tw / 2 - 2, y + 7.5); ctx.lineTo(hx + hw / 2 + tw / 2 + 2, y + 7.5); ctx.stroke(); }
@@ -2580,7 +2685,7 @@ function drawHeader(ctx, w, L, H, mode, nat, scr){
     if (cut){ clipRect(ctx, t.x, HDR_TOP, t.w, Math.max(0, H - HDR_TOP)); ctx.translate(0, -scr); }
     const ents = (k === 'curves' || k === 'depth') ? trackEntries(w, t.def) : [];
     if (k === 'curves'){
-      if (!ents.length){ ctx.fillStyle = '#9aa3b5'; ctx.font = 'italic 11px ' + FONT; ctx.fillText(w ? 'fără curbe încărcate' : '', t.x + t.w / 2, 38); }
+      if (!ents.length){ ctx.fillStyle = '#9aa3b5'; ctx.font = 'italic 11px ' + FONT; ctx.fillText(!w ? '' : t.def.custom ? 'goală — trageți curbe aici (▥⁺)' : 'fără curbe încărcate', t.x + t.w / 2, 38, t.w - 8); }
       drawEntryHeader(ctx, t, ents, 23);
       const fills = t.def.fills || [];
       if (fills.length && ents.length){
@@ -2589,7 +2694,7 @@ function drawHeader(ctx, w, L, H, mode, nat, scr){
           const x = t.x + 4 + (i % per) * cw, y = 23 + ents.length * 24 + 6 + Math.floor(i / per) * 16;
           ctx.fillStyle = fillPaint(ctx, f); ctx.globalAlpha = isNum(f.alpha) ? clamp(f.alpha, 0, 1) : 1; ctx.fillRect(x, y, 18, 11); ctx.globalAlpha = 1;
           ctx.strokeStyle = '#7a8296'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, 17, 10);
-          ctx.fillStyle = '#1d2433'; ctx.font = '10.5px ' + FONT; ctx.textAlign = 'left'; ctx.fillText(f.label || '', x + 22, y + 6);
+          ctx.fillStyle = '#1d2433'; ctx.font = '10.5px ' + FONT; ctx.textAlign = 'left'; ctx.fillText(f.label || '', x + 22, y + 6, Math.max(20, cw - 26));
         });
       }
       const notes = trackNotes(w, ents);
@@ -2606,6 +2711,7 @@ function drawHeader(ctx, w, L, H, mode, nat, scr){
       if (dc.c2){ ctx.fillStyle = '#1565c0'; ctx.fillText(dc.c2, t.x + t.w / 2, yb + 26); }
       ctx.fillStyle = '#6a7591'; ctx.font = '11px ' + FONT; ctx.fillText('1:' + fmt(S.scale, 0), t.x + t.w / 2, nat - 9);
     } else if (k === 'well') drawWellLegend(ctx, w, t);
+    else if (k === 'paper') drawPaperHeader(ctx, w, t);
     ctx.restore();
     // curbe ascunse de limita de înălțime: „▴ +N” (deasupra) și „▾ +N” (dedesubt); rotița mausului pe antet derulează
     if (cut){
@@ -2726,6 +2832,7 @@ function drawBody(ctx, w, L, axTop, H, mode, collect){
       }
     }
   }
+  for (const t of L.tracks) if (tkind(t.def) === 'paper') drawPaperTrack(ctx, w, t, axTop, H, mode);
   const depthT = L.tracks.find(t => tkind(t.def) === 'depth'), wellT = L.tracks.find(t => tkind(t.def) === 'well'), zoneT = L.tracks.find(t => tkind(t.def) === 'zones');
   if (depthT) drawDepthTrack(ctx, w, depthT, ents[depthT.id] || [], axTop, axBot, ppm, mode, g, H);
   if (zoneT) drawZoneTrack(ctx, w, zoneT, yOf, H, hits);
@@ -2772,7 +2879,7 @@ function stepSpan(ax, i){ const n = ax.length, h0 = n > 1 ? (ax[1] - ax[0]) / 2 
   return [i > 0 ? (ax[i - 1] + ax[i]) / 2 : ax[i] - h0, i < n - 1 ? (ax[i] + ax[i + 1]) / 2 : ax[i] + h1]; }
 function drawFills(ctx, w, t, ents, axTop, axBot, ppm, mode){
   const fills = t.def.fills; if (!fills || !fills.length) return;
-  const byRole = {}; for (const e of ents) if (!e.off && !e.disc){ const r = fillRef(e); if (!byRole[r]) byRole[r] = e; if (!byRole[e.role]) byRole[e.role] = e; }
+  const byRole = {}; for (const {ref:r, e} of fillRefs(ents)) if (!e.off){ if (!byRole[r]) byRole[r] = e; if (!byRole[e.role]) byRole[e.role] = e; }
   const lo = t.x, hi = t.x + t.w, cl = x => x < lo ? lo : x > hi ? hi : x;
   for (const f of fills){
     const ea = byRole[f.a]; if (!ea) continue;
@@ -2786,7 +2893,7 @@ function drawFills(ctx, w, t, ents, axTop, axBot, ppm, mode){
     ctx.fillStyle = fillPaint(ctx, f); ctx.globalAlpha = isNum(f.alpha) ? clamp(f.alpha, 0, 1) : 1;
     for (const {ds, c} of ea.curves){
       let cb = null;
-      if (eb){ const m = eb.curves.find(x => x.ds === ds); if (!m) continue; cb = m.c; }
+      if (eb){ const m = eb.curves.find(x => x.ds === ds); cb = m ? m.c : {data:resampleTo(eb, ds)}; }
       const ax = axArr(w, ds, mode), n = ax.length; if (!n) continue;
       const i0 = Math.max(0, lowerBound(ax, axTop) - 1), i1 = Math.min(n - 1, lowerBound(ax, axBot) + 1);
       let A = [], B = [], Y = [];
@@ -3187,7 +3294,9 @@ function drawOverlay(){
   if (V.mouse && !V.resize){
     const y = Math.round(V.mouse.y) + 0.5;
     ctx.strokeStyle = 'rgba(32,61,136,.8)'; ctx.lineWidth = 1; ctx.setLineDash([5, 3]);
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(vw, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(vw, y);
+    if (S.settings.display.vLine){ const x = Math.round(V.mouse.x) + 0.5; ctx.moveTo(x, 0); ctx.lineTo(x, V.bodyH); }   // v22: proiecția verticală, pe toată înălțimea logului
+    ctx.stroke(); ctx.setLineDash([]);
     // adâncimea fiecărei sonde la cursor (cu flatten pe top, adâncimile diferă de la o sondă la alta)
     for (const p of V.panels){
       const depthT = depthOf(p); if (!depthT) continue;
@@ -3292,10 +3401,10 @@ function showTip(html, cx, cy){
 /* ------------------------------ interacțiune mouse ------------------------------ */
 /* x în coordonatele secțiunii (pixeli de la stânga primei sonde) */
 function nearBoundary(cx){ for (const p of V.panels) for (const t of p.L.tracks) if (Math.abs(cx - (p.x0 + t.x + t.w)) <= 4) return {t, p}; return null; }
-function startResize(nb, clientX){ V.resize = {id:nb.t.id, x0:clientX, w0:nb.t.w, w:nb.p.w}; document.body.style.cursor = 'col-resize'; }
+function startResize(nb, clientX){ V.resize = {id:nb.t.id, def:nb.t.def, x0:clientX, w0:nb.t.w, w:nb.p.w}; document.body.style.cursor = 'col-resize'; }
 window.addEventListener('mousemove', e => {
   if (!V.resize) return;
-  const def = activeTracks(V.resize.w).find(t => t.id === V.resize.id); if (!def) return;
+  const def = activeTracks(V.resize.w).find(t => t.id === V.resize.id) || (tkind(V.resize.def) === 'paper' ? V.resize.def : null); if (!def) return;
   def.width = clamp(Math.round(V.resize.w0 + e.clientX - V.resize.x0), tkind(def) === 'depth' ? 50 : 40, 1200);
   updateGeometry(); render();
 });
@@ -3340,6 +3449,7 @@ function scrollWellIntoView(w){
   if (p.x0 < sc.scrollLeft || p.x0 + Math.min(p.L.totalW, sc.clientWidth) > sc.scrollLeft + sc.clientWidth) sc.scrollLeft = Math.max(0, p.x0 - 10);
   requestRender();
 }
+function trackAt(p, cx){ const lx = cx - p.x0; return p.L.tracks.find(t => lx >= t.x && lx < t.x + t.w) || null; }
 function initMouse(){
   const ov = $('#ov'), hdr = $('#hdr'), sc = $('#scroller');
   const cxOf = pos => pos.x + sc.scrollLeft;
@@ -3355,6 +3465,7 @@ function initMouse(){
     const t = p.L.tracks.find(t => lx >= t.x && lx < t.x + t.w); if (!t) return null;
     const k = tkind(t.def);
     if (k === 'well'){ const els = wellEls(p.w), i = Math.round((y - 31) / WELL_ROW); return (i >= 0 && i < els.length && Math.abs(y - 31 - i * WELL_ROW) <= WELL_ROW / 2) ? {wel:els[i], p, w:p.w} : null; }
+    if (k === 'paper') return {paper:t.def, p, w:p.w};
     if (k !== 'curves' && k !== 'depth') return null;
     const i = Math.floor((y - 23) / 24), ents = trackEntries(p.w, t.def);
     if (y >= 23 && i >= 0 && i < ents.length) return {w:p.w, d:t.def, e:ents[i], p};
@@ -3368,12 +3479,13 @@ function initMouse(){
     hdr.title = !hit ? '' : hit.grip ? 'Trageți în sus / jos: antet mai mic / mai mare (curbele care nu mai încap se văd derulând cu rotița mausului pe antet) · dublu-clic: antet complet ↔ compact'
       : hit.strip === 'hide' ? 'Scoate sonda ' + hit.w.name + ' din secțiune (rămâne în proiect; o reafișați din panoul „Sonde”)'
       : hit.strip ? 'Clic: sonda activă · dublu-clic: Info sondă și curbe' : hit.depth ? 'Clic: alegeți adâncimea principală (implicită) și a doua coloană'
+      : hit.paper ? 'Paper log · dublu-clic: reglare (top, bază, ancore)'
       : hit.wel ? (wellOff(hit.w, hit.wel.k) ? 'Clic: afișează ' : 'Clic: ascunde ') + hit.wel.l + ' · Ctrl + clic: doar acest element · Shift + clic: în toate sondele afișate'
       : (hit.e.off ? 'Clic: afișează ' : 'Clic: ascunde ') + hit.e.label + ' · Ctrl + clic: doar această curbă pe trasă (încă o dată: toate) · Shift + clic: în toate sondele afișate · clic dreapta: deplasare în adâncime · dublu-clic: setări';
   });
   hdr.addEventListener('click', e => {
     const pos = evPos(e, hdr); if ((pos.y < NAME_H + V.trkH && nearBoundary(cxOf(pos))) || e.detail > 1){ clearTimeout(hdrTmr); return; }
-    const hit = hdrHit(pos); if (!hit || hit.grip) return; const solo = e.ctrlKey || e.metaKey, all = e.shiftKey;
+    const hit = hdrHit(pos); if (!hit || hit.grip) return; if (hit.paper){ setActive(hit.w); return; } const solo = e.ctrlKey || e.metaKey, all = e.shiftKey;
     if (hit.strip === 'hide'){ hideFromSection(hit.w); return; }
     if (hit.strip){ setActive(hit.w); return; }
     if (hit.depth){ setActive(hit.w); openDepthMenu(e.clientX, e.clientY); return; }
@@ -3397,7 +3509,7 @@ function initMouse(){
     if (pos.y >= NAME_H + V.trkH){ toggleHdrCompact(); return; }
     if (nearBoundary(cxOf(pos))) return; const hit = hdrHit(pos);
     if (hit && hit.strip === 'hide') return; if (hit) setActive(hit.w);
-    if (hit && hit.strip) dlgInfo(); else if (!hit || !hit.depth) dlgSettings('curbe'); });
+    if (hit && hit.strip) dlgInfo(); else if (hit && hit.paper) dlgPaper(); else if (!hit || !hit.depth) dlgSettings('curbe'); });
   const gdragMove = e => {   // tragerea unei fantome (mutare sau întindere); și în afara secțiunii (cursorul poate ieși din canvas)
     const pos = evPos(e, ov), gd = V.gdrag; V.mouse = pos;
     if (!(e.buttons & 1)){ V.gdrag = null; gd.g.at = {...gd.at0}; gd.g.kn = gd.kn0.map(k => ({...k})); ov.style.cursor = ''; showTip(null); render(); return; }   // butonul a fost eliberat în afara ferestrei: tragerea se anulează
@@ -3448,6 +3560,14 @@ function initMouse(){
     const nb = nearBoundary(cx); if (nb){ e.preventDefault(); startResize(nb, e.clientX); return; }
     const p = panelAt(cx); if (!p || !W()) return;
     e.preventDefault();
+    if (e.shiftKey && !V.ghostMode){   // v22: Shift + trage pe o trasă paper log = mută scanul în adâncime
+      const t = trackAt(p, cx);
+      if (t && tkind(t.def) === 'paper'){
+        if (p.w !== W()) setActive(p.w);
+        const items = (p.w.paper || []).filter(x => x.name === t.def.title);
+        V.pdrag = {p, md0:mdAtY(pos.y, p), items, orig:items.map(x => ({top:x.top, base:x.base, ties:clone(x.ties || [])})), d:0, clientY0:e.clientY}; V.sel = null; showTip(null); return;
+      }
+    }
     if (V.ghostMode){
       const gh = ghostAt(cx, pos.y);
       if (gh){
@@ -3489,13 +3609,24 @@ function initMouse(){
     }
     V.sel = null; drawOverlay();
   });
+  window.addEventListener('mousemove', e => {
+    const pd = V.pdrag; if (!pd) return;
+    const md = mdAtY(evPos(e, ov).y, pd.p); if (!isNum(md)) return;
+    const d = Math.round((md - pd.md0) * 100) / 100;
+    pd.items.forEach((x, i) => { const o = pd.orig[i]; x.top = o.top; x.base = o.base; x.ties = clone(o.ties); paperShift(x, d); });
+    pd.d = d; ov.style.cursor = 'ns-resize'; showTip(`Paper log: ${d >= 0 ? '+' : ''}${fmt(d, 2)} m`, e.clientX, e.clientY); requestRender();
+  });
+  window.addEventListener('mouseup', () => {
+    const pd = V.pdrag; if (!pd) return; V.pdrag = null; ov.style.cursor = ''; showTip(null);
+    if (Math.abs(pd.d) > 1e-9){ afterEdit(); toast(`Paper log mutat cu ${pd.d >= 0 ? '+' : ''}${fmt(pd.d, 2)} m — Ctrl+Z anulează.`); } else render();
+  });
   const ctxAt = (clientX, clientY, pos) => {
     const cx = cxOf(pos), p = panelAt(cx); if (!p || !W()) return;
     const gh = ghostAt(cx, pos.y); if (gh){ showTip(null); openGhostCtx(clientX, clientY, gh.g, gh); return; }
     if (p.w !== W()) setActive(p.w);
     const md = mdAtY(pos.y, p), hh = hitTest(cx, pos.y);
     if (V.sel && (V.sel.w !== p.w || !(md >= V.sel.a && md <= V.sel.b))) V.sel = null;
-    drawOverlay(); openCtx(clientX, clientY, md, hh);
+    drawOverlay(); V.ctxTrack = trackAt(p, cx); openCtx(clientX, clientY, md, hh); V.ctxTrack = null;
   };
   ov.addEventListener('contextmenu', e => {
     e.preventDefault(); if (!W()) return;
@@ -3567,7 +3698,13 @@ function openCtx(cx, cy, md, hh){
     });
     sep(); add('Anulează selecția', () => { V.sel = null; drawOverlay(); });
   } else {
-    const d = r1(md);
+    const d = r1(md), ct = V.ctxTrack;
+    if (ct && tkind(ct.def) === 'paper'){
+      const pl = paperMdUnder(w, ct.def.title, md);
+      if (pl) add(`📌 Paper log: punct de ancorare aici (${fmt(md, 2)} m)…`, () => paperAnchorAt(w, pl, md));
+      add('📜 Paper log: reglare top / bază / ancore…', () => pl ? dlgPaperEdit(w, pl, null) : dlgPaper()); sep();
+    }
+    if (ct && tkind(ct.def) === 'curves' && !ct.def.disc){ add(`🎨 Editează umplerile trasei „${ct.def.title}”…`, () => dlgFills(ct.id)); sep(); }
     add(`Comentariu la ${fmt(d, 1)} m`, () => dlgComments({md:d}));
     add(`Perforatură propusă de la ${fmt(d, 1)} m`, () => dlgPerfs({stare:'propus', top:d, bot:r1(d + 1)}));
     add(`Perforatură executată (veche) de la ${fmt(d, 1)} m`, () => dlgPerfs({stare:'activ', top:d, bot:r1(d + 1)}));
@@ -3609,7 +3746,7 @@ async function deleteHit(hh){
 
 /* ------------------------------ ferestre (modal) ------------------------------ */
 const openModals = [];
-function modal({title, width = 720, body, buttons = [], onClose, head}){
+function modal({title, width = 720, body, buttons = [], onClose, head, dock}){
   const back = h('div', {class:'mback'});
   const box = h('div', {class:'modal', style:`width:${width}px`});
   const mb = h('div', {class:'mb'}), mf = h('div', {class:'mf'});
@@ -3618,7 +3755,18 @@ function modal({title, width = 720, body, buttons = [], onClose, head}){
   if (typeof body === 'string') mb.innerHTML = body; else if (body) mb.appendChild(body);
   buttons.forEach(b => mf.appendChild(h('button', {type:'button', class:'btn' + (b.cls ? ' ' + b.cls : ''), style:b.left ? 'margin-right:auto' : '', onclick:() => b.onClick ? b.onClick(api) : api.close()}, b.label)));
   back.appendChild(box); document.body.appendChild(back); openModals.push(api);
+  if (dock){ back.classList.add('dock'); dragModal(box); }
   return api;
+}
+function dragModal(box){   // v22: fereastra andocată se poate muta trăgând de titlu
+  const head = box.querySelector('.mh'); let x = 0, y = 0;
+  head.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button,select')) return;
+    const x0 = e.clientX - x, y0 = e.clientY - y; head.setPointerCapture(e.pointerId);
+    const mv = ev => { x = ev.clientX - x0; y = clamp(ev.clientY - y0, -10, innerHeight - 60); box.style.transform = `translate(${x}px,${y}px)`; };
+    const up = () => { head.removeEventListener('pointermove', mv); head.removeEventListener('pointerup', up); };
+    head.addEventListener('pointermove', mv); head.addEventListener('pointerup', up);
+  });
 }
 function askConfirm(msg, ok = 'Da', danger = false){
   return new Promise(res => {
@@ -3940,15 +4088,17 @@ function dlgComments(prefill, hlId){
 function dlgTops(prefill, hlId){
   const w = needWell(); if (!w) return;
   const cols = [{k:'tip', l:'Tip', t:'sel', opts:MK_TIP.map(m => ({v:m.v, l:m.l})), w:170}, {k:'name', l:'Denumire', t:'text', list:topNames().map(o => o.name), tip:'Același nume în mai multe sonde = același top: linii de corelare și flatten. Lista propune numele folosite în proiect.'},
-    {k:'md', l:'MD (m)', t:'num', w:100}, {k:'tvd', l:'TVD (m)', t:'ro', w:80}, {k:'color', l:'Culoare', t:'color', w:50, def:'#203d88'}];
+    {k:'md', l:'MD (m)', t:'num', w:100}, {k:'tvd', l:'TVD (m)', t:'ro', w:80}, {k:'tvdss', l:'TVDSS (m)', t:'ro', w:80}, {k:'color', l:'Culoare', t:'color', w:50, def:'#203d88'}];
   const T = trajOf(w), errBox = h('div');
-  const tb = etable(cols, sortBy(w.tops, 'md').map(t => Object.assign({}, t, {tvd: T && isNum(t.md) ? fmt(mdToTvd(T, t.md), 2) : ''})));
+  const depthsTxt = md => { const d = topDepths(w, md); return {tvd:isNum(d.tvd) ? fmt(d.tvd, 2) : '', tvdss:isNum(d.tvdss) ? fmt(d.tvdss, 2) : ''}; };
+  const tb = etable(cols, sortBy(w.tops, 'md').map(t => Object.assign({}, t, depthsTxt(t.md))));
+  tb.tbody.addEventListener('input', e => { if (e.target.dataset.k !== 'md') return; const tr = e.target.closest('tr'), d = depthsTxt(parseNum(e.target.value)); for (const k of ['tvd', 'tvdss']) tr.querySelector(`[data-k=${k}]`).textContent = d[k]; });
   tb.tbody.addEventListener('change', e => {
     if (e.target.dataset.k === 'tip'){ const tr = e.target.closest('tr'), c = tr.querySelector('[data-k=color]'); c.value = (MK_MAP[e.target.value] || MK_MAP.top).c; }
   });
   const body = h('div', {}, h('div', {class:'row'}, h('button', {class:'btn small', type:'button', onclick:() => tb.addRow({tip:'top', color:'#203d88'}, true)}, '+ Marker'),
     h('span', {class:'hint'}, 'Liniile se trasează pe toate trasele (se pot ascunde din Setări → Afișare). Același nume în mai multe sonde (fără diferențe de litere mari / mici) = același top: linii de corelare între sonde și flatten; denumirea propune numele folosite deja în proiect.')), tb.el, errBox);
-  modal({title:'Topuri / markeri — ' + w.name, width:820, body, head:wellSwitch(w, () => dlgTops()), buttons:[{label:'Anulează'}, {label:'Aplică', cls:'primary', onClick:a => {
+  modal({title:'Topuri / markeri — ' + w.name, width:900, body, head:wellSwitch(w, () => dlgTops()), buttons:[{label:'▦ Tabel MD / TVDSS…', left:true, onClick:a => { a.close(); dlgTopsSheet(); }}, {label:'Anulează'}, {label:'Aplică', cls:'primary', onClick:a => {
     const {rows, errs} = tb.getRows();
     rows.forEach(r => { if (!isNum(r.md)){ errs.push(`Rândul ${r._row}: lipsește adâncimea MD.`); tb.markBad(r._tr, 'md'); } });
     if (errs.length){ showErrs(errBox, errs); return; }
@@ -5273,7 +5423,7 @@ function dlgDeviation(file){
       h('button', {class:'btn small', type:'button', onclick:() => { tb.clear(); upd(); }}, 'Golește tabelul'),
       h('span', {class:'hint'}, 'Puteți lipi din Excel (Ctrl+V) coloanele MD, înclinare, azimut. Calcul: metoda razei minime de curbură.'), fin),
     tb.el, sum, errBox);
-  modal({title:'Deviație și elevații — ' + w.name, width:1000, body, head:wellSwitch(w, () => dlgDeviation()), buttons:[{label:'Anulează'}, {label:'Aplică', cls:'primary', onClick:a => {
+  const apply = a => {
     const errs = [];
     const sol = parseNum(fSol.value), dfm = parseNum(fDfm.value), mr = parseNum(fMr.value);
     [[sol, 'Elevație sol'], [dfm, 'DFM'], [mr, 'MR']].forEach(([v, n]) => { if (isNaN(v)) errs.push(n + ' nu este un număr valid.'); });
@@ -5290,12 +5440,14 @@ function dlgDeviation(file){
     st.sort((x, y) => x.md - y.md);
     for (let i = 1; i < st.length; i++) if (Math.abs(st[i].md - st[i - 1].md) < 1e-9){ errs.push(`MD ${fmt(st[i].md, 2)} apare de două ori.`); break; }
     if (mode === 'survey' && !st.length) errs.push('Pentru sonda deviată completați cel puțin o stație.');
-    if (errs.length){ showErrs(errBox, errs); return; }
+    if (errs.length){ showErrs(errBox, errs); return false; }
     I.elevSol = sol; I.dfm = dfm; I.mr = (isNum(sol) && isNum(dfm)) ? null : mr;
     w.dev = {mode, stations:st, source:(w.dev && w.dev.source) || ''};
     a.close(); afterEdit();
     if (mode !== 'none' && S.axisMode !== 'MD' && effMode(w) === 'MD') toast('Axa ' + S.axisMode + ' nu este disponibilă pentru această sondă — se afișează în MD.');
-  }}]});
+    return true;
+  };
+  modal({title:'Deviație și elevații — ' + w.name, width:1000, body, head:wellSwitch(w, () => dlgDeviation()), buttons:[{label:'⬇ Export pentru Petrel…', left:true, onClick:a => { if (apply(a)) dlgDevExport(); }}, {label:'Anulează'}, {label:'Aplică', cls:'primary', onClick:apply}]});
   updMr(); upd();
   if (file) loadFile(file);
 }
@@ -5387,7 +5539,7 @@ function vtplMake(name, inc, w){
   if (inc.afis) t.settings.display = clone(S.settings.display);
   if (inc.scara) t.scale = S.scale;
   if (inc.other){ t.curveStyles = {}; for (const x of (w ? [w] : S.wells)) Object.assign(t.curveStyles, clone(x.otherStyles || {})); }
-  if (inc.pos && w){ t.trkMap = clone(w.trkMap || {}); t.discMap = clone(w.discMap || {}); t.template = w.template; }
+  if (inc.pos && w){ t.trkMap = clone(w.trkMap || {}); t.trkDup = clone(w.trkDup || {}); t.discMap = clone(w.discMap || {}); t.template = w.template; }
   return t;
 }
 function vtplSummary(t){ return (t.parts || []).map(k => ({stil:'curbe și trase', disc:'discrete', afis:'afișare', other:'alte curbe' + (t.curveStyles ? ` (${Object.keys(t.curveStyles).length})` : ''), pos:'mutări / discrete', scara:'scara 1:' + (t.scale || '?')})[k]).join(' · '); }
@@ -5401,7 +5553,7 @@ function vtplApply(t, scope){
   if (P.has('stil')) done.push('curbele, trasele și umplerile'); if (P.has('disc')) done.push('șabloanele discrete'); if (P.has('afis')) done.push('setările de afișare');
   if (P.has('scara') && isNum(t.scale)){ S.scale = t.scale; done.push('scara 1:' + fmt(t.scale, 0)); }
   if (P.has('other') && t.curveStyles){ let n = 0; for (const w of wells) for (const ds of w.datasets) for (const c of ds.curves){ const k = String(c.mnem).toUpperCase(); if (c.role === 'OTHER' && t.curveStyles[k]){ w.otherStyles[k] = clone(t.curveStyles[k]); n++; } } done.push(`stilul a ${n} „alte curbe” potrivite după mnemonic`); }
-  if (P.has('pos')) for (const w of wells){ w.trkMap = clone(t.trkMap || {}); w.discMap = Object.assign({}, w.discMap || {}, clone(t.discMap || {})); if (t.template && TPL[t.template]) w.template = t.template; }
+  if (P.has('pos')) for (const w of wells){ w.trkMap = clone(t.trkMap || {}); w.trkDup = clone(t.trkDup || {}); fixDups(w); w.discMap = Object.assign({}, w.discMap || {}, clone(t.discMap || {})); if (t.template && TPL[t.template]) w.template = t.template; }
   if (P.has('pos')) done.push('mutările între trase / afișarea discretă' + (scope === 'all' ? ' (toate sondele)' : ' (sonda curentă)'));
   S.wells.forEach(invalidate); markDirty(); updateGeometry(); refresh(); syncUI();
   return done;
@@ -6261,6 +6413,7 @@ function rnMigrate(w, c, oldMn, newMn){
   if (c.role !== 'OTHER') return;
   const mv = (m, ko, kn) => { if (m && m[ko] !== undefined){ if (m[kn] === undefined) m[kn] = m[ko]; if (!stillW) delete m[ko]; } };
   for (const m of Object.values(w.trkMap || {})) for (const pf of ['', 'R|']) mv(m, pf + 'O:' + o, pf + 'O:' + n);
+  for (const l of Object.values(w.trkDup || {})) for (const d of l) for (const pf of ['', 'R|']) if (d.key === pf + 'O:' + o) d.key = pf + 'O:' + n;
   for (const pf of ['', 'R|']) mv(w.discMap, pf + 'O:' + o, pf + 'O:' + n);
   if (w.offCurves) for (const k of Object.keys(w.offCurves)){
     const i = k.indexOf('|OTHER:'); if (i > 0 && k.slice(i + 7) === o){ const nk = k.slice(0, i + 7) + n; if (w.offCurves[nk] === undefined) w.offCurves[nk] = w.offCurves[k]; if (!stillW) delete w.offCurves[k]; }
@@ -7097,93 +7250,14 @@ const FILL_PAL = ['#f3d250', '#9fd6bb', '#7fc8f8', '#f4a6a6', '#c8a165', '#b39dd
 const FILL_TYPES = [['edgeL', 'Margine stânga → log A'], ['edgeR', 'Log A → margine dreapta'], ['between', 'Log A → log B (doar unde A e la stânga lui B)'], ['cross', 'Log B → log A (doar unde A e la dreapta lui B)'], ['both', 'Între A și B, oricare ar fi ordinea'],
   ['valL', 'Log A → valoare (log la stânga valorii)'], ['valR', 'Valoare → log A (log la dreapta valorii)'], ['valB', 'Valoare ↔ log A (ambele părți)']];
 const fillKind = f => f.type === 'edge' ? (f.edge === 'left' ? 'edgeL' : 'edgeR') : f.type === 'value' ? ({left:'valL', right:'valR'}[f.side] || 'valB') : f.type === 'cross' ? 'cross' : f.type === 'both' ? 'both' : 'between';
-function dlgFills(trackId){
-  const w = W();
-  const tplOf = () => (w && TPL[w.template]) ? w.template : 'std';
-  let tpl = tplOf();
-  const snapS = clone(S.settings); let applied = false;
-  const live = () => { if (w) invalidate(w); updateGeometry(); render(); };
-  const box = h('div'), errBox = h('div');
-  let tid = trackId || null;
-  const draw = () => {
-    box.innerHTML = '';
-    const arr = S.settings[TPL[tpl].key], tracks = arr.filter(t => tkind(t) === 'curves' && !t.disc);
-    if (!tracks.some(t => t.id === tid)) tid = (tracks.find(t => w && trackEntries(w, t).length) || tracks[0]).id;
-    const t = arr.find(x => x.id === tid);
-    const tsel = h('select'); TEMPLATES.forEach(x => tsel.appendChild(h('option', {value:x.v}, x.l))); tsel.value = tpl;
-    tsel.addEventListener('change', () => { tpl = tsel.value; tid = null; draw(); });
-    const ksel = h('select'); tracks.forEach(x => ksel.appendChild(h('option', {value:x.id}, x.title + (w && trackEntries(w, x).length ? '' : ' (fără curbe în sonda curentă)')))); ksel.value = tid;
-    ksel.addEventListener('change', () => { tid = ksel.value; draw(); });
-    box.appendChild(h('div', {class:'row'}, h('b', {}, 'Șablon:'), tsel, h('b', {}, 'Trasa:'), ksel));
-    // curbele trasei (în ordinea din antet) = opțiunile pentru log A / log B
-    const ents = w && tpl === tplOf() ? trackEntries(w, t).filter(e => !e.disc) : [];
-    const refs = ents.map(e => [fillRef(e), e.label + (e.unit ? ' [' + e.unit + ']' : '')]);
-    for (const sl of (t.slots || [])) if (!refs.some(r => r[0] === sl.role)) refs.push([sl.role, (ROLE_NAMES[sl.role] || sl.role) + ' (lipsește în sondă)']);
-    t.fills = t.fills || [];
-    for (const f of t.fills) for (const k of ['a', 'b']) if (f[k] && !refs.some(r => r[0] === f[k])) refs.push([f[k], f[k].replace(/^O:/, '') + ' (lipsește în sondă)']);
-    box.appendChild(h('div', {class:'hint', style:'margin:2px 0 6px'}, ents.length ? 'Curbele trasei, de la stânga la dreapta în antet: ' + ents.map(e => e.label).join(' · ') : 'Sonda curentă nu are curbe în această trasă — umplerile se păstrează și apar la sondele care au curbele.'));
-    const tb = h('tbody');
-    const refSel = (f, k) => { const s2 = h('select'); if (k === 'b') s2.appendChild(h('option', {value:''}, '—')); refs.forEach(([v, l]) => s2.appendChild(h('option', {value:v}, l))); s2.value = f[k] || ''; s2.addEventListener('change', () => { f[k] = s2.value; live(); }); return s2; };
-    t.fills.forEach((f, i) => {
-      const ty = h('select'); FILL_TYPES.forEach(([v, l]) => ty.appendChild(h('option', {value:v}, l))); ty.value = fillKind(f);
-      let bSel = refSel(f, 'b'); bSel.disabled = f.type === 'edge';
-      if (f.type === 'value'){   // valoarea fixă, în unitățile logului A
-        const ent = ents.find(e => fillRef(e) === f.a), vi = h('input', {type:'text', value:numIn(f.v), title:'Valoarea fixă, în unitățile logului A' + (ent && ent.unit ? ' (' + ent.unit + ')' : ''), style:'width:72px;text-align:right'});
-        vi.addEventListener('input', () => { const v = parseNum(vi.value); if (isNum(v)){ vi.classList.remove('bad'); f.v = v; live(); } else vi.classList.add('bad'); });
-        bSel = h('span', {style:'white-space:nowrap'}, 'valoare ', vi, ent && ent.unit ? ' ' + ent.unit : '');
-      }
-      ty.addEventListener('change', () => { const v = ty.value;
-        if (v === 'edgeL' || v === 'edgeR'){ f.type = 'edge'; f.edge = v === 'edgeL' ? 'left' : 'right'; delete f.b; delete f.v; delete f.side; }
-        else if (v.startsWith('val')){
-          if (f.type !== 'value' || !isNum(f.v)){ const e = ents.find(x => fillRef(x) === f.a), st = e && e.style; f.v = st && isNum(st.min) && isNum(st.max) ? Number((st.log ? Math.sqrt(st.min * st.max) : (st.min + st.max) / 2).toPrecision(3)) : 0; }
-          f.type = 'value'; f.side = {valL:'left', valR:'right', valB:'both'}[v]; delete f.edge; delete f.b;
-        }
-        else { f.type = v; delete f.edge; delete f.v; delete f.side; if (!f.b){ const o = refs.find(r => r[0] !== f.a); f.b = o ? o[0] : f.a; } } live(); draw(); });
-      const ci = h('input', {type:'color', value:/^#[0-9a-f]{6}$/i.test(f.color) ? f.color : '#cccccc'}); ci.addEventListener('input', () => { f.color = ci.value; live(); });
-      const al = h('input', {type:'range', min:'10', max:'100', step:'5', value:String(Math.round((isNum(f.alpha) ? f.alpha : 1) * 100)), style:'width:80px'}), alT = h('span', {style:'width:34px;display:inline-block'}, al.value + '%');
-      al.addEventListener('input', () => { f.alpha = +al.value / 100; alT.textContent = al.value + '%'; live(); });
-      const pt = h('select'); [['', 'plin'], ['dash', 'hașurat'], ['dots', 'puncte']].forEach(([v, l]) => pt.appendChild(h('option', {value:v}, l))); pt.value = f.pattern || '';
-      pt.addEventListener('change', () => { if (pt.value) f.pattern = pt.value; else delete f.pattern; live(); });
-      const lb = h('input', {type:'text', value:f.label || '', style:'width:120px'}); lb.addEventListener('input', () => { f.label = lb.value; live(); });
-      const mv = d => () => { const j = i + d; [t.fills[i], t.fills[j]] = [t.fills[j], t.fills[i]]; live(); draw(); };
-      tb.appendChild(h('tr', {}, h('td', {}, String(i + 1)), h('td', {}, ty), h('td', {}, refSel(f, 'a')), h('td', {}, bSel), h('td', {}, ci), h('td', {style:'white-space:nowrap'}, al, alT), h('td', {}, pt), h('td', {}, lb),
-        h('td', {style:'white-space:nowrap'}, h('button', {class:'btn small', type:'button', disabled:i === 0, title:'Desenează mai devreme (dedesubt)', onclick:mv(-1)}, '▲'), ' ',
-          h('button', {class:'btn small', type:'button', disabled:i === t.fills.length - 1, title:'Desenează mai târziu (deasupra)', onclick:mv(1)}, '▼'), ' ',
-          h('button', {class:'btn small danger', type:'button', title:'Șterge umplerea', onclick:() => { t.fills.splice(i, 1); live(); draw(); }}, '✕'))));
-    });
-    if (!t.fills.length) tb.appendChild(h('tr', {}, h('td', {colspan:'9', style:'text-align:left;color:#6a7591'}, 'Trasa nu are umpleri. Adăugați una sau generați succesiunea margine → log 1 → log 2 → … → margine.')));
-    box.appendChild(h('div', {class:'etwrap', style:'max-height:330px'}, h('table', {class:'etable'}, h('thead', {}, h('tr', {}, ['#', 'Tip', 'Log A', 'Log B / valoare', 'Culoare', 'Opacitate', 'Model', 'Etichetă (antet)', ''].map(x => h('th', {}, x)))), tb)));
-    const add = () => { const a = refs[0] ? refs[0][0] : ''; t.fills.push({type:'edge', a, edge:'left', color:FILL_PAL[t.fills.length % FILL_PAL.length], alpha:0.6, label:''}); live(); draw(); };
-    const gen = () => {
-      if (ents.length < 1){ showErrs(errBox, ['Sonda curentă nu are curbe în această trasă — succesiunea se generează din curbele afișate.']); return; }
-      const L = ents.map(e => [fillRef(e), e.label]), F2 = [];
-      F2.push({type:'edge', a:L[0][0], edge:'left', label:'margine – ' + L[0][1]});
-      for (let k = 1; k < L.length; k++) F2.push({type:'between', a:L[k - 1][0], b:L[k][0], label:L[k - 1][1] + ' – ' + L[k][1]});
-      F2.push({type:'edge', a:L[L.length - 1][0], edge:'right', label:L[L.length - 1][1] + ' – margine'});
-      F2.forEach((f, k) => Object.assign(f, {color:FILL_PAL[k % FILL_PAL.length], alpha:0.55}));
-      // marginile se desenează primele, umplerile dintre loguri deasupra lor (unde curbele se încrucișează, banda dintre ele rămâne vizibilă)
-      t.fills = F2.filter(f => f.type === 'edge').concat(F2.filter(f => f.type !== 'edge')); showErrs(errBox, []); live(); draw();
-    };
-    box.appendChild(h('div', {class:'row'}, h('button', {class:'btn small', type:'button', onclick:add}, '＋ Umplere'),
-      h('button', {class:'btn small', type:'button', onclick:gen, title:'Înlocuiește umplerile trasei cu: margine stânga – log 1, log 1 – log 2, …, ultimul log – margine dreapta'}, '⇶ Generează succesiv: margine → log 1 → log 2 → … → margine'),
-      h('button', {class:'btn small danger', type:'button', disabled:!t.fills.length, onclick:() => { t.fills = []; live(); draw(); }}, 'Șterge toate'),
-      h('button', {class:'btn small', type:'button', onclick:() => { const d = (clone(DEFAULT_SETTINGS)[TPL[tpl].key] || []).find(x => x.id === t.id); t.fills = d && d.fills ? d.fills : []; live(); draw(); }}, '↺ Umplerile din fabrică ale trasei')));
-    box.appendChild(errBox);
-    box.appendChild(h('div', {class:'msg info'}, 'Ordinea contează: „Log A → log B” colorează doar unde A e la stânga lui B (pe ecran); unde curbele se inversează (B la stânga lui A) nu colorează. Pentru partea inversată adăugați „Log B → log A” cu altă culoare (ex. FAR > NEAR); „oricare ar fi ordinea” colorează tot spațiul dintre ele. Cu „valoare fixă” se colorează de la o valoare aleasă de dumneavoastră (în unitățile logului A, ex. −20 mV la SP sau 5 Ω·m la rezistivitate) până la log — doar la stânga valorii, doar la dreapta sau de ambele părți; valoarea apare ca linie întreruptă. Ordinea din tabel = ordinea de desenare (ultimele deasupra). Umplerile țin de șablon, deci se aplică tuturor sondelor afișate cu el, și se salvează în proiect (și cu „Salvează setările curente ca implicite”). Modificările se văd imediat pe log.'));
-  };
-  draw();
-  modal({title:'Umpleri pe trase', width:1100, body:h('div', {}, box),
-    onClose:() => { if (!applied){ S.settings = snapS; live(); } },
-    buttons:[{label:'Anulează'}, {label:'Aplică', cls:'primary', onClick:a => { applied = true; a.close(); markDirty(); refresh(); }}]});
-}
 /* ---------- setări ---------- */
 function dlgSettings(tab = 'curbe'){
   const snap = clone(S.settings), w = W(), snapOther = w ? clone(w.otherStyles) : null, snapScale = S.scale, snapRS = w ? clone(w.rasScales || {}) : null;
-  const snapMaps = S.wells.map(x => [x, clone(x.trkMap || {}), clone(x.discMap || {})]);
+  const snapMaps = S.wells.map(x => [x, clone(x.trkMap || {}), clone(x.discMap || {}), clone(x.trkDup || {})]);
   let applied = false;
   const live = () => { if (w) invalidate(w); updateGeometry(); render(); syncUI(); };
   const tabsBar = h('div', {class:'tabs'}), pane = h('div');
-  const TABS = [['curbe', 'Curbe'], ['dnd', 'Curbe pe trase'], ['trase', 'Trase'], ['disc', 'Șabloane discrete'], ['afisare', 'Afișare'], ['implicite', 'Valori implicite']];
+  const TABS = [['curbe', 'Curbe'], ['dnd', 'Trase și curbe'], ['trase', 'Trase'], ['disc', 'Șabloane discrete'], ['afisare', 'Afișare'], ['implicite', 'Valori implicite']];
   function show(id){ $$('button', tabsBar).forEach(b => b.classList.toggle('on', b.dataset.t === id)); pane.innerHTML = ''; pane.appendChild(({curbe:paneCurves, dnd:paneDnd, trase:paneTracks, disc:paneDisc, afisare:paneDisplay, implicite:paneDefaults})[id]()); }
   TABS.forEach(([id, l]) => tabsBar.appendChild(h('button', {type:'button', 'data-t':id, onclick:() => show(id)}, l)));
   const numInput = (obj, k, w2 = 70) => { const i = h('input', {type:'text', value:numIn(obj[k]), style:`width:${w2}px;text-align:right`}); i.addEventListener('input', () => { const v = parseNum(i.value); if (isNum(v)){ i.classList.remove('bad'); obj[k] = v; live(); } else i.classList.add('bad'); }); return i; };
@@ -7256,37 +7330,73 @@ function dlgSettings(tab = 'curbe'){
       h('table', {class:'etable'}, h('thead', {}, h('tr', {}, ['Trasă', 'Umplere', 'Culoare', 'Model'].map(x => h('th', {}, x)))), tbf),
       h('div', {class:'msg info'}, '„Auto min–max” adaptează scara la valorile curbei din sonda curentă (implicit la SP). Pentru o scară inversată introduceți minimul mai mare decât maximul. „Scară de rezervă” redesenează cu linie subțire întreruptă valorile care depășesc maximul, pe o scară de N ori mai mare (N se setează la Afișare).'));
   }
-  /* ---- curbele pe trase: drag & drop între trase (pe sonda curentă, în șablonul ei) ---- */
+  /* ---- trase și curbe: trase proprii, redenumire, mutare și dublare prin tragere (pe sonda curentă, în șablonul ei) ---- */
+  let dupOpen = null, focusTrk = null;
   function paneDnd(){
     const box = h('div');
     if (!w){ box.appendChild(h('div', {class:'msg info'}, 'Încărcați mai întâi o sondă — mutarea curbelor se face pe sonda afișată.')); return box; }
-    const tpl = TPL[w.template] ? w.template : 'std';
+    const tpl = tplKey(w);
     const natural = key => {   // trasa în care ar sta curba fără mutare
       const m = w.trkMap[tpl] || {}, had = key in m, old = m[key]; if (had) delete m[key];
-      let at = 'NONE'; for (const t of activeTracks(w)) if (['curves', 'depth'].includes(tkind(t)) && trackEntries(w, t).some(e => e.curves.some(x => ekey(x.ds, x.c) === key))){ at = t.id; break; }
+      let at = 'NONE'; for (const t of activeTracks(w)) if (['curves', 'depth'].includes(tkind(t)) && trackEntries(w, t).some(e => !e.dup && e.curves.some(x => ekey(x.ds, x.c) === key))){ at = t.id; break; }
       if (had) m[key] = old; return at;
     };
+    const redraw = () => { invalidate(w); live(); draw(); };
     const moveTo = (key, target) => {
       w.trkMap[tpl] = w.trkMap[tpl] || {}; delete w.trkMap[tpl][key];
       if (natural(key) !== target) w.trkMap[tpl][key] = target;
       if (!Object.keys(w.trkMap[tpl]).length) delete w.trkMap[tpl];
-      invalidate(w); live(); draw();
+      redraw();
+    };
+    const dropOn = (ref, target, copy) => {
+      if (ref.dup){
+        const d = dupList(w).find(x => x.id === ref.dup); if (!d) return;
+        if (copy){ if (target !== 'NONE') addDup(w, d.key, target, d.st); }
+        else if (target === 'NONE') delDup(w, d.id); else d.track = target;
+        redraw();
+      } else if (copy){ if (target !== 'NONE'){ addDup(w, ref.key, target); redraw(); } }
+      else moveTo(ref.key, target);
     };
     const draw = () => {
+      const sl0 = box.querySelector('.dnd-cols'), scx = sl0 ? sl0.scrollLeft : 0;
       box.innerHTML = '';
-      box.appendChild(h('div', {class:'msg info'}, `Trageți o curbă cu mouse-ul dintr-o trasă în alta. Mutarea se aplică sondei ${w.name}, în șablonul „${TPL[tpl].l}” (alte șabloane și alte sonde nu se schimbă). Coloana „Neafișate” scoate curba de pe log. Lista de sub fiecare curbă o afișează continuu sau discret (facies, cu culorile unui șablon din „Șabloane discrete”) — curbele discrete trec în trasa „Facies / discrete”.`));
+      box.appendChild(h('div', {class:'msg info'}, `Trageți o curbă dintr-o trasă în alta ca s-o mutați; cu Ctrl apăsat (sau butonul ⧉) o dublați. Numele trasei se scrie direct în capul coloanei. Se aplică sondei ${w.name}, în șablonul „${TPL[tpl].l}”. Coloana „Neafișate” scoate curba de pe log; lista de sub curbă o afișează discret (facies).`));
       const cols = h('div', {class:'dnd-cols'}), shown = new Set();
-      const chip = (lab, key, color, moved) => {
-        const c = h('div', {class:'dnd-chip' + (moved ? ' mv' : ''), 'data-key':key, style:'border-left-color:' + (color || '#888'), title:moved ? 'Mutată din trasa ei implicită' : 'Trageți în altă trasă'});
-        const ds = h('select', {title:'Afișare continuă sau discretă (facies)'}); ds.appendChild(h('option', {value:''}, 'continuă (linie)'));
-        for (const t of S.settings.disc) ds.appendChild(h('option', {value:t.id}, 'discretă: ' + t.name));
-        ds.value = (w.discMap[key] && discTpl(w.discMap[key])) ? w.discMap[key] : '';
-        ds.addEventListener('change', () => { if (ds.value) w.discMap[key] = ds.value; else delete w.discMap[key]; if (w.trkMap[tpl]){ delete w.trkMap[tpl][key]; } invalidate(w); live(); draw(); });
-        ds.addEventListener('mousedown', ev => ev.stopPropagation());
-        c.append(h('b', {}, lab), ds);
+      const chip = (lab, ref, color, moved, st) => {
+        const key = ref.key, isDup = !!ref.dup;
+        const c = h('div', {class:'dnd-chip' + (moved ? ' mv' : '') + (isDup ? ' dup' : ''), 'data-key':key, 'data-dup':ref.dup || false, style:'border-left-color:' + (color || '#888'), title:isDup ? 'Copie — trageți în altă trasă' : moved ? 'Mutată din trasa ei implicită' : 'Trageți în altă trasă (Ctrl = dublează)'});
+        const head = h('div', {class:'dnd-chead'}, h('b', {}, (isDup ? '⧉ ' : '') + lab));
+        const btn = (txt, title, fn, cls) => { const b = h('button', {type:'button', class:cls || '', title, onclick:ev => { ev.stopPropagation(); fn(); }}, txt); b.addEventListener('pointerdown', ev => ev.stopPropagation()); return b; };
+        if (ref.col !== 'NONE'){
+          head.appendChild(btn('⧉', 'Dublează curba (copia se poate trage apoi în altă trasă)', () => { const d0 = isDup && dupList(w).find(x => x.id === ref.dup); addDup(w, key, ref.col, d0 && d0.st); redraw(); }, 'b-dup'));
+          if (isDup){
+            head.appendChild(btn('⚙', 'Scara și culoarea acestei copii', () => { dupOpen = dupOpen === ref.dup ? null : ref.dup; draw(); }, 'b-st'));
+            head.appendChild(btn('✕', 'Șterge copia', () => { delDup(w, ref.dup); redraw(); }, 'b-del'));
+          }
+        }
+        c.appendChild(head);
+        if (!isDup){
+          const ds = h('select', {title:'Afișare continuă sau discretă (facies)'}); ds.appendChild(h('option', {value:''}, 'continuă (linie)'));
+          for (const t of S.settings.disc) ds.appendChild(h('option', {value:t.id}, 'discretă: ' + t.name));
+          ds.value = (w.discMap[key] && discTpl(w.discMap[key])) ? w.discMap[key] : '';
+          ds.addEventListener('change', () => { if (ds.value) w.discMap[key] = ds.value; else delete w.discMap[key]; if (w.trkMap[tpl]){ delete w.trkMap[tpl][key]; } redraw(); });
+          ds.addEventListener('pointerdown', ev => ev.stopPropagation());
+          c.appendChild(ds);
+        }
+        if (isDup && dupOpen === ref.dup && st){
+          const d = dupList(w).find(x => x.id === ref.dup);
+          const set = (k, v) => { d.st = d.st || {}; d.st[k] = v; redraw(); };
+          const num = (k, title) => { const i = h('input', {type:'text', value:numIn(st[k]), title}); i.addEventListener('change', () => { const v = parseNum(i.value); if (isNum(v)) set(k, v); else i.classList.add('bad'); }); return i; };
+          const col = h('input', {type:'color', value:/^#[0-9a-f]{6}$/i.test(st.color) ? st.color : '#000000', title:'Culoare'}); col.addEventListener('change', () => set('color', col.value));
+          const lg = h('input', {type:'checkbox', checked:!!st.log}); lg.addEventListener('change', () => { d.st = d.st || {}; d.st.log = lg.checked; if (lg.checked && !(st.min > 0)){ d.st.min = 0.2; d.st.max = st.max > 0.2 ? st.max : 2000; } redraw(); });
+          const ed = h('div', {class:'dnd-st'}, h('span', {}, 'min'), num('min', 'Valoarea din stânga'), h('span', {}, 'max'), num('max', 'Valoarea din dreapta'), col,
+            h('label', {}, lg, 'log'), h('button', {type:'button', class:'btn small', onclick:() => { delete d.st; redraw(); }}, 'implicit'));
+          ed.addEventListener('pointerdown', ev => ev.stopPropagation());
+          c.appendChild(ed);
+        }
         // tragere cu mouse-ul (pointer events: merge la fel cu mouse, creion sau atingere)
         c.addEventListener('pointerdown', ev => {
-          if (ev.button !== 0 || ev.target.closest('select')) return;
+          if (ev.button !== 0 || ev.target.closest('select,input,button')) return;
           const x0 = ev.clientX, y0 = ev.clientY; let ghost = null, over = null;
           const colAt = (x, y) => { const el = document.elementFromPoint(x, y); return el ? el.closest('.dnd-col') : null; };
           const mv = e2 => {
@@ -7297,39 +7407,64 @@ function dlgSettings(tab = 'curbe'){
           const up = e2 => {
             window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
             if (!ghost) return; ghost.remove(); c.classList.remove('drag'); if (over) over.classList.remove('over');
-            const col = colAt(e2.clientX, e2.clientY); if (col && col.dataset.track) moveTo(key, col.dataset.track);
+            const col = colAt(e2.clientX, e2.clientY);
+            const copy = e2.ctrlKey || e2.metaKey;
+            if (col && col.dataset.track && (copy || col.dataset.track !== ref.col)) dropOn(ref, col.dataset.track, copy);
           };
           window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); ev.preventDefault();
         });
         return c;
       };
-      const col = (id, title, sub, cls) => {
-        const el = h('div', {class:'dnd-col' + (cls ? ' ' + cls : ''), 'data-track':id}, h('h4', {}, title), sub ? h('div', {class:'hint'}, sub) : null);
+      const arr = () => S.settings[TPL[tpl].key];
+      const col = (id, title, sub, cls, t) => {
+        let head = h('h4', {}, title);
+        if (t){
+          const inp = h('input', {type:'text', class:'dnd-title', value:t.title, title:'Redenumiți trasa'});
+          inp.addEventListener('input', () => { t.title = inp.value; live(); });
+          inp.addEventListener('change', () => { if (!t.title.trim()){ t.title = 'Trasă'; inp.value = t.title; live(); } });
+          head = h('div', {class:'dnd-h'}, inp);
+          const move = d => { const a = arr(), i = a.indexOf(t); let j = i + d; while (j >= 0 && j < a.length && !['curves', 'depth'].includes(tkind(a[j]))) j += d; if (j < 0 || j >= a.length) return; a.splice(i, 1); a.splice(j, 0, t); redraw(); };
+          const mb = (txt, ttl, fn, c2) => h('button', {type:'button', class:c2 || '', title:ttl, onclick:fn}, txt);
+          head.appendChild(mb('◀', 'Mută trasa spre stânga', () => move(-1), 'b-l'));
+          head.appendChild(mb('▶', 'Mută trasa spre dreapta', () => move(1), 'b-r'));
+          if (t.custom) head.appendChild(mb('✕', 'Șterge trasa (curbele mutate în ea revin la locul lor)', async () => {
+            if (!(await askConfirm(`Ștergeți trasa „${esc(t.title)}”? Curbele mutate în ea revin în trasele lor, copiile din ea dispar (la toate sondele).`, 'Șterge', true))) return;
+            removeCustomTrack(tpl, t.id); redraw();
+          }, 'b-x'));
+        }
+        const el = h('div', {class:'dnd-col' + (cls ? ' ' + cls : ''), 'data-track':id}, head, sub ? h('div', {class:'hint'}, sub) : null);
         cols.appendChild(el); return el;
       };
       const ov = w.trkMap[tpl] || {};
       for (const t of activeTracks(w)){
         if (!['curves', 'depth'].includes(tkind(t))) continue;
-        const el = col(t.id, t.title, (t.visible ? '' : 'trasă ascunsă · ') + (t.disc ? 'curbe discrete' : t.slots ? 'trasă cu curbe fixe' : ''));
+        const el = col(t.id, t.title, (t.visible ? '' : 'trasă ascunsă · ') + (t.disc ? 'curbe discrete' : t.slots ? 'trasă cu curbe fixe' : t.custom ? 'trasă proprie' : ''), t.custom ? 'custom' : '', t);
         for (const e of trackEntries(w, t)){
+          const color = e.disc ? '#7a8296' : e.style.color;
+          if (e.dup){ const k = e.dup.key; el.appendChild(chip(e.label + (k.startsWith('R|') ? ' (RAS)' : ''), {key:k, dup:e.dup.id, col:t.id}, color, false, e.style)); continue; }
           const keys = [...new Set(e.curves.map(x => ekey(x.ds, x.c)))];
-          for (const k of keys){ shown.add(k); el.appendChild(chip(e.label + (k.startsWith('R|') ? ' (RAS)' : ''), k, e.disc ? '#7a8296' : e.style.color, k in ov)); }
+          for (const k of keys){ shown.add(k); el.appendChild(chip(e.label + (k.startsWith('R|') ? ' (RAS)' : ''), {key:k, col:t.id}, color, k in ov)); }
         }
       }
       const none = col('NONE', 'Neafișate', 'nu apar pe log în acest șablon', 'none'), seen = new Set();
       for (const ds of w.datasets) for (const c of ds.curves){
         if (c.role === 'NONE' || c.hidden) continue; const k = ekey(ds, c); if (shown.has(k) || seen.has(k)) continue; seen.add(k);
-        none.appendChild(chip(c.mnem + (ds.ras ? ' (RAS)' : ''), k, null, k in ov));
+        none.appendChild(chip(c.mnem + (ds.ras ? ' (RAS)' : ''), {key:k, col:'NONE'}, null, k in ov));
       }
+      box.appendChild(h('div', {class:'row'}, h('button', {class:'btn green', type:'button', 'data-newtrk':'1', onclick:() => {
+        let n = 1; const names = new Set(arr().map(t => t.title)); while (names.has('Trasă nouă ' + n)) n++;
+        const t = addCustomTrack(w, 'Trasă nouă ' + n); focusTrk = t.id; redraw();
+      }}, '＋ Trasă nouă'), h('span', {class:'hint'}, 'Trasa nouă apare pe log înaintea trasei „Sondă”; scrieți-i numele în capul coloanei.')));
       box.appendChild(cols);
       box.appendChild(h('div', {class:'row'},
-        h('button', {class:'btn', type:'button', onclick:() => { delete w.trkMap[tpl]; invalidate(w); live(); draw(); }}, '↺ Toate curbele în trasele implicite'),
-        h('button', {class:'btn', type:'button', onclick:() => { w.discMap = {}; invalidate(w); live(); draw(); }}, '↺ Toate curbele continue'),
-        S.wells.length > 1 ? h('button', {class:'btn', type:'button', title:'Copiază mutările între trase (pentru șablonul „' + TPL[tpl].l + '”) și afișarea discretă la celelalte sonde afișate (curbele se potrivesc după rol / mnemonic)', onclick:() => {
+        h('button', {class:'btn', type:'button', onclick:() => { delete w.trkMap[tpl]; if (w.trkDup) delete w.trkDup[tpl]; redraw(); }}, '↺ Toate curbele în trasele implicite (fără copii)'),
+        h('button', {class:'btn', type:'button', onclick:() => { w.discMap = {}; redraw(); }}, '↺ Toate curbele continue'),
+        S.wells.length > 1 ? h('button', {class:'btn', type:'button', title:'Copiază mutările, copiile și afișarea discretă (șablonul „' + TPL[tpl].l + '”) la celelalte sonde afișate (curbele se potrivesc după rol / mnemonic)', onclick:() => {
           const ws = V.panels.map(p => p.w).filter(x => x !== w); if (!ws.length){ toast('Nu sunt alte sonde afișate în secțiune.'); return; }
-          for (const x of ws){ x.trkMap = x.trkMap || {}; if (w.trkMap[tpl]) x.trkMap[tpl] = clone(w.trkMap[tpl]); else delete x.trkMap[tpl]; x.discMap = clone(w.discMap || {}); invalidate(x); }
-          live(); toast(`Așezarea curbelor a fost copiată la ${ws.length} ${ws.length === 1 ? 'sondă' : 'sonde'} (se păstrează la „Aplică”).`); }}, '⇉ La toate sondele afișate') : null,
-        h('span', {class:'hint'}, 'Curbele mutate au contur portocaliu. Roluri și ascunderea definitivă: Date sondă → Info sondă și curbe.')));
+          for (const x of ws){ x.trkMap = x.trkMap || {}; if (w.trkMap[tpl]) x.trkMap[tpl] = clone(w.trkMap[tpl]); else delete x.trkMap[tpl]; x.trkDup = x.trkDup || {}; if (w.trkDup && w.trkDup[tpl]) x.trkDup[tpl] = clone(w.trkDup[tpl]); else delete x.trkDup[tpl]; x.discMap = clone(w.discMap || {}); invalidate(x); }
+          live(); toast(`Așezarea curbelor a fost copiată la ${ws.length} ${ws.length === 1 ? 'sondă' : 'sonde'} (se păstrează la „Aplică”).`); }}, '⇉ La toate sondele afișate') : null));
+      cols.scrollLeft = scx;
+      if (focusTrk){ const id = focusTrk; focusTrk = null; setTimeout(() => { const i = cols.querySelector(`.dnd-col[data-track="${id}"] .dnd-title`); if (i){ i.scrollIntoView({block:'nearest', inline:'nearest'}); i.focus(); i.select(); } }, 0); }
     };
     draw(); return box;
   }
@@ -7368,7 +7503,7 @@ function dlgSettings(tab = 'curbe'){
         h('button', {class:'btn small', type:'button', onclick:() => { S.settings.disc = clone(DISC_DEF); discEdit = null; live(); draw(); }}, '↺ Șabloanele din fabrică')));
       const used = []; for (const x of S.wells) for (const [k, v] of Object.entries(x.discMap || {})) if (v === tp.id) used.push(x.name + ': ' + k.replace(/^R\|/, 'RAS ').replace(/^O:/, ''));
       box.appendChild(h('div', {class:'msg info'}, 'Valorile curbei se rotunjesc la cel mai apropiat întreg; un cod care nu există în șablon apare hașurat gri. ' +
-        (used.length ? 'Folosit la: ' + used.join(' · ') + '.' : 'Șablonul nu este folosit încă — alegeți „discretă: …” la o curbă în fila „Curbe pe trase”.')));
+        (used.length ? 'Folosit la: ' + used.join(' · ') + '.' : 'Șablonul nu este folosit încă — alegeți „discretă: …” la o curbă în fila „Trase și curbe”.')));
     };
     draw(); return box;
   }
@@ -7398,7 +7533,7 @@ function dlgSettings(tab = 'curbe'){
         const title = h('input', {type:'text', value:t.title}); title.addEventListener('input', () => { t.title = title.value; live(); });
         const wi = numInput(t, 'width', 70);
         const di = tkind(t) === 'curves' ? numInput(t, 'div', 50) : h('span', {class:'hint'}, '—');
-        tbd.appendChild(h('tr', {}, h('td', {}, up, ' ', dn), h('td', {style:'text-align:center'}, chk(t, 'visible')), h('td', {}, title), h('td', {}, wi), h('td', {}, di), h('td', {class:'hint'}, DESC[t.id] || '')));
+        tbd.appendChild(h('tr', {}, h('td', {}, up, ' ', dn), h('td', {style:'text-align:center'}, chk(t, 'visible')), h('td', {}, title), h('td', {}, wi), h('td', {}, di), h('td', {class:'hint'}, DESC[t.id] || (t.custom ? 'trasă proprie (se completează și se șterge din „Trase și curbe”)' : ''))));
       });
       box.appendChild(h('table', {class:'etable'}, h('thead', {}, h('tr', {}, ['Ordine', 'Vizibilă', 'Titlu', 'Lățime (px)', 'Diviziuni', 'Conținut'].map(x => h('th', {}, x)))), tbd));
       box.appendChild(h('div', {class:'msg info'}, 'Lățimea se poate modifica și direct pe log, trăgând de marginea din dreapta a trasei. Fiecare sondă folosește șablonul ales în bara de sus („Afișare”).'));
@@ -7418,6 +7553,7 @@ function dlgSettings(tab = 'curbe'){
       h('label', {class:'chk'}, chk(D, 'tops'), 'Topuri / markeri pe toate trasele'),
       h('label', {class:'chk'}, chk(D, 'commentLines'), 'Linie orizontală la adâncimea fiecărui comentariu'),
       h('label', {class:'chk'}, chk(D, 'zoneLines'), 'Linii la limitele zonelor / complexelor', col(D, 'zoneLineColor')),
+      h('label', {class:'chk'}, chk(D, 'vLine'), 'Linie verticală la cursor, pe toată înălțimea logului (tasta V)'),
       h('h3', {class:'sec'}, 'Potențial spontan'),
       h('label', {class:'chk'}, chk(D, 'spFill'), 'Umple cu culoare deviația SP la stânga liniei argilelor', col(D, 'spFillColor')),
       h('label', {class:'chk'}, chk(D, 'spBaseAuto', syncBase), 'Linia argilelor automată (percentila 90 a SP)  ·  valoare manuală (mV):', base),
@@ -7446,8 +7582,8 @@ function dlgSettings(tab = 'curbe'){
         h('button', {class:'btn', type:'button', onclick:() => { try { localStorage.removeItem(LS_DEFAULTS); toast('Setările implicite salvate au fost șterse.'); } catch (e) {} }}, 'Șterge implicitele salvate')),
       st);
   }
-  modal({title:'Setări', width:960, body:h('div', {}, tabsBar, pane),
-    onClose:() => { if (!applied){ S.settings = snap; S.scale = snapScale; if (w){ w.otherStyles = snapOther; w.rasScales = snapRS; } for (const [x, a, b] of snapMaps){ x.trkMap = a; x.discMap = b; invalidate(x); } live(); } },
+  modal({title:'Setări', width:1180, body:h('div', {}, tabsBar, pane),
+    onClose:() => { if (!applied){ S.settings = snap; S.scale = snapScale; if (w){ w.otherStyles = snapOther; w.rasScales = snapRS; } for (const [x, a, b, c] of snapMaps){ x.trkMap = a; x.discMap = b; x.trkDup = c; invalidate(x); } live(); } },
     buttons:[{label:'Anulează'}, {label:'Aplică', cls:'primary', onClick:a => { applied = true; a.close(); markDirty(); refresh(); }}]});
   show(tab);
 }
@@ -7573,6 +7709,7 @@ function normalizeWell(o){
   if (!w.trkMap || typeof w.trkMap !== 'object' || Array.isArray(w.trkMap)) w.trkMap = {};
   for (const k of Object.keys(w.trkMap)) if (!TPL[k] || !w.trkMap[k] || typeof w.trkMap[k] !== 'object') delete w.trkMap[k];
   if (!w.discMap || typeof w.discMap !== 'object' || Array.isArray(w.discMap)) w.discMap = {};
+  fixDups(w); fixPaper(w);
   for (const ds of w.datasets){
     ds.id = ds.id || uid(); ds.depth = (ds.depth || []).map(Number); ds.ras = !!ds.ras;
     if (!(ds.kind === 'oh' || (ds.kind && KIND_ROLES[ds.kind]))){ delete ds.kind; delete ds.kindSplit; }
@@ -7696,7 +7833,7 @@ function dlgHelp(){
 <li><b>Panoul „Sonde în proiect”</b> din dreapta: bifa = sonda e afișată (Ctrl + clic = doar ea), clic pe nume = sonda activă, dublu-clic = Info sondă, ▲ ▼ sau tragere de ⋮⋮ = ordinea în secțiune, clic dreapta = meniu (doar această sondă, redenumire, ștergere). Butoanele din capul panoului: 📌 fixat, ⇥ ascundere automată (rămâne o margine „Sonde”; panoul apare la trecerea mouse-ului), ✕ ascuns (se redeschide din „▤ Sonde” din bara de sus).</li>
 <li><b>Flatten</b> (bara de scară sau panoul de sonde): <b>MD</b>, <b>TVD</b> sau <b>TVDSS</b> — aceeași adâncime la aceeași înălțime, deci trasele de adâncime ale sondelor sunt identice și se pot compara; sau <b>top de formațiune</b> — sondele se deplasează pe verticală astfel încât topul cu același nume (litere mari / mici și spațiile nu contează) să fie pe aceeași linie; trasa Adâncime arată în continuare adâncimile reale ale fiecărei sonde. Topul de flatten se alege și cu clic dreapta pe linia lui. O sondă fără topul ales rămâne nealiniată (scrie în banda cu numele); o sondă fără deviație sau fără MR rămâne în MD la TVD / TVDSS.</li>
 <li><b>Corelare</b>: între sonde vecine se trasează liniile topurilor cu același nume (linia topului de flatten e mai groasă) și se umplu zonele / complexele cu același nume; ambele se pot opri din panoul de sonde, unde se alege și spațiul dintre sonde. Cursorul arată adâncimea fiecărei sonde, iar bara de jos valorile sondei de sub cursor.</li>
-<li><b>Pe o sondă sau pe toate</b>: normalizarea SP, S<sub>w</sub> / cut-off și calculatorul au rândul „se aplică la: doar sonda … / toate sondele afișate / toate sondele din proiect” — fiecare sondă se calculează pe logurile ei (cele cărora le lipsesc logurile sunt sărite și apar în raport); anvelopa SP editată manual și intervalul top – bază rămân ale sondei curente. Ferestrele sondei (Info, coloane, perforaturi, topuri, zone, salinitate, statistici, export LAS…) au în titlu lista „sonda”, care le redeschide pentru altă sondă. Shift + clic pe o curbă sau pe un element al trasei Sondă îl ascunde / afișează în toate sondele afișate; „⇉ Afișarea sondei active la toate” (panoul de sonde) copiază șablonul de afișare, curbele mutate între trase, curbele discrete și cele ascunse; în Setări → Curbe pe trase, „⇉ La toate sondele afișate”.</li>
+<li><b>Pe o sondă sau pe toate</b>: normalizarea SP, S<sub>w</sub> / cut-off și calculatorul au rândul „se aplică la: doar sonda … / toate sondele afișate / toate sondele din proiect” — fiecare sondă se calculează pe logurile ei (cele cărora le lipsesc logurile sunt sărite și apar în raport); anvelopa SP editată manual și intervalul top – bază rămân ale sondei curente. Ferestrele sondei (Info, coloane, perforaturi, topuri, zone, salinitate, statistici, export LAS…) au în titlu lista „sonda”, care le redeschide pentru altă sondă. Shift + clic pe o curbă sau pe un element al trasei Sondă îl ascunde / afișează în toate sondele afișate; „⇉ Afișarea sondei active la toate” (panoul de sonde) copiază șablonul de afișare, curbele mutate între trase, curbele discrete și cele ascunse; în Setări → Trase și curbe, „⇉ La toate sondele afișate”.</li>
 <li><b>📊 Statistici</b> → „Compară sondele afișate”: tabelul are curbele tuturor sondelor afișate, histograma suprapune aceeași curbă din fiecare sondă, iar crossplot-ul ia aceleași curbe X / Y din toate sondele (culoarea = sonda). Pe o zonă, fiecare sondă folosește zona ei cu același nume; „fereastra afișată” = fereastra fiecărei sonde din secțiune.</li>
 <li><b>Topuri</b>: denumirea propune numele folosite deja în proiect, ca topurile aceleiași formațiuni să aibă același nume în toate sondele. Spațiul dintre sonde poate fi și proporțional cu distanța reală (panoul de sonde → „Spațiu după distanță”, px / km).</li>
 <li><b>Export PNG</b>: toate sondele afișate, cu benzile de nume și liniile de corelare (sau doar sonda activă).</li></ul>
@@ -7745,9 +7882,19 @@ function dlgHelp(){
 <li><b>Clic pe numele unei curbe</b> în antetul trasei o ascunde sau o reafișează (numele devine gri, tăiat); umplerile care depind de ea se ascund și ele. <b>Ctrl + clic</b> lasă pe trasă doar acea curbă; încă un Ctrl + clic le afișează din nou pe toate. Starea se salvează în proiect.</li>
 <li><b>SP<sub>N</sub> normalizare</b> (butonul din bara de scară sau Date sondă): doar la cerere, normalizează SP-ul din gaură liberă. Despike (mediană pe câteva eșantioane), apoi <b>SP_max</b> = Median<sub>b</sub>(Maximum<sub>a</sub>(SP)) = linia argilelor și <b>SP_min_temp</b> = Median<sub>b</sub>(Minimum<sub>a</sub>(SP)); <b>SP_min_dif</b> = maximul (sau P99) din SP_max − SP_min_temp, o singură valoare; <b>SP_min</b> = SP_max − SP_min_dif = linia nisipurilor; <b>SP_N = Lo + (Hi − Lo)·(SP − SP_min)/(SP_max − SP_min)</b>: linia nisipurilor devine <b>Lo</b>, linia argilelor devine <b>Hi</b> — implicit <b>10 și 90</b>, alese de utilizator (anvelopa nu înseamnă nisip complet curat sau argilă pură; 0 și 100 = normalizarea clasică). <b>Corecție logaritmică</b> (implicit activă, se poate opri): în afara limitelor excesul e devine c·ln(1 + e/c), c = 5 (se poate schimba) — SP_N &gt; Hi → Hi + c·ln(1 + (SP_N − Hi)/c), SP_N &lt; Lo → Lo − c·ln(1 + (Lo − SP_N)/c); panta este 1 la limită, deci depășirile mici rămân aproape neschimbate, iar vârfurile mari rămân vizibile, în aceeași ordine, dar aproape de limite (10 / 90, c = 5: 100 → 95,5 · 140 → 102 · 190 → 105,2 · 0 → 4,5 · −40 → −2). Fereastra arată exemplele pentru valorile alese. SP_N corectat este cel folosit mai departe (S<sub>w</sub>, praguri, calculator). a și b se dau în metri (implicit 10 m și 50 m) sau în eșantioane (la schimbarea unității valorile se convertesc cu pasul fișierului), despike în eșantioane (implicit 5). În trasele de previzualizare, clic pe numele unei curbe o ascunde sau o afișează. Fereastra arată fiecare pas pe trase, permite păstrarea și compararea variantelor și aplică varianta aleasă. SP_N apare cu albastru pe trasa SP inițial (scară −20 … 120, cu reperele Lo și Hi — implicit 10 și 90 — punctate); anvelopa SP_max / SP_min se poate afișa opțional pe aceeași trasă. <b>Editarea anvelopei</b> (după calcul): SP_max și SP_min se pot deplasa spre stânga sau dreapta (în mV, cu butoanele ◀ ▶ și pasul ales, sau trăgând liniile cu mouse-ul pe trasa „Pas 5”) pe toată lungimea și / sau doar pe intervale din tabelul „Intervale editate” (deplasările se adună). SP_N, S<sub>w</sub> și cut-off-ul folosesc anvelopa editată; antetul trasei SP arată „anvelopă editată”.</li>
 <li><b>S<sub>w</sub> din SP + rezistivități</b> (al doilea buton, după normalizare; sau Date sondă): doar la cerere, calculează saturația în apă prin metoda raportului. Implicit folosește <b>SP normalizat</b>: SSP = (SP_N − Hi)/(Hi − Lo)·SP_min_dif (= SP − SP_max cât timp SP_N e între limitele Lo și Hi, deci S<sub>w</sub> nu depinde de alegerea limitelor; în afara lor se folosește SP_N corectat logaritmic, ca pe log), deci linia argilelor urmează deriva SP cu adâncimea; din fereastră se poate alege și <b>SP original</b> (linia argilelor constantă, percentila 90 sau manuală). Dacă normalizarea se schimbă, S<sub>w</sub> se recalculează automat; dacă se elimină, S<sub>w</sub> trece pe SP original. Fereastra are trei variante: <b>1</b> — S<sub>w</sub> cu formula de mai jos (curbă pe toată sonda); <b>2</b> — doar praguri: SP sub pragul ales, M03A2B și B03A2M peste pragurile alese; <b>3</b> — SP sub prag, M03A2B peste prag și B03A2M peste M03A2B + Δ (Δ ales). Variantele 2 și 3 nu folosesc formula S<sub>w</sub>: marchează pe trasa „Cut-off (SP + rez.)” intervalele care îndeplinesc toate condițiile (verde = varianta 2, din stânga; portocaliu = varianta 3, din dreapta) și listează intervalele cu grosimea lor. Formula variantei 1: <b>S<sub>w</sub> = [(R<sub>xo</sub>/R<sub>t</sub>) / (R<sub>mf</sub>/R<sub>w</sub>)]<sup>5/8</sup></b>, cu R<sub>xo</sub> = M03A2B, R<sub>t</sub> = B03A2M și R<sub>mf</sub>/R<sub>w</sub> = 10<sup>−SSP/K</sup> din SP (K = 65 + 0,24·T). Curba SW_RAPORT (scară 1 → 0) apare pe o trasă separată, „Saturație (SP + rez.)”, lângă rezistivități, umplută: albastru deschis de la curbă spre dreapta = apă (S<sub>w</sub>), roșu închis spre stânga = hidrocarburi (1 − S<sub>w</sub>); formula și parametrii sunt în antetul trasei. Nu se calculează în argile (deflexie SP mică). Rezultatul este semicantitativ; curba nu se scrie în fișierele LAS și se poate elimina din aceeași fereastră.</li>
-<li><b>Curbe pe trase</b> (Setări → „Curbe pe trase”, sau Date sondă → Mută curbele între trase): fiecare trasă e o coloană; trageți o curbă cu mouse-ul în altă trasă, sau în „Neafișate” ca să nu mai apară pe log. Mutarea ține de sonda curentă și de șablonul ei; curbele mutate au contur portocaliu; „↺ Toate curbele în trasele implicite” anulează mutările.</li>
-<li><b>Curbe discrete (ca facies în Petrel)</b>: în „Curbe pe trase”, lista de sub o curbă alege „discretă: Facies” (sau alt șablon) — curba se desenează ca benzi colorate după cod (0, 1, 2 …) în trasa „Facies / discrete”, cu mostrele de culoare în antet. Șabloanele (cod → culoare → denumire) se modifică în Setări → „Șabloane discrete”: coduri noi, culori, denumiri, șabloane noi sau duplicate. Valorile se rotunjesc la cel mai apropiat întreg; un cod lipsă din șablon apare hașurat gri. Exemplu de curbă de facies din calculator: <code>FAC = IF(SP_N &lt; 50, 1, 0)</code>.</li>
-<li><b>Umpleri pe trase</b> (Date sondă → 🎨 Umpleri pe trase, sau Setări → Curbe): pentru fiecare trasă — margine stânga → log, log → margine dreapta, log A → log B (doar unde A e la stânga lui B; unde curbele se inversează nu colorează), log B → log A, între două loguri oricare ar fi ordinea, sau de la o <b>valoare fixă aleasă</b> (în unitățile logului, ex. −20 mV la SP) până la log — doar la stânga valorii, doar la dreapta sau de ambele părți (valoarea apare ca linie întreruptă); culoare, opacitate, model (plin / hașurat / puncte), eticheta din antet și ordinea de desenare. „Generează succesiv” creează margine → log 1 → log 2 → … → margine, cu culori diferite.</li></ul>
+<li><b>▥⁺ Trase și curbe</b> (butonul de lângă 🎨, sau Setări → „Trase și curbe”): fiecare trasă e o coloană. <b>＋ Trasă nouă</b> adaugă o trasă proprie (câte doriți); numele oricărei trase se scrie direct în capul coloanei; ◀ ▶ schimbă ordinea; ✕ șterge o trasă proprie (curbele revin la locul lor). Trageți o curbă în altă trasă ca s-o <b>mutați</b>; cu <b>Ctrl</b> apăsat sau cu butonul <b>⧉</b> o <b>dublați</b>. O copie are propria scară și culoare (⚙: min, max, log), apare în antet cu ⧉ și se șterge cu ✕. „Neafișate” scoate curba de pe log. Mutările și copiile țin de sonda curentă și de șablonul ei; traseele proprii apar la toate sondele și se salvează în proiect.</li>
+<li><b>Curbe discrete (ca facies în Petrel)</b>: în „Trase și curbe”, lista de sub o curbă alege „discretă: Facies” (sau alt șablon) — curba se desenează ca benzi colorate după cod (0, 1, 2 …) în trasa „Facies / discrete”, cu mostrele de culoare în antet. Șabloanele (cod → culoare → denumire) se modifică în Setări → „Șabloane discrete”: coduri noi, culori, denumiri, șabloane noi sau duplicate. Valorile se rotunjesc la cel mai apropiat întreg; un cod lipsă din șablon apare hașurat gri. Exemplu de curbă de facies din calculator: <code>FAC = IF(SP_N &lt; 50, 1, 0)</code>.</li>
+<li><b>🎨 Editează umplerile (margine ↔ log, log ↔ log)</b> — butonul 🎨 de lângă 👻, meniul Date sondă sau clic dreapta pe o trasă. Fereastra stă în dreapta (se mută de titlu), iar logul se schimbă pe loc. 1) alegeți trasa; 2) un clic adaugă umplerea: „⟵ margine”, „margine ⟶”, „valoare fixă” sau „↔ altă curbă”; 3) la fiecare umplere alegeți capetele „între … și …”, ce se colorează (tot spațiul sau doar unde prima curbă e la stânga / la dreapta), culoarea, opacitatea, modelul (plin / hașurat / puncte), eticheta din antet și ordinea (▲ ▼). „⇶ Toată succesiunea” creează margine → curba 1 → curba 2 → … → margine; „↺ Din fabrică” revine la umplerile implicite. Între curbe din fișiere LAS diferite, a doua se interpolează pe adâncimile primei. „Anulează” renunță la toate modificările din fereastră.</li></ul>
+<h4>📜 Paper log — diagrafie scanată de pe hârtie (Date sondă → Paper log)</h4><ul>
+<li>„＋ Adaugă scan” primește o imagine JPG, PNG, WEBP, GIF sau BMP (un PDF sau TIFF se salvează mai întâi ca imagine). Dați numele trasei, <b>Top</b> și <b>Bază</b> în m MD, apoi trageți linia verde și linia roșie pe rândurile din scan care au aceste adâncimi. Liniile punctate verticale taie marginile; „↻ Rotește 90°” îndreaptă un scan culcat.</li>
+<li><b>Puncte de ancorare</b>: dacă hârtia e întinsă neuniform, legați un rând din scan de adâncimea lui reală (în fereastră: „＋ Punct de ancorare”; pe log: clic dreapta pe trasă). Scanul se întinde separat între ancore.</li>
+<li><b>Corelare</b>: scanul urmează adâncimea și scara logului (și axele TVD / TVDSS), iar topurile îl traversează. <b>Shift + trage</b> pe trasă îl mută în sus / jos (Ctrl+Z anulează); marginea trasei se trage pentru lățime; dublu-clic pe antet = reglare. Pagini ale aceleiași diagrafii cu același nume de trasă apar în aceeași coloană.</li>
+<li>Imaginea se salvează în fișierul de proiect, care devine mai mare.</li></ul>
+<h4>│↕ Linia verticală a cursorului</h4><ul>
+<li>Pe lângă linia orizontală, o linie verticală pe toată înălțimea logului urmează cursorul. E activă implicit; se oprește / pornește cu butonul <b>│↕</b>, cu tasta <b>V</b> sau din Setări → Afișare.</li></ul>
+<h4>▦ Tabel topuri (MD / TVD / TVDSS) și export pentru Petrel</h4><ul>
+<li><b>Date sondă → Tabel topuri</b>: „Listă” (un rând pe top) sau „Matrice de corelare” (topuri × sonde), pentru o sondă sau toate. TVD și TVDSS apar la sondele cu deviație (sau marcate verticale) și, pentru TVDSS, cu cota MR; altfel „—”. „Copiază pentru Excel” sau „Descarcă Excel (.xlsx)”.</li>
+<li><b>Fișier → Export deviație pentru Petrel</b> (sau butonul din fereastra Deviație): traiect <b>.dev</b> (MD, X, Y, Z, TVD, DX, DY, AZIM, INCL, DLS), tabel MD / înclinare / azimut, sau capul sondei. În fișier X = Est și Y = Nord; alegeți ce înseamnă X / Y din Info sondă (implicit Stereo 70: X = Nord, Y = Est) și verificați previzualizarea. Azimutul se scrie exact ca în tabelul de deviație.</li></ul>
 <h4>Navigare</h4><ul>
 <li>Rotița mouse-ului derulează; <b>Ctrl + rotița</b> schimbă scara în jurul cursorului; tastele <b>+</b> / <b>−</b>; bara de scară 1:10 – 1:10.000 (la 1:10 – 1:100 grila și cotele coboară la 0,02 – 0,5 m); butonul <b>Tot</b> încadrează sonda.</li>
 <li>Cu deviație încărcată, axa verticală poate fi și TVD sau TVDSS (meniul „Axa verticală”).</li>
@@ -7823,7 +7970,7 @@ function moveWell(w, j){
 /* afișarea sondei active (șablon, curbe mutate, discrete, curbe și elemente ascunse) copiată la alte sonde */
 function applyViewToWells(src, wells){
   let n = 0;
-  for (const x of wells){ if (x === src) continue; x.template = src.template; x.trkMap = clone(src.trkMap || {}); x.discMap = clone(src.discMap || {}); x.offCurves = clone(src.offCurves || {}); x.offWell = clone(src.offWell || {}); invalidate(x); n++; }
+  for (const x of wells){ if (x === src) continue; x.template = src.template; x.trkMap = clone(src.trkMap || {}); x.trkDup = clone(src.trkDup || {}); x.discMap = clone(src.discMap || {}); x.offCurves = clone(src.offCurves || {}); x.offWell = clone(src.offWell || {}); invalidate(x); n++; }
   if (n){ markDirty(); refresh(); }
   return n;
 }
@@ -8268,7 +8415,8 @@ function syncUndoUI(){
 function undoApply(s){
   const keep = V.P && S.wells.includes(V.P.w) ? {id:V.P.w.id, md:mdOfSec(V.P, V.secTop)} : null;
   const view = new Map(S.wells.map((w, i) => [w.id, {show:!!w.show, i}]));
-  S.settings = snapVal(s.settings);
+  const vl = S.settings.display.vLine;
+  S.settings = snapVal(s.settings); S.settings.display.vLine = vl;
   const ws = s.wells.map(snapVal), snapShow = new Map(ws.map(w => [w.id, !!w.show]));
   for (const w of ws){ const v = view.get(w.id); if (v) w.show = v.show; }
   if (!ws.some(w => w.show)) for (const w of ws) w.show = snapShow.get(w.id);   // ex. Undo după „Încarcă LAS” care înlocuise sonda afișată
@@ -8342,7 +8490,19 @@ function syncUI(){
   ax.value = ws.length > 1 ? S.axisMode : V.mode;
   $$('[data-need=well]').forEach(b => b.disabled = !w);
   const tp = $('#tplSel'); tp.disabled = !w; tp.value = w && TPL[w.template] ? w.template : 'std';
-  syncScaleUI(); syncFlatSel(); renderWellPanel(); syncUndoUI(); syncGhostBtn();
+  syncScaleUI(); syncFlatSel(); renderWellPanel(); syncUndoUI(); syncGhostBtn(); syncVline(); fitToolbar();
+}
+function fitToolbar(){
+  const t = $('#toolbar'); if (!t) return;
+  const cl = ['c1', 'c2', 'c3', 'c4', 'c5'];
+  t.classList.remove(...cl);
+  const wraps = () => { const k = [...t.children].filter(e => e.offsetWidth); return k.length > 1 && k[k.length - 1].offsetTop > k[0].offsetTop + k[0].offsetHeight / 2; };
+  for (const c of cl){ if (!wraps()) break; t.classList.add(c); }
+}
+function syncVline(){ const b = $('#bVline'); if (b) b.classList.toggle('on', !!S.settings.display.vLine); }
+function toggleVline(){
+  S.settings.display.vLine = !S.settings.display.vLine; markView(); syncVline(); drawOverlay();
+  toast('Linia verticală a cursorului: <b>' + (S.settings.display.vLine ? 'activă' : 'dezactivată') + '</b>.', 1800);
 }
 function syncScaleUI(){
   $('#scaleIn').value = S.scale;
@@ -8411,7 +8571,7 @@ const ACTIONS = {
   new:newProject, open:openProject, save:() => saveProject(false), saveas:() => saveProject(true),
   las:() => openImport(), addlas:() => { const w = needWell(); if (w) openImport(null, {targetId:w.id}); }, addwell:() => openImport(null, {addWell:true}), newwell:newEmptyWell,
   undo:() => undo(), redo:() => redo(), wpanel:() => wpToggle(), dev:() => dlgDeviation(), schita:() => $('#fileSchita').click(), png:dlgPNG, lasexp:() => dlgLasExport(), tpls:() => dlgViewTpl(),
-  info:dlgInfo, casing:() => dlgCasing(), perfs:() => dlgPerfs(), comments:() => dlgComments(), tops:() => dlgTops(), zones:() => dlgZones(), salinity:() => dlgSalinity(), swcalc:() => dlgSwCalc(), spnorm:() => dlgSpNorm(), shift:() => openShiftPanel(), calc:() => dlgCalc(), stats:() => dlgStats(), fills:() => dlgFills(), dndcurves:() => dlgSettings('dnd'), delwell:deleteWell, licenta:dlgLicenta, ghost:() => toggleGhost(), ctable:dlgCurveTableActive, newcurve:() => dlgNewCurve(), splice:() => dlgSplice(),
+  info:dlgInfo, casing:() => dlgCasing(), perfs:() => dlgPerfs(), comments:() => dlgComments(), tops:() => dlgTops(), zones:() => dlgZones(), salinity:() => dlgSalinity(), swcalc:() => dlgSwCalc(), spnorm:() => dlgSpNorm(), shift:() => openShiftPanel(), calc:() => dlgCalc(), stats:() => dlgStats(), fills:() => { if (needWell()) dlgFills(); }, paper:() => dlgPaper(), topsheet:() => dlgTopsSheet(), devexp:() => dlgDevExport(), vline:() => toggleVline(), dndcurves:() => dlgSettings('dnd'), delwell:deleteWell, licenta:dlgLicenta, ghost:() => toggleGhost(), ctable:dlgCurveTableActive, newcurve:() => dlgNewCurve(), splice:() => dlgSplice(),
   settings:() => dlgSettings(), help:dlgHelp, zin:() => zoomStep(-1), zout:() => zoomStep(1), fit:fitAll,
   goto:() => { const v = parseNum($('#gotoIn').value); if (isNum(v)) gotoMd(v); else toast('Introduceți o adâncime MD validă.'); }
 };
@@ -8457,6 +8617,7 @@ function initUI(){
     if ((e.ctrlKey || e.metaKey) && !e.altKey && (k === 'z' || k === 'y')){ e.preventDefault(); if (k === 'y' || e.shiftKey) redo(); else undo(); return; }
     if (e.key === '+' || e.key === '='){ zoomStep(-1); e.preventDefault(); }
     else if (e.key === '-' || e.key === '_'){ zoomStep(1); e.preventDefault(); }
+    else if (k === 'v' && !e.ctrlKey && !e.metaKey && !e.altKey){ toggleVline(); e.preventDefault(); }
     else if (e.key === 'Delete' && V.gselId && S.ghosts.some(g => g.id === V.gselId)){ deleteGhost(V.gselId); e.preventDefault(); }
     else if (e.key === 'Home'){ $('#scroller').scrollTop = 0; }
     else if (e.key === 'End'){ $('#scroller').scrollTop = 1e9; }
@@ -8465,7 +8626,692 @@ function initUI(){
   window.addEventListener('resize', () => { refresh(); });
   initMouse(); initWellPanel();
 }
-initUI(); updateWellSel(); updateTitle(); refresh(); undoReset(); syncLic();
+/* ======================= v22: trase proprii și dublarea curbelor ======================= */
+const tplKey = w => (w && TPL[w.template]) ? w.template : 'std';
+const isCustomId = id => /^CU_/.test(String(id || ''));
+/* copiile de curbe ale sondei pentru șablonul ei: [{id, key (ca ekey), track, st?}] */
+function dupList(w){ return (w && w.trkDup && w.trkDup[tplKey(w)]) || []; }
+function addDups(w, d, out){
+  for (const dp of dupList(w)){
+    if (dp.track !== d.id) continue;
+    let e = null;
+    for (const ds of w.datasets) for (const c of ds.curves){
+      if (c.role === 'NONE' || c.hidden || ekey(ds, c) !== dp.key) continue;
+      if (!e) e = {key:d.id + ':=' + dp.id, role:c.role, src:ds.ras ? 'ras' : 'oh', curves:[], mn:new Set(), un:new Set(), dup:dp, moved:true};
+      e.curves.push({ds, c}); e.mn.add(c.mnem); if (c.unit) e.un.add(c.unit);
+    }
+    if (!e) continue;
+    const {ds, c} = e.curves[0];
+    e.style = Object.assign({}, movedStyle(w, ds, c, e), dp.st || {});
+    if (dp.st && (isNum(dp.st.min) || isNum(dp.st.max))) e.style.auto = false;
+    e.label = [...e.mn].join('/'); e.unit = [...e.un].join('/'); e.disc = discOf(w, ds, c);
+    out.push(e);
+  }
+  return out;
+}
+function addDup(w, key, track, st){
+  const t = tplKey(w); w.trkDup = w.trkDup || {}; w.trkDup[t] = w.trkDup[t] || [];
+  const d = {id:uid(), key, track}; if (st) d.st = clone(st); w.trkDup[t].push(d); return d;
+}
+function delDup(w, id){
+  const t = tplKey(w); if (!w.trkDup || !w.trkDup[t]) return;
+  w.trkDup[t] = w.trkDup[t].filter(d => d.id !== id); if (!w.trkDup[t].length) delete w.trkDup[t];
+}
+function fixDups(w){
+  if (!w.trkDup || typeof w.trkDup !== 'object' || Array.isArray(w.trkDup)){ w.trkDup = {}; return; }
+  for (const k of Object.keys(w.trkDup)){
+    if (!TPL[k] || !Array.isArray(w.trkDup[k])){ delete w.trkDup[k]; continue; }
+    w.trkDup[k] = w.trkDup[k].filter(d => d && typeof d.key === 'string' && typeof d.track === 'string');
+    w.trkDup[k].forEach(d => { d.id = String(d.id || uid()); if (d.st && typeof d.st !== 'object') delete d.st; });
+    if (!w.trkDup[k].length) delete w.trkDup[k];
+  }
+}
+function addCustomTrack(w, title){
+  const arr = S.settings[TPL[tplKey(w)].key];
+  const t = {id:'CU_' + uid(), custom:true, kind:'curves', title, width:200, visible:true, div:10, src:'any'};
+  const iw = arr.findIndex(x => tkind(x) === 'well'); arr.splice(iw >= 0 ? iw : arr.length, 0, t);
+  return t;
+}
+/* ștergerea unei trase proprii: curbele mutate în ea revin în trasele lor, copiile din ea dispar */
+function removeCustomTrack(tpl, id){
+  const key = TPL[tpl].key; S.settings[key] = S.settings[key].filter(t => t.id !== id);
+  for (const x of S.wells){
+    const m = x.trkMap && x.trkMap[tpl];
+    if (m){ for (const k of Object.keys(m)) if (m[k] === id) delete m[k]; if (!Object.keys(m).length) delete x.trkMap[tpl]; }
+    if (x.trkDup && x.trkDup[tpl]){ x.trkDup[tpl] = x.trkDup[tpl].filter(d => d.track !== id); if (!x.trkDup[tpl].length) delete x.trkDup[tpl]; }
+    invalidate(x);
+  }
+}
+/* traseele proprii ale unui șablon salvat: se păstrează doar cele bine formate */
+function fixCustomTracks(st){
+  for (const tp of TEMPLATES){
+    const arr = st[tp.key]; if (!Array.isArray(arr)) continue;
+    st[tp.key] = arr.filter(t => !t.custom || isCustomId(t.id));
+    for (const t of st[tp.key]) if (t.custom){
+      t.kind = 'curves'; t.src = 'any'; t.title = String(t.title || 'Trasă'); t.width = clamp(+t.width || 200, 40, 1200);
+      t.div = +t.div > 0 ? +t.div : 10; t.visible = t.visible !== false;
+      if (t.fills && !Array.isArray(t.fills)) delete t.fills;
+    }
+  }
+}
+/* referințele curbelor unei trase pentru umpleri: rolul / O:MNEMONIC; a doua apariție a aceleiași curbe (copie) primește #2 */
+function fillRefs(ents){
+  const out = [], n = {};
+  for (const e of ents){ if (e.disc) continue; const r = fillRef(e); n[r] = (n[r] || 0) + 1; out.push({ref:n[r] > 1 ? r + '#' + n[r] : r, e}); }
+  return out;
+}
+/* umplere între curbe din fișiere LAS diferite: a doua curbă se interpolează pe adâncimile primei */
+const RESAMPLE = new WeakMap();
+function resampleTo(e, ds){
+  const src = e.curves[0].c.data;
+  let m = RESAMPLE.get(src); if (!m){ m = new WeakMap(); RESAMPLE.set(src, m); }
+  let a = m.get(ds.depth);
+  if (!a){ a = Float64Array.from(ds.depth, md => valueAt(e, md)); m.set(ds.depth, a); }
+  return a;
+}
+/* ======================= v22: editorul de umpleri (margine ↔ log, log ↔ log) ======================= */
+const FILL_L = '@L', FILL_R = '@R', FILL_V = '@V';
+/* obiectul umplerii ↔ „între X și Y, colorează …” */
+function fillRead(f){
+  if (f.type === 'edge') return f.edge === 'left' ? {from:FILL_L, to:f.a, when:'any'} : {from:f.a, to:FILL_R, when:'any'};
+  if (f.type === 'value') return {from:f.a, to:FILL_V, when:f.side === 'left' ? 'left' : f.side === 'right' ? 'right' : 'any'};
+  return {from:f.a, to:f.b, when:f.type === 'between' ? 'left' : f.type === 'cross' ? 'right' : 'any'};
+}
+function fillWrite(f, from, to, when, defV){
+  const sp = x => x === FILL_L || x === FILL_R || x === FILL_V;
+  if ((sp(from) && sp(to)) || from === to) return false;
+  const curve = sp(from) ? to : from, other = sp(from) ? from : sp(to) ? to : null;
+  if (other === FILL_L || other === FILL_R){ f.type = 'edge'; f.edge = other === FILL_L ? 'left' : 'right'; f.a = curve; delete f.b; delete f.v; delete f.side; }
+  else if (other === FILL_V){
+    if (f.type !== 'value' || !isNum(f.v) || f.a !== curve) f.v = defV(curve);
+    f.type = 'value'; f.a = curve; f.side = when === 'left' ? 'left' : when === 'right' ? 'right' : 'both'; delete f.edge; delete f.b;
+  }
+  else { f.a = from; f.b = to; f.type = when === 'left' ? 'between' : when === 'right' ? 'cross' : 'both'; delete f.edge; delete f.v; delete f.side; }
+  return true;
+}
+function dlgFills(trackId){
+  if (openModals.some(m => m.fills)) return;
+  const w = W(), tpl = tplKey(w), snapS = clone(S.settings); let applied = false;
+  let tid = trackId || V.lastFillTrk || null;
+  const arr = () => S.settings[TPL[tpl].key];
+  const live = () => { if (w) invalidate(w); updateGeometry(); render(); };
+  const box = h('div', {class:'fl'});
+  const entsOf = t => w ? trackEntries(w, t) : [];
+  const trackList = () => {
+    const all = arr().filter(t => tkind(t) === 'curves' && !t.disc && (!w || !t.need || entsOf(t).some(e => e.role === t.need)));
+    const l = all.filter(t => !w || t.custom || entsOf(t).length || ((t.fills || []).length && !t.hideEmpty));
+    return l.length ? l : all;
+  };
+  const curveList = t => {
+    const L = fillRefs(entsOf(t)).map(({ref, e}) => ({ref, name:(e.dup ? '⧉ ' : '') + e.label, unit:e.unit, color:e.style.color, style:e.style}));
+    for (const sl of (t.slots || [])) if (!L.some(r => r.ref === sl.role)) L.push({ref:sl.role, name:ROLE_NAMES[sl.role] || sl.role, color:sl.color, miss:true});
+    for (const f of (t.fills || [])) for (const k of ['a', 'b']) if (f[k] && !L.some(r => r.ref === f[k])) L.push({ref:f[k], name:f[k].replace(/^O:/, ''), color:'#999999', miss:true});
+    return L;
+  };
+  const draw = () => {
+    const sc = box.querySelector('.fl-list'), st = sc ? sc.scrollTop : 0;
+    box.innerHTML = '';
+    const tracks = trackList();
+    if (!tracks.some(t => t.id === tid)) tid = (tracks.find(t => (t.fills || []).length) || tracks.find(t => entsOf(t).length) || tracks[0]).id;
+    V.lastFillTrk = tid;
+    const t = arr().find(x => x.id === tid); t.fills = t.fills || [];
+    const curves = curveList(t), here = curves.filter(c => !c.miss);
+    const nameOf = r => r === FILL_L ? 'marginea stângă' : r === FILL_R ? 'marginea dreaptă' : r === FILL_V ? 'valoarea' : (curves.find(c => c.ref === r) || {name:r}).name;
+    const defV = ref => { const c = curves.find(x => x.ref === ref), s = c && c.style; return s && isNum(s.min) && isNum(s.max) ? Number((s.log ? Math.sqrt(s.min * s.max) : (s.min + s.max) / 2).toPrecision(3)) : 0; };
+    /* 1. trasa */
+    const tabs = h('div', {class:'fl-tabs'});
+    for (const x of tracks){
+      const n = (x.fills || []).length;
+      tabs.appendChild(h('button', {type:'button', class:'fl-tab' + (x.id === tid ? ' on' : ''), 'data-trk':x.id, onclick:() => { tid = x.id; draw(); }},
+        h('b', {}, x.title), h('span', {}, (w ? entsOf(x).map(e => e.label).join(', ') || 'fără curbe' : '') + (n ? ` · ${n} ${n === 1 ? 'umplere' : 'umpleri'}` : ''))));
+    }
+    box.appendChild(h('div', {class:'fl-h'}, '1. Alegeți trasa'));
+    box.appendChild(tabs);
+    /* 2. adăugare rapidă */
+    const add = (from, to, when) => {
+      const f = {color:FILL_PAL[t.fills.length % FILL_PAL.length], alpha:0.6, label:''};
+      if (!fillWrite(f, from, to, when || 'any', defV)) return;
+      t.fills.push(f); live(); draw();
+      setTimeout(() => { const l = box.querySelector('.fl-list'); if (l) l.scrollTop = l.scrollHeight; }, 0);
+    };
+    box.appendChild(h('div', {class:'fl-h'}, '2. Adăugați o umplere (un clic)'));
+    const q = h('div', {class:'fl-quick'});
+    const chip = (label, fn) => h('button', {type:'button', class:'fl-chip', onclick:fn}, label);
+    for (const c of here){
+      q.appendChild(h('div', {class:'fl-qrow'},
+        h('i', {style:'background:' + c.color}), h('b', {}, c.name),
+        chip('⟵ margine', () => add(FILL_L, c.ref)), chip('margine ⟶', () => add(c.ref, FILL_R)), chip('valoare fixă', () => add(c.ref, FILL_V)),
+        ...here.filter(o => o !== c && here.indexOf(o) > here.indexOf(c)).map(o => chip('↔ ' + o.name, () => add(c.ref, o.ref)))));
+    }
+    if (!here.length) q.appendChild(h('div', {class:'hint'}, w ? 'Sonda curentă nu are curbe în această trasă. Mutați sau dublați o curbă aici din „Trase și curbe”.' : 'Încărcați o sondă pentru a vedea curbele trasei.'));
+    box.appendChild(q);
+    /* 3. umplerile trasei */
+    box.appendChild(h('div', {class:'fl-h'}, `3. Umplerile trasei „${t.title}” (${t.fills.length})`));
+    const list = h('div', {class:'fl-list'});
+    t.fills.forEach((f, i) => {
+      const r = fillRead(f), card = h('div', {class:'fl-card', 'data-i':i});
+      const ci = h('input', {type:'color', value:/^#[0-9a-f]{6}$/i.test(f.color) ? f.color : '#cccccc', title:'Altă culoare'});
+      ci.addEventListener('input', () => { f.color = ci.value; live(); });
+      ci.addEventListener('change', () => draw());
+      const pal = h('span', {class:'fl-pal'}, ...FILL_PAL.map(c => h('button', {type:'button', class:String(f.color).toLowerCase() === c ? 'on' : '', style:'background:' + c, title:c, onclick:() => { f.color = c; live(); draw(); }})));
+      const lb = h('input', {type:'text', value:f.label || '', placeholder:'etichetă în antet (opțional)'}); lb.addEventListener('input', () => { f.label = lb.value; live(); });
+      const mv = d => () => { const j = i + d; [t.fills[i], t.fills[j]] = [t.fills[j], t.fills[i]]; live(); draw(); };
+      card.appendChild(h('div', {class:'fl-r'}, ci, pal, lb,
+        h('button', {class:'btn small', type:'button', disabled:i === 0, title:'Desenează dedesubt', onclick:mv(-1)}, '▲'),
+        h('button', {class:'btn small', type:'button', disabled:i === t.fills.length - 1, title:'Desenează deasupra', onclick:mv(1)}, '▼'),
+        h('button', {class:'btn small danger', type:'button', title:'Șterge umplerea', onclick:() => { t.fills.splice(i, 1); live(); draw(); }}, '✕')));
+      const pick = (cur, side) => {
+        const s = h('select', {'data-side':side});
+        s.appendChild(h('option', {value:FILL_L}, '⟵ marginea stângă'));
+        for (const c of curves) s.appendChild(h('option', {value:c.ref}, c.name + (c.unit ? ' [' + c.unit + ']' : '') + (c.miss ? ' (lipsește în sondă)' : '')));
+        s.appendChild(h('option', {value:FILL_V}, 'o valoare fixă'));
+        s.appendChild(h('option', {value:FILL_R}, 'marginea dreaptă ⟶'));
+        s.value = cur;
+        s.addEventListener('change', () => {
+          const from = side === 'from' ? s.value : r.from, to = side === 'to' ? s.value : r.to;
+          if (!fillWrite(f, from, to, r.when, defV)) toast('Alegeți cel puțin o curbă și două capete diferite.');
+          live(); draw();
+        });
+        return s;
+      };
+      const row = h('div', {class:'fl-r'}, h('span', {}, 'între'), pick(r.from, 'from'), h('span', {}, 'și'), pick(r.to, 'to'));
+      if (f.type === 'value'){
+        const c = curves.find(x => x.ref === f.a), vi = h('input', {type:'text', class:'fl-v', value:numIn(f.v), title:'Valoarea fixă, în unitățile curbei'});
+        vi.addEventListener('input', () => { const v = parseNum(vi.value); if (isNum(v)){ vi.classList.remove('bad'); f.v = v; live(); } else vi.classList.add('bad'); });
+        row.append(vi, h('span', {}, (c && c.unit) || ''));
+      }
+      card.appendChild(row);
+      if (f.type !== 'edge'){
+        const a = nameOf(r.from);
+        const opts = f.type === 'value' ? [['any', 'ambele părți'], ['left', `doar unde ${a} e la stânga valorii`], ['right', `doar unde ${a} e la dreapta valorii`]]
+          : [['any', 'tot spațiul dintre ele'], ['left', `doar unde ${a} e la stânga lui ${nameOf(r.to)}`], ['right', `doar unde ${a} e la dreapta lui ${nameOf(r.to)}`]];
+        card.appendChild(h('div', {class:'fl-r'}, h('span', {}, 'colorează'), h('span', {class:'fl-seg'}, ...opts.map(([v, l]) => h('button', {type:'button', class:r.when === v ? 'on' : '', onclick:() => { fillWrite(f, r.from, r.to, v, defV); live(); draw(); }}, l)))));
+      }
+      const al = h('input', {type:'range', min:'10', max:'100', step:'5', value:String(Math.round((isNum(f.alpha) ? f.alpha : 1) * 100))}), alT = h('span', {class:'fl-pct'}, al.value + '%');
+      al.addEventListener('input', () => { f.alpha = +al.value / 100; alT.textContent = al.value + '%'; live(); });
+      card.appendChild(h('div', {class:'fl-r'}, h('span', {}, 'opacitate'), al, alT, h('span', {}, 'model'),
+        h('span', {class:'fl-seg'}, ...[['', 'plin'], ['dash', 'hașurat'], ['dots', 'puncte']].map(([v, l]) => h('button', {type:'button', class:(f.pattern || '') === v ? 'on' : '', onclick:() => { if (v) f.pattern = v; else delete f.pattern; live(); draw(); }}, l)))));
+      list.appendChild(card);
+    });
+    if (!t.fills.length) list.appendChild(h('div', {class:'hint', style:'padding:8px 2px'}, 'Trasa nu are încă umpleri. Folosiți butoanele de la pasul 2 sau „Toată succesiunea”.'));
+    box.appendChild(list);
+    const gen = () => {
+      if (!here.length){ toast('Sonda curentă nu are curbe în această trasă.'); return; }
+      const F2 = [];
+      F2.push({type:'edge', a:here[0].ref, edge:'left', label:'margine – ' + here[0].name});
+      for (let k = 1; k < here.length; k++) F2.push({type:'between', a:here[k - 1].ref, b:here[k].ref, label:here[k - 1].name + ' – ' + here[k].name});
+      F2.push({type:'edge', a:here[here.length - 1].ref, edge:'right', label:here[here.length - 1].name + ' – margine'});
+      F2.forEach((f, k) => Object.assign(f, {color:FILL_PAL[k % FILL_PAL.length], alpha:0.55}));
+      t.fills = F2.filter(f => f.type === 'edge').concat(F2.filter(f => f.type !== 'edge')); live(); draw();
+    };
+    box.appendChild(h('div', {class:'row'},
+      h('button', {class:'btn small', type:'button', disabled:!here.length, onclick:gen, title:'Înlocuiește umplerile trasei cu: margine stângă – curba 1, curba 1 – curba 2, …, ultima curbă – margine dreaptă'}, '⇶ Toată succesiunea'),
+      h('button', {class:'btn small danger', type:'button', disabled:!t.fills.length, onclick:() => { t.fills = []; live(); draw(); }}, 'Șterge toate'),
+      h('button', {class:'btn small', type:'button', onclick:() => { const d = (clone(DEFAULT_SETTINGS)[TPL[tpl].key] || []).find(x => x.id === t.id); t.fills = d && d.fills ? d.fills : []; live(); draw(); }}, '↺ Din fabrică')));
+    if (st){ const l = box.querySelector('.fl-list'); if (l) l.scrollTop = st; }
+  };
+  draw();
+  const m = modal({title:'Umpleri (margine ↔ log, log ↔ log)' + (w ? ' — ' + w.name : ''), width:620, dock:true, body:box,
+    onClose:() => { if (!applied){ S.settings = snapS; live(); } },
+    buttons:[{label:'Anulează'}, {label:'Aplică', cls:'primary', onClick:a => { applied = true; a.close(); markDirty(); refresh(); }}]});
+  m.fills = true;
+}
+/* ======================= v22: paper log (diagrafie scanată de pe hârtie) ======================= */
+const IMGC = new Map();
+function imgOf(src){ let im = IMGC.get(src); if (!im){ im = new Image(); im.onload = () => requestRender(); im.src = src; IMGC.set(src, im); } return im; }
+function paperCol(w, name){
+  w.paperCols = w.paperCols || {};
+  if (!Object.prototype.hasOwnProperty.call(w.paperCols, name)) w.paperCols[name] = {id:'PL:' + name, kind:'paper', title:name, width:240, visible:true, pos:'depth'};
+  return w.paperCols[name];
+}
+/* punctele de ancorare: rândul din imagine (fracție 0..1 din înălțime) ↔ MD */
+function paperPts(p){ return [{f:p.f0, md:p.top}].concat(p.ties || [], [{f:p.f1, md:p.base}]).sort((a, b) => a.f - b.f); }
+function paperValid(pts){
+  for (let i = 0; i < pts.length; i++){
+    if (!isNum(pts[i].f) || !isNum(pts[i].md)) return false;
+    if (i && !(pts[i].f > pts[i - 1].f && pts[i].md > pts[i - 1].md)) return false;
+  }
+  return pts.length >= 2;
+}
+function paperSeg(pts, x, k){ let i = 1; while (i < pts.length - 1 && x > pts[i][k]) i++; return [pts[i - 1], pts[i]]; }
+function paperMdAtF(pts, f){ const [a, b] = paperSeg(pts, f, 'f'); return a.md + (b.md - a.md) * (f - a.f) / (b.f - a.f); }
+function paperFAtMd(pts, md){ const [a, b] = paperSeg(pts, md, 'md'); return a.f + (b.f - a.f) * (md - a.md) / (b.md - a.md); }
+function fixPaper(w){
+  w.paper = (Array.isArray(w.paper) ? w.paper : []).filter(p => p && Array.isArray(p.tiles) && p.tiles.length && p.tiles.every(s => typeof s === 'string' && s.startsWith('data:image/')) && +p.iw > 0 && +p.ih > 0);
+  for (const p of w.paper){
+    p.id = String(p.id || uid()); p.name = String(p.name || 'Paper log'); p.file = String(p.file || '');
+    p.iw = +p.iw; p.ih = +p.ih; p.th = +p.th > 0 ? +p.th : 2048; p.top = +p.top; p.base = +p.base;
+    p.f0 = isNum(p.f0) ? p.f0 : 0; p.f1 = isNum(p.f1) ? p.f1 : 1; p.cl = isNum(p.cl) ? p.cl : 0; p.cr = isNum(p.cr) ? p.cr : 1;
+    p.alpha = isNum(p.alpha) ? clamp(p.alpha, 0.1, 1) : 1;
+    p.ties = Array.isArray(p.ties) ? p.ties.filter(t => t && isNum(t.f) && isNum(t.md)) : [];
+    p.tiles.forEach(imgOf);
+  }
+  const cols = (w.paperCols && typeof w.paperCols === 'object' && !Array.isArray(w.paperCols)) ? w.paperCols : {};
+  w.paperCols = {};
+  for (const p of w.paper){
+    const c = cols[p.name] || {}, col = paperCol(w, p.name);
+    col.width = clamp(+c.width || 240, 40, 1200); col.visible = c.visible !== false;
+    col.pos = ['first', 'depth', 'last'].includes(c.pos) ? c.pos : 'depth';
+  }
+}
+/* desenarea: imaginea se întinde pe segmente între punctele de ancorare (și la fiecare 5 m când axa este TVD / TVDSS) */
+function drawPaperTrack(ctx, w, t, axTop, H, mode){
+  const ppm = pxPerM(), yOf = md => (axisOfMd(w, md, mode) - axTop) * ppm;
+  const vA = mdOfAxis(w, axTop - 4 / ppm, mode), vB = mdOfAxis(w, axTop + (H + 4) / ppm, mode);
+  ctx.save(); clipRect(ctx, t.x, 0, t.w, H);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  for (const p of (w.paper || [])){
+    if (p.name !== t.def.title) continue;
+    const pts = paperPts(p); if (!paperValid(pts)) continue;
+    const sx = p.cl * p.iw, sw = Math.max(1, (p.cr - p.cl) * p.iw);
+    ctx.globalAlpha = p.alpha;
+    for (let k = 1; k < pts.length; k++){
+      const a = pts[k - 1], b = pts[k];
+      let m0 = a.md, m1 = b.md;
+      if (isNum(vA) && vA > m0) m0 = vA;
+      if (isNum(vB) && vB < m1) m1 = vB;
+      if (!(m1 > m0)) continue;
+      const rowOf = md => (a.f + (b.f - a.f) * (md - a.md) / (b.md - a.md)) * p.ih;
+      const mdOfRow = r => a.md + (b.md - a.md) * (r / p.ih - a.f) / (b.f - a.f);
+      const step = mode === 'MD' ? Infinity : 5;
+      for (let s0 = m0; s0 < m1 - 1e-9; ){
+        const s1 = Math.min(m1, s0 + step), r1 = rowOf(s1);
+        for (let r0 = rowOf(s0), guard = 0; r0 < r1 - 1e-6 && guard < 400; guard++){
+          const ti = Math.min(p.tiles.length - 1, Math.floor((r0 + 1e-6) / p.th)), end = ti === p.tiles.length - 1 ? r1 : Math.min(r1, (ti + 1) * p.th);
+          const im = imgOf(p.tiles[ti]), y0 = yOf(mdOfRow(r0)), y1 = yOf(mdOfRow(end));
+          if (im.complete && im.naturalWidth) ctx.drawImage(im, sx, Math.max(0, r0 - ti * p.th), sw, Math.max(0.01, end - r0), t.x, y0, t.w, y1 - y0 + 0.35);
+          r0 = end;
+        }
+        s0 = s1;
+      }
+    }
+    ctx.globalAlpha = 1;
+    // marcajele capetelor și ale punctelor de ancorare (mici triunghiuri în marginea stângă)
+    for (let k = 0; k < pts.length; k++){
+      const y = yOf(pts[k].md); if (y < -6 || y > H + 6) continue;
+      ctx.fillStyle = k === 0 ? '#00a862' : k === pts.length - 1 ? '#c62828' : '#1565c0';
+      ctx.beginPath(); ctx.moveTo(t.x, y - 4); ctx.lineTo(t.x + 7, y); ctx.lineTo(t.x, y + 4); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function drawPaperHeader(ctx, w, t){
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  let y = 30;
+  for (const p of (w.paper || [])){
+    if (p.name !== t.def.title) continue;
+    ctx.fillStyle = '#1d2433'; ctx.font = 'bold 11px ' + FONT; ctx.fillText(p.file || 'scan', t.x + t.w / 2, y, t.w - 8); y += 14;
+    ctx.fillStyle = '#4a5675'; ctx.font = '11px ' + FONT; ctx.fillText(`${fmt(p.top, 1)} – ${fmt(p.base, 1)} m MD`, t.x + t.w / 2, y, t.w - 8); y += 17;
+  }
+  ctx.fillStyle = '#8a93a8'; ctx.font = 'italic 10px ' + FONT; ctx.fillText('Shift + trage = mută în adâncime', t.x + t.w / 2, y, t.w - 8);
+}
+const paperHdrH = (w, t) => 30 + 31 * (w.paper || []).filter(p => p.name === t.def.title).length + 14;
+/* imaginea scanată → bucăți JPEG (browserele nu pot desena imagini foarte înalte dintr-o bucată) */
+function paperTiles(img, rot){
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  const rw = rot % 180 ? ih : iw, rh = rot % 180 ? iw : ih;
+  const k = Math.min(1, 1800 / rw), W2 = Math.max(1, Math.round(rw * k)), H2 = Math.max(1, Math.round(rh * k)), TH = 2048, tiles = [];
+  for (let y = 0; y < H2; y += TH){
+    const hh = Math.min(TH, H2 - y), c = document.createElement('canvas'); c.width = W2; c.height = hh;
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W2, hh); g.imageSmoothingQuality = 'high';
+    g.translate(0, -y); g.scale(W2 / rw, H2 / rh);
+    if (rot === 90){ g.translate(rw, 0); g.rotate(Math.PI / 2); }
+    else if (rot === 180){ g.translate(rw, rh); g.rotate(Math.PI); }
+    else if (rot === 270){ g.translate(0, rh); g.rotate(-Math.PI / 2); }
+    g.drawImage(img, 0, 0);
+    tiles.push(c.toDataURL('image/jpeg', 0.9));
+  }
+  return {iw:W2, ih:H2, th:TH, tiles};
+}
+function loadImageFile(file){
+  return new Promise((res, rej) => {
+    if (!/\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name) && !/^image\/(png|jpeg|webp|gif|bmp)$/i.test(file.type)){
+      rej(new Error('Se acceptă imagini JPG, PNG, WEBP, GIF sau BMP. Un scan PDF sau TIFF trebuie salvat mai întâi ca JPG sau PNG.')); return;
+    }
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(url); res(im); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Imaginea nu poate fi citită (fișier deteriorat sau prea mare pentru browser — împărțiți scanul în mai multe imagini).')); };
+    im.src = url;
+  });
+}
+function dlgPaper(){
+  const w = needWell(); if (!w) return;
+  const box = h('div'), errBox = h('div');
+  const fin = h('input', {type:'file', accept:'image/png,image/jpeg,image/webp,image/gif,image/bmp', hidden:true});
+  let api = null;
+  const draw = () => {
+    box.innerHTML = '';
+    const tb = h('tbody');
+    for (const p of (w.paper || [])){
+      const col = paperCol(w, p.name);
+      const vis = h('input', {type:'checkbox', checked:col.visible, title:'Afișează trasa'}); vis.addEventListener('change', () => { col.visible = vis.checked; markDirty(); refresh(); });
+      tb.appendChild(h('tr', {}, h('td', {style:'text-align:center'}, vis), h('td', {}, h('b', {}, p.name)), h('td', {}, p.file), h('td', {class:'ro'}, fmt(p.top, 2)), h('td', {class:'ro'}, fmt(p.base, 2)),
+        h('td', {style:'white-space:nowrap'}, h('button', {class:'btn small', type:'button', onclick:() => { api.close(); dlgPaperEdit(w, p, null); }}, '✎ Reglează'), ' ',
+          h('button', {class:'btn small danger', type:'button', onclick:async () => { if (!(await askConfirm(`Ștergeți paper logul „${esc(p.name)}” (${esc(p.file)}) din sonda ${esc(w.name)}?`, 'Șterge', true))) return; w.paper = w.paper.filter(x => x !== p); if (!w.paper.some(x => x.name === p.name)) delete w.paperCols[p.name]; afterEdit(); draw(); }}, '✕'))));
+    }
+    if (!(w.paper || []).length) tb.appendChild(h('tr', {}, h('td', {colspan:'6', class:'hint', style:'padding:10px'}, 'Sonda nu are încă niciun paper log.')));
+    box.appendChild(h('table', {class:'etable'}, h('thead', {}, h('tr', {}, ['Vizibil', 'Trasă', 'Fișier', 'Top MD (m)', 'Bază MD (m)', ''].map(x => h('th', {}, x)))), tb));
+    box.appendChild(h('div', {class:'row'}, h('button', {class:'btn green', type:'button', onclick:() => fin.click()}, '＋ Adaugă scan (JPG / PNG)…'), fin));
+    box.appendChild(errBox);
+    box.appendChild(h('div', {class:'msg info'}, 'Scanul se potrivește pe adâncime după linia de top și linia de bază pe care le puneți pe imagine (plus puncte de ancorare, dacă hârtia e întinsă neuniform). Pagini ale aceleiași diagrafii: dați-le același nume de trasă. Pe log: Shift + trage pe trasă = mută scanul în adâncime; clic dreapta = punct de ancorare la cursor. Imaginea se salvează în fișierul de proiect (.json), care devine mai mare.'));
+  };
+  fin.addEventListener('change', async () => {
+    const f = fin.files[0]; fin.value = ''; if (!f) return;
+    try { const im = await loadImageFile(f); api.close(); dlgPaperEdit(w, null, {img:im, file:f.name}); }
+    catch (e){ showErrs(errBox, [e.message]); }
+  });
+  draw();
+  api = modal({title:'Paper log — ' + w.name, width:820, body:box, head:wellSwitch(w, () => dlgPaper()), buttons:[{label:'Închide'}]});
+}
+/* reglarea unui scan: liniile de top / bază / ancorare se trag direct pe imagine */
+function dlgPaperEdit(w, item, src){
+  const isNew = !item;
+  let rot = 0;
+  const p = isNew ? Object.assign({id:uid(), name:(w.paper && w.paper.length) ? w.paper[w.paper.length - 1].name : 'Paper log', file:src.file, top:NaN, base:NaN, f0:0.02, f1:0.98, cl:0, cr:1, alpha:1, ties:[]}, paperTiles(src.img, 0))
+    : Object.assign(clone(Object.assign({}, item, {tiles:undefined})), {tiles:item.tiles});
+  const oldName = isNew ? null : item.name;
+  const col0 = w.paperCols && w.paperCols[p.name];
+  const errBox = h('div'), inner = h('div', {class:'pl-in'}), view = h('div', {class:'pl-view'}, inner), readout = h('div', {class:'pl-read'}, '');
+  let zoom = 420, adding = false;
+  const mkIn = (v, w2) => h('input', {type:'text', value:v, style:'width:' + (w2 || 90) + 'px'});
+  const fName = h('input', {type:'text', value:p.name, style:'width:100%', list:'plNames'});
+  const fTop = mkIn(numIn(p.top)), fBase = mkIn(numIn(p.base));
+  const fPos = h('select'); [['depth', 'lângă trasa Adâncime'], ['first', 'prima (stânga)'], ['last', 'ultima (dreapta)']].forEach(([v, l]) => fPos.appendChild(h('option', {value:v}, l))); fPos.value = col0 ? col0.pos : 'depth';
+  const fW = mkIn(String(col0 ? col0.width : 240), 70);
+  const fA = h('input', {type:'range', min:'20', max:'100', step:'5', value:String(Math.round(p.alpha * 100))});
+  const fZ = h('input', {type:'range', min:'250', max:'1600', step:'50', value:String(zoom)});
+  const ties = h('div', {class:'pl-ties'});
+  const nextMd = () => { const a = parseNum(fTop.value), b = parseNum(fBase.value); p.top = isNum(a) ? a : NaN; p.base = isNum(b) ? b : NaN; };
+  const lines = () => {
+    $$('.pl-line', inner).forEach(x => x.remove());
+    const mkH = (f, cls, text, set) => {
+      const el = h('div', {class:'pl-line h ' + cls, style:`top:${f * 100}%`}, h('span', {}, text));
+      drag(el, (fx, fy) => { set(clamp(fy, 0, 1)); el.style.top = clamp(fy, 0, 1) * 100 + '%'; }, () => { lines(); drawTies(); });
+      inner.appendChild(el);
+    };
+    mkH(p.f0, 'top', 'TOP' + (isNum(p.top) ? ' ' + fmt(p.top, 2) + ' m' : ''), v => { p.f0 = Math.min(v, p.f1 - 0.001); });
+    mkH(p.f1, 'base', 'BAZĂ' + (isNum(p.base) ? ' ' + fmt(p.base, 2) + ' m' : ''), v => { p.f1 = Math.max(v, p.f0 + 0.001); });
+    p.ties.forEach((t, i) => mkH(t.f, 'tie', `ancora ${i + 1}: ${fmt(t.md, 2)} m`, v => { t.f = v; }));
+    for (const [k, cls, text] of [['cl', 'left', 'stânga'], ['cr', 'right', 'dreapta']]){
+      const el = h('div', {class:'pl-line v ' + cls, style:`left:${p[k] * 100}%`, title:'Trageți pentru a tăia marginea din ' + text});
+      drag(el, fx => { p[k] = k === 'cl' ? clamp(fx, 0, p.cr - 0.05) : clamp(fx, p.cl + 0.05, 1); el.style.left = p[k] * 100 + '%'; });
+      inner.appendChild(el);
+    }
+  };
+  function drag(el, move, done){
+    el.addEventListener('pointerdown', ev => {
+      ev.preventDefault(); ev.stopPropagation(); el.setPointerCapture(ev.pointerId);
+      const mv = e => { const r = inner.getBoundingClientRect(); move((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); };
+      const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); done && done(); };
+      el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
+    });
+  }
+  const drawTies = () => {
+    ties.innerHTML = '';
+    p.ties.forEach((t, i) => {
+      const mi = mkIn(numIn(t.md)); mi.addEventListener('change', () => { const v = parseNum(mi.value); if (isNum(v)){ t.md = v; lines(); } });
+      ties.appendChild(h('div', {class:'row'}, h('span', {}, `ancora ${i + 1}: MD`), mi, h('button', {class:'btn small', type:'button', onclick:() => jump(t.f)}, '⌖'), h('button', {class:'btn small danger', type:'button', onclick:() => { p.ties.splice(i, 1); lines(); drawTies(); }}, '✕')));
+    });
+  };
+  const jump = f => { view.scrollTop = f * inner.offsetHeight - view.clientHeight / 2; };
+  const images = () => {
+    inner.innerHTML = '';
+    p.tiles.forEach(t => inner.appendChild(h('img', {src:t, draggable:'false'})));
+    inner.style.width = zoom + 'px';
+    lines();
+  };
+  fZ.addEventListener('input', () => { const c = (view.scrollTop + view.clientHeight / 2) / Math.max(1, inner.offsetHeight); zoom = +fZ.value; inner.style.width = zoom + 'px'; jump(c); });
+  fTop.addEventListener('input', () => { nextMd(); lines(); }); fBase.addEventListener('input', () => { nextMd(); lines(); });
+  inner.addEventListener('pointermove', e => {
+    const r = inner.getBoundingClientRect(), f = (e.clientY - r.top) / r.height; nextMd();
+    const pts = paperPts(p);
+    readout.textContent = paperValid(pts) ? `la cursor: ${fmt(paperMdAtF(pts, f), 2)} m MD` : 'completați Top și Bază ca să vedeți adâncimea la cursor';
+  });
+  inner.addEventListener('click', e => {
+    if (!adding || e.target.closest('.pl-line')) return;
+    const r = inner.getBoundingClientRect(), f = (e.clientY - r.top) / r.height; nextMd();
+    const pts = paperPts(p);
+    if (!paperValid(pts)){ showErrs(errBox, ['Completați mai întâi Top și Bază (MD).']); return; }
+    if (!(f > p.f0 && f < p.f1)){ showErrs(errBox, ['Punctul de ancorare se pune între linia de top și linia de bază.']); return; }
+    p.ties.push({f, md:Math.round(paperMdAtF(pts, f) * 100) / 100}); adding = false; inner.classList.remove('adding'); showErrs(errBox, []); lines(); drawTies();
+  });
+  const rotBtn = isNew ? h('button', {class:'btn small', type:'button', onclick:() => { rot = (rot + 90) % 360; Object.assign(p, paperTiles(src.img, rot)); p.f0 = 0.02; p.f1 = 0.98; p.cl = 0; p.cr = 1; p.ties = []; images(); drawTies(); }}, '↻ Rotește 90°') : null;
+  const names = [...new Set((w.paper || []).map(x => x.name))];
+  const form = h('div', {class:'pl-form'},
+    h('label', {}, 'Numele trasei', fName), h('datalist', {id:'plNames'}, names.map(n => h('option', {value:n}))),
+    h('div', {class:'row'}, h('label', {}, 'Top (m MD)', fTop), h('button', {class:'btn small', type:'button', title:'Mergi la linia de top', onclick:() => jump(p.f0)}, '⌖')),
+    h('div', {class:'row'}, h('label', {}, 'Bază (m MD)', fBase), h('button', {class:'btn small', type:'button', title:'Mergi la linia de bază', onclick:() => jump(p.f1)}, '⌖')),
+    h('div', {class:'hint'}, 'Trageți liniile verde (TOP) și roșie (BAZĂ) exact pe rândurile din scan care au aceste adâncimi. Liniile punctate verticale taie marginile.'),
+    h('div', {class:'row'}, h('button', {class:'btn small', type:'button', onclick:() => { adding = true; inner.classList.add('adding'); showErrs(errBox, ['Faceți clic pe imagine pe rândul cu adâncime cunoscută, apoi scrieți MD.'], 'warn'); }}, '＋ Punct de ancorare'), rotBtn),
+    ties,
+    h('div', {class:'row'}, h('label', {}, 'Poziția trasei', fPos), h('label', {}, 'Lățime (px)', fW)),
+    h('label', {}, 'Opacitate', fA), h('label', {}, 'Zoom previzualizare', fZ), readout, errBox);
+  images(); drawTies();
+  const back = () => setTimeout(dlgPaper, 0);
+  modal({title:(isNew ? 'Paper log nou — ' : 'Reglează paper logul — ') + p.file, width:1120, body:h('div', {class:'pl-grid'}, view, form), buttons:[
+    {label:'Anulează', onClick:a => { a.close(); if (!isNew) back(); }},
+    {label:isNew ? 'Adaugă pe log' : 'Aplică', cls:'primary', onClick:a => {
+      nextMd();
+      const errs = [], name = fName.value.trim(), width = parseNum(fW.value);
+      if (!name) errs.push('Dați un nume trasei.');
+      if (!isNum(p.top) || !isNum(p.base)) errs.push('Completați Top și Bază (m MD).');
+      else if (!(p.base > p.top)) errs.push('Baza trebuie să fie mai adâncă decât topul.');
+      else if (!paperValid(paperPts(p))) errs.push('Punctele de ancorare trebuie să crească în adâncime de sus în jos, între top și bază.');
+      if (!isNum(width) || width < 40 || width > 1200) errs.push('Lățimea trebuie să fie între 40 și 1200 px.');
+      if (errs.length){ showErrs(errBox, errs); return; }
+      p.name = name; p.alpha = +fA.value / 100;
+      w.paper = w.paper || [];
+      if (isNew) w.paper.push(p); else Object.assign(w.paper.find(x => x.id === p.id), p);
+      if (oldName && oldName !== name && !w.paper.some(x => x.name === oldName)) delete w.paperCols[oldName];
+      const col = paperCol(w, name); col.width = width; col.pos = fPos.value; col.visible = true;
+      p.tiles.forEach(imgOf);
+      a.close(); afterEdit();
+      if (isNew) setTimeout(() => { const q = panelOf(w); if (q) scrollToSec(secOfMd(q, p.top), 40); render(); }, 30);
+    }}]});
+}
+/* meniul de clic dreapta pe o trasă paper log */
+function paperMdUnder(w, name, md){ return (w.paper || []).find(p => p.name === name && md >= p.top && md <= p.base) || null; }
+async function paperAnchorAt(w, p, md){
+  const pts = paperPts(p), f = paperFAtMd(pts, md);
+  const v = await askText('Punct de ancorare', `Rândul din scan aflat acum la ${fmt(md, 2)} m are de fapt adâncimea (m MD):`, numIn(Math.round(md * 100) / 100));
+  if (v == null) return;
+  const n = parseNum(v); if (!isNum(n)){ toast('Adâncime nevalidă.'); return; }
+  const ties = (p.ties || []).filter(t => Math.abs(t.f - f) > 0.002).concat([{f, md:n}]);
+  if (!paperValid(paperPts(Object.assign({}, p, {ties})))){ toast(`Adâncimea ${fmt(n, 2)} m nu se potrivește între punctele vecine (trebuie să crească de sus în jos).`, 6000); return; }
+  p.ties = ties; afterEdit();
+}
+function paperShift(p, d){ p.top += d; p.base += d; (p.ties || []).forEach(t => t.md += d); }
+/* ======================= v22: fișier .xlsx minimal (fără biblioteci) ======================= */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8){ let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files){
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const f of files){
+    const name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+    const loc = new Uint8Array([0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x800), ...u16(0), ...u16(tm), ...u16(dt), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0)]);
+    cen.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x800), ...u16(0), ...u16(tm), ...u16(dt), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), name);
+    parts.push(loc, name, data); off += loc.length + name.length + data.length;
+  }
+  const cenLen = cen.reduce((s, x) => s + x.length, 0);
+  const end = new Uint8Array([0x50, 0x4B, 5, 6, ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cenLen), ...u32(off), ...u16(0)]);
+  return new Blob([...parts, ...cen, end], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+/* sheets: [{name, rows:[[valoare | null]], head:nr. rânduri de antet, widths:[]}] — numerele rămân numere în Excel */
+function xlsxBlob(sheets){
+  const x = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const col = i => { let s = ''; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
+  const used = new Set();
+  const names = sheets.map((s, i) => { let n = String(s.name || 'Foaie' + (i + 1)).replace(/[\[\]:*?\/\\]/g, '_').slice(0, 31), k = 2; while (used.has(n.toLowerCase())) n = n.slice(0, 28) + ' ' + (k++); used.add(n.toLowerCase()); return n; });
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const files = [
+    {name:'[Content_Types].xml', text:H + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('') + '</Types>'},
+    {name:'_rels/.rels', text:H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml', text:H + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + names.map((n, i) => `<sheet name="${x(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') + '</sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels', text:H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('') + `<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:'xl/styles.xml', text:H + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8ECF4"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'}
+  ];
+  sheets.forEach((s, i) => {
+    const nh = s.head || 1;
+    const rows = s.rows.map((r, ri) => `<row r="${ri + 1}">` + r.map((v, ci) => {
+      const ref = col(ci) + (ri + 1), st = ri < nh ? ' s="1"' : '';
+      if (v === null || v === undefined || v === '' || (typeof v === 'number' && !isFinite(v))) return st ? `<c r="${ref}"${st}/>` : '';
+      if (typeof v === 'number') return `<c r="${ref}" s="${ri < nh ? 1 : 2}"><v>${v}</v></c>`;
+      return `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+    }).join('') + '</row>').join('');
+    const cols = (s.widths || []).map((w, ci) => `<col min="${ci + 1}" max="${ci + 1}" width="${w}" customWidth="1"/>`).join('');
+    files.push({name:`xl/worksheets/sheet${i + 1}.xml`, text:H + `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="${nh}" topLeftCell="A${nh + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` + (cols ? `<cols>${cols}</cols>` : '') + `<sheetData>${rows}</sheetData></worksheet>`});
+  });
+  return zipStore(files);
+}
+/* ======================= v22: tabelul de topuri (MD, TVD, TVDSS) ======================= */
+const round2 = v => isNum(v) ? Math.round(v * 100) / 100 : null;
+function topDepths(w, md){
+  const T = trajOf(w), mr = mrOf(w);
+  const tvd = T && isNum(md) ? mdToTvd(T, md) : NaN;
+  return {md, tvd, tvdss:isNum(tvd) && isNum(mr) ? dispSS(tvd - mr) : NaN};
+}
+const topTip = t => (MK_MAP[t.tip] || MK_MAP.top).l;
+function topsListRows(wells){
+  const rows = [];
+  for (const w of wells) for (const t of sortBy(w.tops || [], 'md')){
+    if (!isNum(t.md)) continue; const d = topDepths(w, t.md);
+    rows.push({w, t, cells:[w.name, t.name || '', topTip(t), d.md, d.tvd, d.tvdss]});
+  }
+  return rows;
+}
+/* matrice de corelare: un rând pe nume de top, câte un grup de coloane pe sondă */
+function topsMatrix(wells, show){
+  const names = new Map();
+  for (const w of wells) for (const t of (w.tops || [])){
+    const n = normName(t.name) || ('(fără nume) ' + topTip(t)); if (!isNum(t.md)) continue;
+    if (!names.has(n)) names.set(n, {name:String(t.name || '').trim() || n, by:new Map(), sum:0, k:0});
+    const o = names.get(n); if (!o.by.has(w)) o.by.set(w, []); o.by.get(w).push(t); o.sum += t.md; o.k++;
+  }
+  const keys = [['md', 'MD'], ['tvd', 'TVD'], ['tvdss', 'TVDSS']].filter(([k]) => show[k]);
+  return {keys, rows:[...names.values()].sort((a, b) => a.sum / a.k - b.sum / b.k).map(o => ({name:o.name, cells:wells.map(w => {
+    const l = o.by.get(w); if (!l) return keys.map(() => null);
+    const ds = l.map(t => topDepths(w, t.md)); return keys.map(([k]) => ds.length === 1 ? ds[0][k] : ds.map(d => isNum(d[k]) ? fmt(d[k], 2, false) : '—').join(' ; '));
+  })}))};
+}
+function dlgTopsSheet(){
+  const w0 = needWell(); if (!w0) return;
+  let scope = w0.id, view = 'list'; const show = {md:true, tvd:false, tvdss:true};
+  const box = h('div');
+  const wellsIn = () => scope === '*' ? S.wells : S.wells.filter(x => x.id === scope);
+  const cellTxt = v => typeof v === 'number' ? (isFinite(v) ? fmt(v, 2, false) : '—') : (v === null || v === undefined ? '—' : String(v));
+  const table = () => {
+    const ws = wellsIn();
+    if (view === 'list') return {head:[['Sonda', 'Top / marker', 'Tip', 'MD (m)', 'TVD (m)', 'TVDSS (m)']], rows:topsListRows(ws).map(r => r.cells), text:3};
+    const m = topsMatrix(ws, show);
+    return {head:[['Top / marker'].concat(...ws.map(w => m.keys.map((k, i) => i ? '' : w.name))), [''].concat(...ws.map(() => m.keys.map(([, l]) => l + ' (m)')))],
+      rows:m.rows.map(r => [r.name].concat(...r.cells)), text:1, span:m.keys.length, wells:ws};
+  };
+  const note = () => {
+    const miss = wellsIn().map(w => !trajOf(w) ? `${w.name}: fără deviație (doar MD)` : !isNum(mrOf(w)) ? `${w.name}: lipsește cota MR (fără TVDSS)` : null).filter(Boolean);
+    return (miss.length ? miss.join(' · ') + '. Completați în Date sondă → Deviație și elevații (pentru o sondă verticală alegeți „verticală”). ' : '') +
+      'TVDSS: ' + (S.settings.display.tvdssNeg ? 'negativ sub nivelul mării' : 'pozitiv în jos') + ' (Setări → Afișare).';
+  };
+  const draw = () => {
+    box.innerHTML = '';
+    const sel = h('select'); S.wells.forEach(x => sel.appendChild(h('option', {value:x.id}, 'Sonda ' + x.name))); if (S.wells.length > 1) sel.appendChild(h('option', {value:'*'}, 'Toate sondele din proiect')); sel.value = scope;
+    sel.addEventListener('change', () => { scope = sel.value; draw(); });
+    const vs = h('select'); [['list', 'Listă (un rând pe top)'], ['matrix', 'Matrice de corelare (topuri × sonde)']].forEach(([v, l]) => vs.appendChild(h('option', {value:v}, l))); vs.value = view;
+    vs.addEventListener('change', () => { view = vs.value; draw(); });
+    const bar = h('div', {class:'row'}, sel, vs);
+    if (view === 'matrix') for (const [k, l] of [['md', 'MD'], ['tvd', 'TVD'], ['tvdss', 'TVDSS']]){ const c = h('input', {type:'checkbox', checked:show[k]}); c.addEventListener('change', () => { show[k] = c.checked; if (!show.md && !show.tvd && !show.tvdss) show[k] = true; draw(); }); bar.appendChild(h('label', {class:'chk', style:'margin:0'}, c, l)); }
+    box.appendChild(bar);
+    const T = table();
+    const thead = h('thead');
+    if (view === 'matrix'){
+      thead.appendChild(h('tr', {}, h('th', {rowspan:'2'}, 'Top / marker'), ...T.wells.map(w => h('th', {colspan:String(T.span), style:'text-align:center'}, w.name))));
+      thead.appendChild(h('tr', {}, ...T.head[1].slice(1).map(x => h('th', {style:'text-align:right;top:27px'}, x))));
+    } else thead.appendChild(h('tr', {}, ...T.head[0].map((x, i) => h('th', {style:i >= T.text ? 'text-align:right' : ''}, x))));
+    const tb = h('tbody', {}, ...T.rows.map(r => h('tr', {}, ...r.map((v, i) => h('td', {class:i >= T.text ? 'num' : ''}, cellTxt(v))))));
+    if (!T.rows.length) tb.appendChild(h('tr', {}, h('td', {colspan:'12', class:'hint', style:'padding:10px'}, 'Nu există topuri. Adăugați-le din Date sondă → Topuri / markeri sau cu clic dreapta pe log.')));
+    box.appendChild(h('div', {class:'etwrap sheet'}, h('table', {class:'etable sheet'}, thead, tb)));
+    box.appendChild(h('div', {class:'msg info'}, note()));
+  };
+  const tsv = () => { const T = table(); return T.head.concat(T.rows.map(r => r.map(cellTxt))).map(r => r.join('\t')).join('\r\n'); };
+  const fileBase = () => 'Topuri_' + (scope === '*' ? 'toate_sondele' : safeName(wellsIn()[0].name));
+  draw();
+  modal({title:'Tabel topuri — MD / TVD / TVDSS', width:900, body:box, buttons:[
+    {label:'📋 Copiază pentru Excel', left:true, onClick:async () => { try { await navigator.clipboard.writeText(tsv()); toast('Tabel copiat — lipiți în Excel cu Ctrl+V.'); } catch (e){ toast('Browserul nu permite copierea; folosiți „Descarcă .xlsx”.'); } }},
+    {label:'⬇ Descarcă Excel (.xlsx)', onClick:() => {
+      const T = table(), num = v => typeof v === 'number' ? round2(v) : v;
+      download(xlsxBlob([{name:'Topuri', head:T.head.length, rows:T.head.concat(T.rows.map(r => r.map(num))), widths:view === 'list' ? [18, 22, 18, 11, 11, 11] : [22]}]), fileBase() + '.xlsx');
+    }},
+    {label:'✎ Editează topurile', onClick:a => { const w = wellsIn()[0]; a.close(); if (w && w !== W()) setActive(w); dlgTops(); }},
+    {label:'Închide'}]});
+}
+/* ======================= v22: exportul deviației pentru Petrel ======================= */
+/* coord: 'st70' = în Info sondă X este Nord și Y este Est (convenția Stereo 70); 'xy' = X este Est și Y este Nord (ca în Petrel) */
+function devData(w, coord){
+  const T = trajOf(w); if (!T) return null;
+  let st;
+  if (T.vertical){
+    let td = isNum(w.info.td) ? w.info.td : -Infinity;
+    for (const d of w.datasets) if (d.depth.length) td = Math.max(td, d.depth[d.depth.length - 1]);
+    if (!(td > 0)) return null;
+    st = [{md:0, inc:0, azi:0, tvd:0, N:0, E:0, dls:0}, {md:td, inc:0, azi:0, tvd:td, N:0, E:0, dls:0}];
+  } else st = T.md.map((md, i) => ({md, inc:T.inc[i], azi:T.azi[i], tvd:T.tvd[i], N:T.N[i], E:T.E[i], dls:T.dls[i]}));
+  const xy = wellXY(w), hx = xy ? (coord === 'st70' ? xy[1] : xy[0]) : 0, hy = xy ? (coord === 'st70' ? xy[0] : xy[1]) : 0;
+  const mr = mrOf(w), kb = isNum(mr) ? mr : 0;
+  return {st:st.map(s => Object.assign(s, {X:hx + s.E, Y:hy + s.N, Z:kb - s.tvd})), hx, hy, kb, hasXY:!!xy, hasKB:isNum(mr), vertical:!!T.vertical};
+}
+const asciiName = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\x20-\x7E]/g, '_');
+function devWarnings(d){
+  const l = [];
+  if (!d.hasXY) l.push('lipsesc coordonatele X / Y (Info sondă): X și Y din fișier sunt doar deplasările față de gura sondei');
+  if (!d.hasKB) l.push('lipsește cota MR (KB): Z este calculat față de KB = 0, nu față de nivelul mării');
+  return l;
+}
+function buildPetrel(w, fmtKind, coord){
+  const d = devData(w, coord); if (!d) return null;
+  const n = asciiName(w.name), f = (v, k = 3) => (Math.abs(v) < 5e-7 ? 0 : v).toFixed(k), pad = (s, k) => String(s).padStart(k);
+  if (fmtKind === 'head') return `# Well heads - generat de Vizualizator loguri LAS (ROMGAZ, Serviciul Geologic)\n# Petrel: Import > Well heads (ASCII). X = Est, Y = Nord, unitati m\nName\tX_Est\tY_Nord\tKB\tTD_MD\n${n}\t${f(d.hx)}\t${f(d.hy)}\t${f(d.kb)}\t${f(d.st[d.st.length - 1].md)}\n`;
+  if (fmtKind === 'mdia') return `# ${n} - deviatie MD / INCL / AZIM. Petrel: Import > Well path/deviation (ASCII), tip MD, inclinare, azimut\n# KB = ${f(d.kb)} m; capul sondei X(Est) = ${f(d.hx)}, Y(Nord) = ${f(d.hy)}\nMD\tINCL\tAZIM\n` + d.st.map(s => `${f(s.md)}\t${f(s.inc, 4)}\t${f(s.azi, 4)}`).join('\n') + '\n';
+  let o = `# WELL TRACE (format .dev, compatibil Petrel) - generat de Vizualizator loguri LAS, ROMGAZ Serviciul Geologic\n` +
+    `# WELL NAME:              ${n}\n# WELL HEAD X-COORDINATE: ${f(d.hx)} (m)\n# WELL HEAD Y-COORDINATE: ${f(d.hy)} (m)\n# WELL KB: ${f(d.kb)} (m)\n# WELL TYPE: ${d.vertical ? 'Vertical' : 'Deviated'}\n` +
+    `# X = Est, Y = Nord; unitati: m\n# MD si TVD sunt raportate la masa rotativa (KB); Z = cota, pozitiva in sus (= KB - TVD)\n# AZIM = azimutul din tabelul de deviatie (neschimbat); DX = deplasare spre Est, DY = spre Nord\n` +
+    `# MD  X  Y  Z  TVD  DX  DY  AZIM  INCL  DLS\n# ==========================================================================================\n`;
+  for (const s of d.st) o += [pad(f(s.md), 10), pad(f(s.X), 14), pad(f(s.Y), 14), pad(f(s.Z), 11), pad(f(s.tvd), 10), pad(f(s.E), 10), pad(f(s.N), 10), pad(f(s.azi, 4), 9), pad(f(s.inc, 4), 8), pad(f(s.dls, 4), 8)].join('  ') + '\n';
+  return o;
+}
+const DEV_EXT = {dev:'.dev', mdia:'_MD_INCL_AZIM.txt', head:'_wellhead.txt'};
+function dlgDevExport(){
+  const w = needWell(); if (!w) return;
+  const withDev = S.wells.filter(x => devData(x, 'st70'));
+  const box = h('div'), errBox = h('div'), prev = h('textarea', {class:'dev-prev', readonly:true, rows:'12', wrap:'off'});
+  const mkSel = opts => { const s = h('select'); opts.forEach(([v, l]) => s.appendChild(h('option', {value:v}, l))); return s; };
+  const scope = mkSel([['one', 'Sonda ' + w.name]].concat(withDev.length > 1 || (withDev.length === 1 && withDev[0] !== w) ? [['all', `Toate sondele cu deviație (${withDev.length})`]] : []));
+  const kind = mkSel([['dev', 'Traiect .dev (WELL TRACE)'], ['mdia', 'MD / înclinare / azimut (.txt)'], ['head', 'Capul sondei — well head (.txt)']]);
+  const coord = mkSel([['st70', 'X = Nord, Y = Est (Stereo 70)'], ['xy', 'X = Est, Y = Nord (ca în Petrel / GIS)']]);
+  coord.value = S.settings.display.xyOrder === 'xy' ? 'xy' : 'st70';
+  const wells = () => scope.value === 'all' ? withDev : [w];
+  const upd = () => {
+    const d = devData(wells()[0] || w, coord.value);
+    if (!d){ prev.value = ''; showErrs(errBox, [`Sonda ${w.name} nu are traiectorie. Completați Date sondă → Deviație și elevații (tabelul de măsurători sau „sondă verticală”).`]); return; }
+    const warn = [];
+    for (const x of wells()){ const l = devWarnings(devData(x, coord.value)); if (l.length) warn.push(x.name + ': ' + l.join('; ')); }
+    showErrs(errBox, warn, 'warn');
+    prev.value = buildPetrel(wells()[0], kind.value, coord.value);
+  };
+  [scope, kind, coord].forEach(s => s.addEventListener('change', upd));
+  box.append(h('div', {class:'fgrid'}, h('label', {}, 'Sonda', scope), h('label', {}, 'Format', kind), h('label', {}, 'X / Y din Info sondă înseamnă', coord)),
+    h('div', {class:'hint', style:'margin:8px 0 4px'}, 'În fișier coordonatele sunt scrise în convenția Petrel: X = Est, Y = Nord. Previzualizare:'), prev, errBox);
+  upd();
+  modal({title:'Export deviație pentru Petrel', width:900, body:box, buttons:[{label:'Închide'}, {label:'⬇ Descarcă', cls:'primary', onClick:() => {
+    const ws = wells().filter(x => devData(x, coord.value)); if (!ws.length){ upd(); return; }
+    S.settings.display.xyOrder = coord.value; markView();
+    ws.forEach((x, i) => setTimeout(() => download(new Blob([buildPetrel(x, kind.value, coord.value).replace(/\n/g, '\r\n')], {type:'text/plain'}), safeName(x.name) + DEV_EXT[kind.value]), i * 350));
+    toast(ws.length === 1 ? 'Fișierul pentru Petrel a fost descărcat.' : `${ws.length} fișiere pentru Petrel se descarcă (dacă browserul întreabă, permiteți descărcările multiple).`);
+  }}]});
+}
+window.addEventListener('resize', () => fitToolbar());
+initUI(); updateWellSel(); updateTitle(); refresh(); undoReset(); syncLic(); fitToolbar();
 </script>
 </body>
 </html>
