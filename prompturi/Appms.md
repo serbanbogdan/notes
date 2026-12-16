@@ -13,4 +13,4 @@ Am atasata o poza de la care vreau sa incepmem
 - vreau ca prima pagian sa respecte elemtele pe care le am deja pe ecran si de-am facut cu widget studio cu animatiile si satarile deja existente
 - toate optiniile de widgeturi pe care le am in widget studio sa le am si in noua aplciatie de live wallpaper
 - brifbarul de jos sa fie de minsiunea di poaz fara nici o iconita doar animatia voi deccide eu ce va face
-- 
+- aplciatiile din dock 2 sa poarta fi schimbate si cistomizate 
