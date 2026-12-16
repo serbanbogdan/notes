@@ -7,6 +7,7 @@ Cerinte:
 - automat la fiecrea aplciare sa sai faca back up aplciatai cu setairile
 - sa nu fie puse indicarri de pagian lasam laucherul sa faca asta
 - chiar daca este o aplciatie de live wallpaepr sa fie foarte customizabila
+- dimensiune intre widgeturi si margini si intre ele sa fie apropiate si totul s fie super aliniat
 
 Am atasata o poza de la care vreau sa incepmem
 - pagian 2 si 3 decomadata golala
