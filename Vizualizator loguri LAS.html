@@ -456,7 +456,7 @@ table.etable.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header id="topbar">
-  <div class="brand">Vizualizator loguri LAS<small>ROMGAZ · Serviciul Geologic · v23.0</small></div>
+  <div class="brand">Vizualizator loguri LAS<small>ROMGAZ · Serviciul Geologic · v24.0</small></div>
   <div class="menu" id="mFile"><button class="tb" type="button">Fișier ▾</button><div class="items">
     <button type="button" data-act="new">Proiect nou</button>
     <button type="button" data-act="open">Deschide proiect… <kbd>Ctrl+O</kbd></button>
@@ -501,6 +501,7 @@ table.etable.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
     <button type="button" data-act="shift" data-need="well">Deplasare curbe în adâncime (sus / jos)…</button>
     <button type="button" data-act="calc" data-need="well">ƒx Calculator de loguri (ca în Petrel)…</button>
     <button type="button" data-act="stats" data-need="well">📊 Statistici și histograme loguri…</button>
+    <button type="button" data-act="perftab" data-need="well">⛏ Tabel perforaturi (top / bază MD)…</button>
     <button type="button" data-act="ctable" data-need="well">▦ Tabel de valori al curbelor (MD + valoare, editabil)…</button>
     <button type="button" data-act="newcurve" data-need="well">＋ Curbă nouă (goală, editabilă în tabel)…</button>
     <button type="button" data-act="splice" data-need="well">🔗 Lipire loguri (LAS pe bucăți, cu potrivire automată)…</button>
@@ -524,7 +525,7 @@ table.etable.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
 </header>
 <div id="toolbar">
   <div class="grp"><span>Scară 1:</span><input id="scaleIn" type="number" min="10" max="10000" step="10"><button class="sb" type="button" data-act="zin" title="Mai multe detalii (tasta +)">+</button><span class="rl">1:10</span><input id="scaleRange" type="range" min="0" max="25" step="1"><span class="rl">1:10.000</span><button class="sb" type="button" data-act="zout" title="Mai puține detalii (tasta −)">−</button><button class="sb" type="button" data-act="fit" title="Toată sonda în fereastră">Tot</button></div>
-  <div class="grp"><button class="sb spb" type="button" data-act="spnorm" data-need="well" title="Pasul 1 — normalizează SP din gaură liberă (linia nisipurilor → 10, linia argilelor → 90, implicit; limitele se aleg) — fereastră cu pașii, variante și alegerea variantei finale; doar la cerere">SP<sub>N</sub> normalizare…</button><button class="sb swb" type="button" data-act="swcalc" data-need="well" title="Pasul 2 — calculează saturația în apă din SP normalizat (sau SP original), M03A2B și B03A2M (metoda raportului) și o afișează pe o trasă separată, umplută (apă / hidrocarburi), lângă rezistivități — doar la cerere">S<sub>w</sub> din SP + rez.…</button><button class="sb clb" type="button" data-act="calc" data-need="well" title="Calculator de loguri, ca în Petrel: NUME = expresie — creează loguri noi sau modifică logurile existente (originalul se păstrează); fiecare funcție și operator are explicația lui">ƒx<span class="lbl"> Calculator…</span></button><button class="sb splb" id="bSplice" type="button" data-act="splice" data-need="well" title="🔗 Lipire loguri: lipește fișierele LAS ale sondei, date pe bucăți (intervale de adâncime diferite), într-un singur log — cu potrivirea valorilor (Δ, k) și potrivire automată">🔗</button><button class="sb" type="button" data-act="stats" data-need="well" title="📊 Statistici și grafice: min, max, medie, abatere standard, percentile, histogramă, crossplot — pentru logurile sondei (și pe interval: clic dreapta după selectarea unui interval)">📊</button><button class="sb ghb" id="bGhost" type="button" data-act="ghost" data-need="well" title="👻 Ghost curve (ca în Petrel): când e activ, trageți vertical pe o curbă ca să copiați o bucată din ea, apoi mutați-o liber cu drag &amp; drop — sus / jos, stânga / dreapta, peste altă trasă sau sondă — pentru corelare (Shift = doar vertical; clic dreapta pe fantomă = opțiuni; Esc sau încă un clic = ieșire, fantomele se ascund)">👻</button><button class="sb icb" type="button" id="bFills" data-act="fills" data-need="well" title="Editează umplerile (margine ↔ log, log ↔ log)…">🎨</button><button class="sb icb" type="button" id="bTracks" data-act="dndcurves" data-need="well" title="Trase și curbe: adaugă o trasă, redenumește, mută sau dublează curbe…">▥⁺</button><button class="sb icb" type="button" id="bLitho" data-act="litho" data-need="well" title="Litolog (cuttings): încarcă procentele din Excel, simboluri accesorii, legendă…">▤</button><button class="sb icb vlb" type="button" id="bVline" data-act="vline" title="Linia verticală a cursorului, pe toată înălțimea logului — activă / dezactivată (tasta V)">│↕</button></div>
+  <div class="grp"><button class="sb spb" type="button" data-act="spnorm" data-need="well" title="Pasul 1 — normalizează SP din gaură liberă (linia nisipurilor → 10, linia argilelor → 90, implicit; limitele se aleg) — fereastră cu pașii, variante și alegerea variantei finale; doar la cerere">SP<sub>N</sub> normalizare…</button><button class="sb swb" type="button" data-act="swcalc" data-need="well" title="Pasul 2 — calculează saturația în apă din SP normalizat (sau SP original), M03A2B și B03A2M (metoda raportului) și o afișează pe o trasă separată, umplută (apă / hidrocarburi), lângă rezistivități — doar la cerere">S<sub>w</sub> din SP + rez.…</button><button class="sb clb" type="button" data-act="calc" data-need="well" title="Calculator de loguri, ca în Petrel: NUME = expresie — creează loguri noi sau modifică logurile existente (originalul se păstrează); fiecare funcție și operator are explicația lui">ƒx<span class="lbl"> Calculator…</span></button><button class="sb splb" id="bSplice" type="button" data-act="splice" data-need="well" title="🔗 Lipire loguri: lipește fișierele LAS ale sondei, date pe bucăți (intervale de adâncime diferite), într-un singur log — cu potrivirea valorilor (Δ, k) și potrivire automată">🔗</button><button class="sb" type="button" data-act="stats" data-need="well" title="📊 Statistici și grafice: min, max, medie, abatere standard, percentile, histogramă, crossplot — pentru logurile sondei (și pe interval: clic dreapta după selectarea unui interval)">📊</button><button class="sb icb" type="button" id="bPerf" data-act="perftab" data-need="well" style="display:none" title="Tabel perforaturi: pentru fiecare interval, top și bază în MD (reperforările sunt marcate)">⛏</button><button class="sb ghb" id="bGhost" type="button" data-act="ghost" data-need="well" title="👻 Ghost curve (ca în Petrel): când e activ, trageți vertical pe o curbă ca să copiați o bucată din ea, apoi mutați-o liber cu drag &amp; drop — sus / jos, stânga / dreapta, peste altă trasă sau sondă — pentru corelare (Shift = doar vertical; clic dreapta pe fantomă = opțiuni; Esc sau încă un clic = ieșire, fantomele se ascund)">👻</button><button class="sb icb" type="button" id="bFills" data-act="fills" data-need="well" title="Editează umplerile (margine ↔ log, log ↔ log)…">🎨</button><button class="sb icb" type="button" id="bTracks" data-act="dndcurves" data-need="well" title="Trase și curbe: adaugă o trasă, redenumește, mută sau dublează curbe…">▥⁺</button><button class="sb icb" type="button" id="bLitho" data-act="litho" data-need="well" title="Litolog (cuttings): încarcă procentele din Excel, simboluri accesorii, legendă…">▤</button><button class="sb icb vlb" type="button" id="bVline" data-act="vline" title="Linia verticală a cursorului, pe toată înălțimea logului — activă / dezactivată (tasta V)">│↕</button></div>
   <div class="grp"><span class="afl">Afișare</span><select id="tplSel" title="Șablonul de afișare al sondei: Standard (SP, M03A2B, B03A2M), RAS sau carotaj modern (laterolog, neutron–densitate, sonic — ca diagramele Weatherford)"><option value="std">Standard (gaură liberă)</option><option value="ras">RAS (gaură tubată)</option><option value="mod">Modern: compozit RES + NUC + SON</option><option value="mres">Modern: rezistivitate (RES)</option><option value="mnuc">Modern: neutron – densitate (NUC)</option><option value="mson">Modern: sonic (SON)</option></select></div>
   <div class="grp"><span class="lg">Axa verticală</span><span class="sh">Axa</span><select id="axisSel" title="Adâncimea principală (axa verticală) — se alege și din antetul trasei Adâncime"><option value="MD">MD</option><option value="TVD">TVD</option><option value="TVDSS">TVDSS</option></select></div>
   <div class="grp"><span>Flatten</span><select id="flatSel" title="Aliniere a sondelor: pe MD, TVD, TVDSS (aceeași adâncime la aceeași înălțime) sau pe un top de formațiune cu același nume în sonde"></select></div>
@@ -3245,11 +3246,13 @@ function drawWellTrack(ctx, w, t, yOf, H, hits){
       hits.push({x:cx - 6, y:y1 - 6, w:12, h:12, type:'equip', item:e, prio:2});
     }
   }
-  // perforaturi
+  // perforaturi (v24: intervalele suprapuse / reperforările se desenează în benzi paralele, spre exterior)
+  const pPass = perfPasses(w); let pMaxL = 0; pPass.forEach(v => { pMaxL = Math.max(pMaxL, (v - 1) * 9); });
   for (const p of w.perfs){
     if (!isNum(p.top) || !isNum(p.bot) || off(isPerfP(p) ? 'perfP' : 'perfA')) continue;
     const y1 = yOf(p.top), y2 = yOf(p.bot); if (y2 < -6 || y1 > H + 6) continue;
-    const hh = Math.max(2, y2 - y1), rc = rAt((p.top + p.bot) / 2) || r0, col = (PERF_MAP[p.stare] || PERF_MAP.activ).c;
+    const pn = pPass.get(p.id) || 1, L = (pn - 1) * 9;
+    const hh = Math.max(2, y2 - y1), rc = (rAt((p.top + p.bot) / 2) || r0) + L, col = (PERF_MAP[p.stare] || PERF_MAP.activ).c;
     ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.setLineDash([]);
     const n = Math.max(1, Math.floor(hh / 3.5));
     ctx.beginPath();
@@ -3257,7 +3260,14 @@ function drawWellTrack(ctx, w, t, yOf, H, hits){
     ctx.stroke();
     if (p.stare === 'propus'){ ctx.lineWidth = 1.2; ctx.setLineDash([4, 2]); ctx.strokeRect(cx - rc - 11, y1, 2 * (rc + 11), hh); ctx.setLineDash([]); }
     else { ctx.fillStyle = col; ctx.fillRect(cx - rc - 1.5, y1, 3, hh); ctx.fillRect(cx + rc - 1.5, y1, 3, hh); }
-    hits.push({x:cx - rc - 12, y:y1 - 2, w:2 * (rc + 12), h:hh + 4, type:'perf', item:p, prio:2});
+    if (pn > 1){
+      if (L > 0){ ctx.strokeStyle = hexA(col, 0.45); ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(cx - rc + L, y1); ctx.lineTo(cx - rc + L, y2); ctx.moveTo(cx + rc - L, y1); ctx.lineTo(cx + rc - L, y2); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.fillStyle = col; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      const lx = cx + r0 + pMaxL + 14 + (pn - 2) * 17, ly = Math.max(y1 + 5, Math.min(y2 - 5, (y1 + y2) / 2));
+      ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.setLineDash([]); ctx.strokeText(perfTag(p, pn), lx, ly); ctx.fillText(perfTag(p, pn), lx, ly);
+    }
+    if (pn === 1) hits.push({x:cx - rc - 12, y:y1 - 2, w:2 * (rc + 12), h:hh + 4, type:'perf', item:p, pass:pn, prio:2});
+    else for (const sx of [cx - rc - 12, cx + rc - 3]) hits.push({x:sx, y:y1 - 2, w:15, h:hh + 4, type:'perf', item:p, pass:pn, prio:2 + pn / 100});
   }
   // talpa
   if (isNum(w.info.td) && !off('td')){
@@ -3367,7 +3377,8 @@ function hitTip(hh){
   }
   if (hh.type === 'perf'){
     const ps = PERF_MAP[it.stare] || PERF_MAP.activ;
-    return `<b style="color:${ps.c === '#00bc70' ? '#7dffc4' : '#ff9a9a'}">Perforatură — ${esc(ps.l)}</b>\n${fmt(it.top, 2)} – ${fmt(it.bot, 2)} m MD  (${fmt(it.bot - it.top, 2)} m)${tv(it.top)}` +
+    const pp = hh.pass || 1;
+    return `<b style="color:${ps.c === '#00bc70' ? '#7dffc4' : '#ff9a9a'}">${it.rep ? 'Reperforare' : 'Perforatură'} — ${esc(ps.l)}</b>${pp > 1 ? `\n↻ trecerea ${pp} (zonă perforată de ${pp} ori)` : ''}\n${fmt(it.top, 2)} – ${fmt(it.bot, 2)} m MD  (${fmt(it.bot - it.top, 2)} m)${tv(it.top)}` +
       (it.obiectiv ? `\nObiectiv: ${esc(it.obiectiv)}` : '') + (it.date ? `\nData: ${esc(it.date)}` : '') + (it.note ? `\n${esc(it.note)}` : '');
   }
   if (hh.type === 'casing'){
@@ -3696,6 +3707,7 @@ function openCtx(cx, cy, md, hh){
   m.appendChild(h('div', {class:'ch'}, head));
   const add = (label, fn) => m.appendChild(h('button', {type:'button', onclick:() => { hideCtx(); V.sel = null; drawOverlay(); fn(); }}, label));
   const sep = () => m.appendChild(h('hr'));
+  if (hh && hh.type === 'perf' && isNum(hh.item.top) && isNum(hh.item.bot)){ const q = hh.item; add(`↻ Reperforează acest interval (${fmt(q.top, 2)} – ${fmt(q.bot, 2)} m)…`, () => { if (hh.well && hh.well !== W()) setActive(hh.well); dlgPerfs({stare:'propus', tip:'rep', top:q.top, bot:q.bot, obiectiv:q.obiectiv}); }); sep(); }
   if (hh && hh.type !== 'td'){ add('✎ Editează ' + hitName(hh), () => editHit(hh)); add('✕ Șterge ' + hitName(hh), () => deleteHit(hh)); sep(); }
   if (hh && hh.type === 'top' && normName(hh.item.name)){
     const nm = hh.item.name, on = normName(S.section.flat) === normName(nm), nW = S.wells.filter(x => topByName(x, nm)).length;
@@ -3705,6 +3717,7 @@ function openCtx(cx, cy, md, hh){
     const a = r1(V.sel.a), b = r1(V.sel.b);
     add('Perforatură PROPUSĂ pe interval', () => dlgPerfs({stare:'propus', top:a, bot:b}));
     add('Perforatură EXECUTATĂ (veche) pe interval', () => dlgPerfs({stare:'activ', top:a, bot:b}));
+    add('↻ Reperforare pe interval (suprapusă peste perforaturi existente)', () => dlgPerfs({stare:'propus', tip:'rep', top:a, bot:b}));
     add('Comentariu pe interval', () => dlgComments({md:a, base:b}));
     add('Dop de ciment pe interval', () => dlgCasing(null, {tip:'dop_cim', top:a, bot:b}));
     add('Zonă / complex pe interval', () => dlgZones({top:a, base:b}));
@@ -3903,7 +3916,7 @@ function etable(cols, rows, opt = {}){
     clear(){ tbody.innerHTML = ''; changed(); },
     highlight(id){ for (const tr of tbody.children) if (tr._id === id){ tr.classList.add('hl'); setTimeout(() => tr.scrollIntoView({block:'center'}), 60); } }};
 }
-function afterEdit(){ markDirty(); const w = W(); recomputeSal(w); refresh(); }
+function afterEdit(){ try { syncPerfBtn(); } catch (e){} markDirty(); const w = W(); recomputeSal(w); refresh(); }
 
 /* ---------- fereastra de încărcare LAS ---------- */
 let importDlg = null;
@@ -4041,27 +4054,114 @@ function openImport(files, opts){
 }
 
 /* ---------- perforaturi ---------- */
+/* ======================= v24: tabel perforaturi (MD) + reperforare (intervale suprapuse) ======================= */
+const perfValid = p => isNum(p.top) && isNum(p.bot) && p.bot > p.top;
+const perfDateKey = p => { const m = /(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(p.date || ''); return m ? (+m[3]) * 372 + (+m[2]) * 31 + (+m[1]) : null; };
+const ovLen = (a, b) => Math.min(a.bot, b.bot) - Math.max(a.top, b.top);
+/* numărul trecerii pentru fiecare perforatură: 1 = prima, 2+ = suprapusă peste una sau mai multe anterioare */
+function perfPasses(w){
+  const L = (w.perfs || []).filter(perfValid).map((p, i) => ({p, i}));
+  L.sort((a, b) => (!!a.p.rep - !!b.p.rep) || ((perfDateKey(a.p) ?? 1e9) - (perfDateKey(b.p) ?? 1e9)) || a.i - b.i);
+  const out = new Map(), done = [];
+  for (const {p} of L){
+    let n = 1 + done.filter(q => ovLen(q, p) > 1e-9).length;
+    if (p.rep) n = Math.max(2, n);
+    out.set(p.id, n); done.push(p);
+  }
+  return out;
+}
+const perfTag = (p, n) => n > 1 ? (p.rep ? 'R' + (n - 1) : '×' + n) : '';
+function unionLen(list){
+  const s = list.filter(perfValid).map(p => [p.top, p.bot]).sort((a, b) => a[0] - b[0]); let tot = 0, cur = null;
+  for (const [a, b] of s){ if (!cur || a > cur[1]){ if (cur) tot += cur[1] - cur[0]; cur = [a, b]; } else cur[1] = Math.max(cur[1], b); }
+  return tot + (cur ? cur[1] - cur[0] : 0);
+}
+const perfStareL = p => (PERF_MAP[p.stare] || PERF_MAP.activ).l;
+const hasPerfs = w => !!w && (w.perfs || []).some(perfValid);
+function syncPerfBtn(){ const b = $('#bPerf'); if (!b) return; const on = hasPerfs(W()); if (b.style.display !== (on ? '' : 'none')){ b.style.display = on ? '' : 'none'; fitToolbar(); } }
+
+function dlgPerfTable(){
+  const w0 = needWell(); if (!w0) return;
+  let scope = w0.id;
+  const box = h('div');
+  const wellsIn = () => scope === '*' ? S.wells.filter(hasPerfs) : S.wells.filter(x => x.id === scope);
+  const rowsOf = () => {
+    const out = [];
+    for (const w of wellsIn()){
+      const P = perfPasses(w);
+      sortBy(w.perfs.filter(perfValid), 'top').forEach((p, i) => {
+        const n = P.get(p.id) || 1;
+        out.push({w, p, n, cells:[w.name, i + 1, perfStareL(p), n > 1 ? (p.rep ? `Reperforare ${n - 1} (trecerea ${n})` : `Suprapusă (trecerea ${n})`) : 'Perforare', p.top, p.bot, p.bot - p.top, p.obiectiv || '', p.date || '', p.note || '']});
+      });
+    }
+    return out;
+  };
+  const HEAD = ['Sonda', 'Nr.', 'Stare', 'Tip', 'Top (m MD)', 'Bază (m MD)', 'Grosime (m)', 'Obiectiv / strat', 'Data', 'Observații'];
+  const sumTxt = () => wellsIn().map(w => {
+    const act = w.perfs.filter(p => p.stare === 'activ' && perfValid(p)), cum = act.reduce((s, p) => s + p.bot - p.top, 0), net = unionLen(act);
+    const prop = w.perfs.filter(p => p.stare === 'propus' && perfValid(p));
+    return `<b>${esc(w.name)}</b>: executat activ — net <b>${fmt(net, 2)} m</b>` + (cum - net > 0.005 ? ` (cumulat ${fmt(cum, 2)} m, din care <b>${fmt(cum - net, 2)} m</b> reperforat)` : '') + (prop.length ? ` · propus ${fmt(unionLen(prop), 2)} m` : '');
+  }).join('<br>');
+  const draw = () => {
+    box.innerHTML = '';
+    const sel = h('select'); S.wells.filter(hasPerfs).forEach(x => sel.appendChild(h('option', {value:x.id}, 'Sonda ' + x.name)));
+    if (!S.wells.some(x => x.id === scope)) scope = w0.id;
+    if (S.wells.filter(hasPerfs).length > 1) sel.appendChild(h('option', {value:'*'}, 'Toate sondele cu perforaturi'));
+    sel.value = scope; sel.addEventListener('change', () => { scope = sel.value; draw(); });
+    box.appendChild(h('div', {class:'row'}, sel, h('span', {class:'hint'}, 'Adâncimile sunt în MD. „Net” numără o singură dată zona reperforată.')));
+    const R = rowsOf(), multi = scope === '*';
+    const tb = h('tbody');
+    if (!R.length) tb.appendChild(h('tr', {}, h('td', {colspan:11, class:'ro'}, 'Nicio perforatură cu top și bază.')));
+    for (const r of R){
+      const tr = h('tr', r.n > 1 ? {style:'background:#fff6e0'} : {});
+      r.cells.forEach((c, i) => { if (i === 0 && !multi) return; tr.appendChild(h('td', {class:'ro', style:typeof c === 'number' && i > 1 ? 'text-align:right' : 'text-align:left'}, typeof c === 'number' ? (i === 1 ? String(c) : fmt(c, 2)) : String(c))); });
+      tr.appendChild(h('td', {}, h('button', {class:'btn small', type:'button', title:'Adaugă o perforatură propusă peste acest interval', onclick:() => { if (r.w !== W()) setActive(r.w); closeAllPerfTable(); dlgPerfs({stare:'propus', tip:'rep', top:r.p.top, bot:r.p.bot}); }}, '↻ Reperforează')));
+      tb.appendChild(tr);
+    }
+    const heads = (multi ? HEAD : HEAD.slice(1)).concat(['']);
+    box.appendChild(h('div', {class:'etwrap', style:'max-height:52vh'}, h('table', {class:'etable'}, h('thead', {}, h('tr', {}, heads.map(x => h('th', {}, x)))), tb)));
+    box.appendChild(h('div', {class:'msg info', style:'margin-top:8px', html:sumTxt() || '—'}));
+  };
+  let dlg;
+  const closeAllPerfTable = () => { if (dlg) dlg.close(); };
+  const tsv = () => HEAD.join('\t') + '\r\n' + rowsOf().map(r => r.cells.map(c => typeof c === 'number' ? numIn(Math.round(c * 100) / 100) : String(c).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\r\n');
+  draw();
+  dlg = modal({title:'Perforaturi — top și bază (MD)', width:1000, body:box, buttons:[
+    {label:'📋 Copiază pentru Excel', left:true, onClick:async () => { try { await navigator.clipboard.writeText(tsv()); toast('Tabel copiat — lipiți în Excel cu Ctrl+V.'); } catch (e){ toast('Browserul nu permite copierea; folosiți „Descarcă .xlsx”.'); } }},
+    {label:'⬇ Descarcă Excel (.xlsx)', left:true, onClick:() => {
+      const rows = rowsOf().map(r => r.cells.map(c => typeof c === 'number' ? Math.round(c * 100) / 100 : c));
+      download(xlsxBlob([{name:'Perforaturi', head:1, rows:[HEAD].concat(rows), widths:[18, 6, 22, 24, 12, 12, 12, 24, 12, 30]}]), 'Perforaturi_' + (scope === '*' ? 'toate_sondele' : safeName(wellsIn()[0].name)) + '.xlsx');
+    }},
+    {label:'↻ Reperforare nouă…', onClick:a => { const w = wellsIn()[0]; a.close(); if (w && w !== W()) setActive(w); dlgPerfs({stare:'propus', tip:'rep'}); }},
+    {label:'✎ Editează perforaturile', onClick:a => { const w = wellsIn()[0]; a.close(); if (w && w !== W()) setActive(w); dlgPerfs(); }},
+    {label:'Închide'}]});
+}
+
 function dlgPerfs(prefill, hlId){
   const w = needWell(); if (!w) return;
   const cols = [
     {k:'stare', l:'Stare', t:'sel', opts:PERF_STARE.map(p => ({v:p.v, l:p.l})), w:170},
+    {k:'tip', l:'Tip', t:'sel', opts:[{v:'', l:'Perforare'}, {v:'rep', l:'Reperforare'}], w:108},
     {k:'top', l:'Top (m MD)', t:'num', w:95}, {k:'bot', l:'Bază (m MD)', t:'num', w:95},
     {k:'gros', l:'Grosime', t:'ro', w:72}, {k:'date', l:'Data', t:'text', w:95, ph:'zz.ll.aaaa'},
     {k:'obiectiv', l:'Obiectiv / strat', t:'text', w:150}, {k:'note', l:'Observații', t:'text'}];
   const sum = h('div', {class:'msg info'}), errBox = h('div');
-  const tb = etable(cols, sortBy(w.perfs, 'top'), {onChange:upd});
+  const tb = etable(cols, sortBy(w.perfs, 'top').map(p => Object.assign({}, p, {tip:p.rep ? 'rep' : ''})), {onChange:upd});
   function upd(){
-    let act = 0, prop = 0, iz = 0;
+    let act = 0, prop = 0, iz = 0; const iv = [];
     for (const tr of tb.tbody.children){
       const t = parseNum(tr.querySelector('[data-k=top]').value), b = parseNum(tr.querySelector('[data-k=bot]').value);
       const g = tr.querySelector('[data-k=gros]'), st = tr.querySelector('[data-k=stare]').value;
-      if (isNum(t) && isNum(b) && b >= t){ g.textContent = fmt(b - t, 2) + ' m'; if (st === 'propus') prop += b - t; else if (st === 'activ') act += b - t; else iz += b - t; } else g.textContent = '';
+      if (isNum(t) && isNum(b) && b >= t){ iv.push({t, b, tr}); g.textContent = fmt(b - t, 2) + ' m'; if (st === 'propus') prop += b - t; else if (st === 'activ') act += b - t; else iz += b - t; } else g.textContent = '';
     }
-    sum.innerHTML = `Total executat activ: <b>${fmt(act, 2)} m</b> &nbsp;·&nbsp; executat izolat / abandonat: <b>${fmt(iz, 2)} m</b> &nbsp;·&nbsp; propus: <b>${fmt(prop, 2)} m</b>`;
+    let nOv = 0; iv.forEach(x => { const o = iv.some(y => y !== x && Math.min(x.b, y.b) - Math.max(x.t, y.t) > 1e-9); x.tr.style.background = o ? '#fff6e0' : ''; if (o) nOv++; });
+    sum.innerHTML = `Total executat activ: <b>${fmt(act, 2)} m</b> &nbsp;·&nbsp; executat izolat / abandonat: <b>${fmt(iz, 2)} m</b> &nbsp;·&nbsp; propus: <b>${fmt(prop, 2)} m</b>` +
+      (nOv ? `<br>↻ ${nOv} intervale se suprapun (zonă perforată de mai multe ori) — sunt permise; pe grafic apar în benzi paralele, marcate R1, R2… (Tip = Reperforare) sau ×2, ×3… (suprapuse fără marcaj).` : '');
   }
   const body = h('div', {},
     h('div', {class:'row'}, h('button', {class:'btn small', type:'button', onclick:() => tb.addRow({stare:'propus'}, true)}, '+ Perforatură propusă'),
       h('button', {class:'btn small', type:'button', onclick:() => tb.addRow({stare:'activ'}, true)}, '+ Perforatură executată (veche)'),
+      h('button', {class:'btn small', type:'button', title:'Adaugă o perforatură propusă care se suprapune peste una existentă (completați topul și baza)', onclick:() => tb.addRow({stare:'propus', tip:'rep'}, true)}, '↻ + Reperforare'),
       h('span', {class:'hint'}, 'Puteți lipi din Excel (Ctrl+V) mai multe rânduri: Stare, Top, Bază, … începând din celula selectată.')),
     tb.el, sum, errBox);
   modal({title:'Perforaturi — ' + w.name, width:1020, body, head:wellSwitch(w, () => dlgPerfs()), buttons:[{label:'Anulează'}, {label:'Aplică', cls:'primary', onClick:a => {
@@ -4072,7 +4172,7 @@ function dlgPerfs(prefill, hlId){
       if (isNum(r.top) && isNum(r.bot) && r.bot < r.top){ errs.push(`Rândul ${r._row}: baza (${fmt(r.bot)}) este deasupra topului (${fmt(r.top)}).`); tb.markBad(r._tr, 'bot'); }
     });
     if (errs.length){ showErrs(errBox, errs); return; }
-    w.perfs = sortBy(rows.map(r => ({id:r.id, stare:r.stare, top:r.top, bot:r.bot, date:r.date, obiectiv:r.obiectiv, note:r.note})), 'top');
+    w.perfs = sortBy(rows.map(r => { const o = {id:r.id, stare:r.stare, top:r.top, bot:r.bot, date:r.date, obiectiv:r.obiectiv, note:r.note}; if (r.tip === 'rep') o.rep = true; return o; }), 'top');
     a.close(); afterEdit();
   }}]});
   if (prefill) tb.addRow(prefill, true);
@@ -7924,6 +8024,10 @@ function dlgHelp(){
 <h4>Markeri în MD, TVD sau TVDSS</h4><ul>
 <li>În <b>Topuri / markeri</b> scrieți adâncimea în oricare din cele trei coloane; celelalte două se calculează din deviație (minimum curvature) și din elevația MR. Se salvează MD. Semnul TVDSS este cel din antetul coloanei (cel ales în Setări).</li>
 <li>TVD / TVDSS cer deviație (sau „Verticală”) în „Deviație și elevații”; TVDSS cere și elevația. Dacă o sondă urcă și atinge de două ori aceeași TVD, se ia prima adâncime și se afișează toate.</li></ul>
+<h4>⛏ Tabel perforaturi și reperforare</h4><ul>
+<li>Dacă sonda are perforaturi, apare butonul <b>⛏</b> lângă 📊 (și în meniul Date sondă). Deschide tabelul: pentru fiecare interval <b>Top și Bază în MD</b>, grosime, stare, tip, obiectiv, dată. Metrajul „net” numără o singură dată zona perforată de mai multe ori. Butoane: copiere pentru Excel, descărcare .xlsx, trecere la editare. Lista „Toate sondele cu perforaturi” apare când sunt mai multe.</li>
+<li><b>Reperforare</b>: într-o zonă deja perforată puteți adăuga alt interval care se suprapune. Moduri: clic dreapta pe o perforatură → „Reperforează acest interval”; selectați un interval cu mouse-ul → „Reperforare pe interval”; în tabel butonul „↻ Reperforează”; în Perforaturi coloana <b>Tip</b> = Reperforare. Suprapunerile nu sunt erori.</li>
+<li>Pe grafic, intervalele suprapuse se desenează în benzi paralele (spre exterior) cu marcajul <b>R1, R2…</b> (reperforare) sau <b>×2, ×3…</b> (suprapunere fără marcaj Tip); în tabel rândurile suprapuse au fundal galben. Cursorul pe o bandă arată trecerea. Proiectele vechi se încarcă neschimbate.</li></ul>
 <h4>│↕ Linia verticală a cursorului</h4><ul>
 <li>Pe lângă linia orizontală, o linie verticală pe toată înălțimea logului urmează cursorul. E activă implicit; se oprește / pornește cu butonul <b>│↕</b>, cu tasta <b>V</b> sau din Setări → Afișare.</li></ul>
 <h4>▦ Tabel topuri (MD / TVD / TVDSS) și export pentru Petrel</h4><ul>
@@ -8524,7 +8628,7 @@ function syncUI(){
   ax.value = ws.length > 1 ? S.axisMode : V.mode;
   $$('[data-need=well]').forEach(b => b.disabled = !w);
   const tp = $('#tplSel'); tp.disabled = !w; tp.value = w && TPL[w.template] ? w.template : 'std';
-  syncScaleUI(); syncFlatSel(); renderWellPanel(); syncUndoUI(); syncGhostBtn(); syncVline(); fitToolbar();
+  syncScaleUI(); syncFlatSel(); renderWellPanel(); syncUndoUI(); syncGhostBtn(); syncVline(); syncPerfBtn(); fitToolbar();
 }
 function fitToolbar(){
   const t = $('#toolbar'); if (!t) return;
@@ -8608,7 +8712,7 @@ const ACTIONS = {
   new:newProject, open:openProject, save:() => saveProject(false), saveas:() => saveProject(true),
   las:() => openImport(), addlas:() => { const w = needWell(); if (w) openImport(null, {targetId:w.id}); }, addwell:() => openImport(null, {addWell:true}), newwell:newEmptyWell,
   undo:() => undo(), redo:() => redo(), wpanel:() => wpToggle(), dev:() => dlgDeviation(), schita:() => $('#fileSchita').click(), png:dlgPNG, lasexp:() => dlgLasExport(), tpls:() => dlgViewTpl(),
-  info:dlgInfo, casing:() => dlgCasing(), perfs:() => dlgPerfs(), comments:() => dlgComments(), tops:() => dlgTops(), zones:() => dlgZones(), salinity:() => dlgSalinity(), swcalc:() => dlgSwCalc(), spnorm:() => dlgSpNorm(), shift:() => openShiftPanel(), calc:() => dlgCalc(), stats:() => dlgStats(), fills:() => { if (needWell()) dlgFills(); }, paper:() => dlgPaper(), litho:() => dlgLitho(), lithoimp:() => lithoPickFile(), topsheet:() => dlgTopsSheet(), devexp:() => dlgDevExport(), vline:() => toggleVline(), dndcurves:() => dlgSettings('dnd'), delwell:deleteWell, licenta:dlgLicenta, ghost:() => toggleGhost(), ctable:dlgCurveTableActive, newcurve:() => dlgNewCurve(), splice:() => dlgSplice(),
+  info:dlgInfo, casing:() => dlgCasing(), perfs:() => dlgPerfs(), comments:() => dlgComments(), tops:() => dlgTops(), zones:() => dlgZones(), salinity:() => dlgSalinity(), swcalc:() => dlgSwCalc(), spnorm:() => dlgSpNorm(), shift:() => openShiftPanel(), calc:() => dlgCalc(), stats:() => dlgStats(), perftab:() => dlgPerfTable(), fills:() => { if (needWell()) dlgFills(); }, paper:() => dlgPaper(), litho:() => dlgLitho(), lithoimp:() => lithoPickFile(), topsheet:() => dlgTopsSheet(), devexp:() => dlgDevExport(), vline:() => toggleVline(), dndcurves:() => dlgSettings('dnd'), delwell:deleteWell, licenta:dlgLicenta, ghost:() => toggleGhost(), ctable:dlgCurveTableActive, newcurve:() => dlgNewCurve(), splice:() => dlgSplice(),
   settings:() => dlgSettings(), help:dlgHelp, zin:() => zoomStep(-1), zout:() => zoomStep(1), fit:fitAll,
   goto:() => { const v = parseNum($('#gotoIn').value); if (isNum(v)) gotoMd(v); else toast('Introduceți o adâncime MD validă.'); }
 };
