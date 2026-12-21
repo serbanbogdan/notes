@@ -1,3 +1,3 @@
 Vreau sa inbunatatim aplicatai de vizulizare loguri cu urmatoarele functii:
-1) daca la sonda exista perforaturie sa am o iconita langa cea de statistici in care sa imi fie arata pentru fiecare interval top si baza perforaturi in MD
-2) daca am zona perforata vrea sa am optiue sa si reperforezz soan deci oprtiuen de perforatrie care sa se suprapuna
+1) Vreau sa am posbilitatea de adauma mai multe trase de tipul paper log daca am ami multe la aceasi adancime sa le pot vizualizate side by side
+2) vreau ca optiuean de Save sa salveze proiectul direct in locul de unde a foast deschis si mai vreau buton separta de download
