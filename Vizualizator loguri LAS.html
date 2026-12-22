@@ -459,7 +459,7 @@ table.etable.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header id="topbar">
-  <div class="brand">Vizualizator loguri LAS<small>ROMGAZ · Serviciul Geologic · v25.0</small></div>
+  <div class="brand">Vizualizator loguri LAS<small>ROMGAZ · Serviciul Geologic · v25.1</small></div>
   <div class="menu" id="mFile"><button class="tb" type="button">Fișier ▾</button><div class="items">
     <button type="button" data-act="new">Proiect nou</button>
     <button type="button" data-act="open">Deschide proiect… <kbd>Ctrl+O</kbd></button>
@@ -7831,9 +7831,13 @@ function suggestName(){
 /* v25: Salvează scrie direct în fișierul din care a fost deschis proiectul; la un proiect nou se alege locul. Descărcarea este o comandă separată. */
 const PROJ_TYPES = [{description:'Proiect loguri (JSON)', accept:{'application/json':['.json']}}], PROJ_PICK = 'vlas-proiect';
 let saveBusy = false;
+/* v25.1: într-o fereastră încorporată în altă pagină (ex. previzualizarea din Claude) browserul interzice scrierea pe disc */
+const EMBEDDED = (() => { try { return window.top !== window.self && !window.top.location.href; } catch (e){ return true; } })();
+const EMB_MSG = 'Programul este deschis într-o previzualizare, unde browserul nu permite scrierea în fișier. Ca să salvați direct în fișierul proiectului, deschideți <b>Vizualizator loguri LAS.html</b> din folder, cu Chrome sau Edge.';
 async function saveProject(saveAs){
   if (!S.wells.length){ toast('Proiectul este gol — nu există nimic de salvat.'); return; }
   if (saveBusy) return;
+  if (EMBEDDED){ downloadProject(EMB_MSG); return; }
   if (!window.showSaveFilePicker){ downloadProject('Browserul acesta nu poate scrie direct în fișier (folosiți Chrome sau Edge).'); return; }
   saveBusy = true;
   try {
@@ -7843,7 +7847,7 @@ async function saveProject(saveAs){
       try { hd = await window.showSaveFilePicker(opt); }
       catch (e){
         if (e && e.name === 'AbortError') return;
-        if (e && e.name === 'SecurityError'){ downloadProject('Aplicația este deschisă într-o previzualizare care nu permite salvarea în fișier — deschideți fișierul HTML direct în Chrome sau Edge.'); return; }
+        if (e && e.name === 'SecurityError'){ downloadProject(EMB_MSG); return; }
         toast('Proiectul NU a fost salvat: ' + esc((e && e.message) || e) + '. Încercați din nou sau folosiți ⬇ Descarcă.', 9000); return;
       }
     }
@@ -7853,7 +7857,9 @@ async function saveProject(saveAs){
       }
       const ws = await hd.createWritable();
       try { await ws.write(projectJSON()); await ws.close(); } catch (e){ try { await ws.abort(); } catch (e2){} throw e; }
-    } catch (e){   // fișierul rămâne cel vechi, proiectul rămâne „nesalvat”; nu se descarcă nimic pe ascuns
+    } catch (e){
+      if (e && e.name === 'SecurityError'){ downloadProject(EMB_MSG); return; }
+      // fișierul rămâne cel vechi, proiectul rămâne „nesalvat”; nu se descarcă nimic pe ascuns
       const gone = e && e.name === 'NotFoundError';
       toast('Proiectul NU a fost salvat în <b>' + esc(hd.name) + '</b>: ' + (gone ? 'fișierul sau folderul a fost mutat, redenumit ori șters' : esc((e && e.message) || e)) + '. Folosiți Fișier → Salvează proiectul ca… sau ⬇ Descarcă.', 10000); return;
     }
@@ -7866,7 +7872,7 @@ function downloadProject(why){
   if (!S.wells.length){ toast('Proiectul este gol — nu există nimic de descărcat.'); return; }
   const name = suggestName(); download(new Blob([projectJSON()], {type:'application/json'}), name);
   if (why){ S.fileName = name; S.dirty = false; updateTitle(); }
-  toast((why ? why + ' Proiectul a fost descărcat' : 'Copie descărcată') + ' ca <b>' + esc(name) + '</b> (în folderul de descărcări).' + (!why && S.dirty ? ' Modificările nu sunt încă salvate în fișierul proiectului (Ctrl+S).' : ''), why ? 8000 : 4500);
+  toast((why ? why + ' Proiectul a fost descărcat' : 'Copie descărcată') + ' ca <b>' + esc(name) + '</b> (în folderul de descărcări).' + (!why && S.dirty ? ' Modificările nu sunt încă salvate în fișierul proiectului (Ctrl+S).' : ''), why ? 14000 : 4500);
 }
 function normalizeWell(o){
   const w = Object.assign(newWell(o.name), o);
@@ -8107,7 +8113,7 @@ function dlgHelp(){
 <li>Butonul <b>📊</b> din bara de scară (sau Date sondă → Statistici; sau clic dreapta după selectarea unui interval cu mouse-ul) deschide statisticile logurilor sondei: N, valori lipsă, minim, P10, P50 (mediana), P90, maxim, medie, abatere standard (de selecție, n − 1) și asimetrie — pe tot logul, pe fereastra afișată, pe un interval manual sau pe o zonă / complex.</li>
 <li><b>Histogramă</b>: număr de clase automat (regula Freedman–Diaconis) sau ales, scară liniară sau logaritmică, curba cumulativă (%) și reperele P10 / P50 / medie / P90; pentru o curbă discretă — frecvența fiecărui cod, cu culorile șablonului. <b>Crossplot</b>: X–Y cu axe liniare sau logaritmice, colorare după a treia curbă, coeficientul de corelație r, R² și dreapta de regresie. Tabelul se exportă în CSV (Excel).</li></ul>
 <h4>Salvare</h4><ul>
-<li><b>Ctrl+S</b> sau <b>💾 Salvează</b> scrie proiectul <b>direct în fișierul din care a fost deschis</b> (cu Deschide proiect sau tras în fereastră); la un proiect nou alegeți folderul și numele, apoi se salvează tot acolo. La prima salvare browserul poate cere permisiunea de a modifica fișierul. <b>Salvează proiectul ca…</b> (Ctrl+Shift+S) alege alt loc. <b>⬇ Descarcă</b> pune o copie în folderul de descărcări, fără să schimbe fișierul proiectului. Scrierea directă merge în Chrome și Edge; în Firefox, Salvează descarcă fișierul.</li>
+<li><b>Ctrl+S</b> sau <b>💾 Salvează</b> scrie proiectul <b>direct în fișierul din care a fost deschis</b> (cu Deschide proiect sau tras în fereastră); la un proiect nou alegeți folderul și numele, apoi se salvează tot acolo. La prima salvare browserul poate cere permisiunea de a modifica fișierul. <b>Salvează proiectul ca…</b> (Ctrl+Shift+S) alege alt loc. <b>⬇ Descarcă</b> pune o copie în folderul de descărcări, fără să schimbe fișierul proiectului. Scrierea directă merge în Chrome și Edge; în Firefox sau într-o previzualizare (ex. fereastra Claude), Salvează descarcă fișierul.</li>
 <li>Proiectul (.json) cuprinde <b>toate sondele</b>: logurile, deviația, coloanele, perforaturile, comentariile, markerii, setările, sondele afișate, ordinea lor și alinierea (flatten). </li>
 <li><b>↶ Undo</b> (Ctrl+Z) anulează ultima modificare a datelor sau setărilor (încărcări, editări, calcule, ștergerea unei sonde, curbe ascunse, lățimi de trase…), pas cu pas (până la 60); <b>↷</b> (Ctrl+Y) o reface. Afișarea (sondele afișate, ordinea, flatten, scara) nu se anulează.</li>
 <li>Setări → Valori implicite: salvați limitele / culorile / grosimile preferate pentru proiectele noi.</li>
@@ -8810,6 +8816,7 @@ function initUI(){
   window.addEventListener('beforeunload', e => { if (S.dirty){ e.preventDefault(); e.returnValue = ''; } });
   window.addEventListener('resize', () => { refresh(); });
   initMouse(); initWellPanel();
+  if (EMBEDDED) setTimeout(() => toast(EMB_MSG, 14000), 600);
 }
 /* ======================= v22: trase proprii și dublarea curbelor ======================= */
 const tplKey = w => (w && TPL[w.template]) ? w.template : 'std';
