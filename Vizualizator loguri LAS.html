@@ -230,6 +230,9 @@ table.spn-iv td input{padding:2px 4px}
 .scope label{display:flex;align-items:center;gap:5px;cursor:pointer}
 #flatSel{width:140px}
 .sh{display:none}
+/* v25: bara de sus stă pe un rând — la nevoie se scurtează întâi numele proiectului */
+@media (min-width:1240px){#topbar{flex-wrap:nowrap} #topbar>*{flex-shrink:0} #topbar #projName{flex:0 1 auto;min-width:30px} #topbar .spacer{flex:1 1 0}}
+@media (max-width:1860px){#topbar .xl{display:none}}
 @media (max-width:1760px){#topbar .xl{display:none} #projName{max-width:200px}}
 @media (max-width:1500px){#toolbar .lg{display:none} #toolbar .sh{display:inline} #flatSel{width:104px} #axisSel{max-width:72px} #topbar{gap:4px} #topbar .tb{padding:5px 8px} .brand{margin-right:4px}}
 @media (max-width:1360px){#projName{max-width:110px} .brand small{display:none} #topbar .xs{display:none} .wl select{max-width:150px}}
@@ -456,12 +459,13 @@ table.etable.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header id="topbar">
-  <div class="brand">Vizualizator loguri LAS<small>ROMGAZ · Serviciul Geologic · v24.2</small></div>
+  <div class="brand">Vizualizator loguri LAS<small>ROMGAZ · Serviciul Geologic · v25.0</small></div>
   <div class="menu" id="mFile"><button class="tb" type="button">Fișier ▾</button><div class="items">
     <button type="button" data-act="new">Proiect nou</button>
     <button type="button" data-act="open">Deschide proiect… <kbd>Ctrl+O</kbd></button>
     <button type="button" data-act="save">Salvează proiectul (toate sondele) <kbd>Ctrl+S</kbd></button>
     <button type="button" data-act="saveas">Salvează proiectul ca… <kbd>Ctrl+Shift+S</kbd></button>
+    <button type="button" data-act="dlproj">⬇ Descarcă o copie a proiectului (.json)</button>
     <hr>
     <button type="button" data-act="undo" data-undo="1">↶ Anulează ultima modificare <kbd>Ctrl+Z</kbd></button>
     <button type="button" data-act="redo" data-undo="1">↷ Refă modificarea <kbd>Ctrl+Y</kbd></button>
@@ -517,7 +521,8 @@ table.etable.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
   <button class="tb" type="button" data-act="png" data-need="well" title="Export imagine PNG (sondele afișate)"><span class="xl">Export </span>PNG</button>
   <button class="tb" type="button" data-act="undo" id="bUndo" data-undo="1" title="Anulează ultima modificare (Ctrl+Z)">↶<span class="xl"> Undo</span></button>
   <button class="tb" type="button" data-act="redo" id="bRedo" data-undo="1" title="Refă modificarea anulată (Ctrl+Y)">↷</button>
-  <button class="tb" type="button" data-act="save" title="Salvează proiectul — toate sondele (Ctrl+S)">💾<span class="xs"> Salvează</span></button>
+  <button class="tb" type="button" data-act="save" title="Salvează proiectul — toate sondele — direct în fișierul din care a fost deschis; la un proiect nou alegeți locul (Ctrl+S)">💾<span class="xs"> Salvează</span></button>
+  <button class="tb" type="button" data-act="dlproj" title="Descarcă o copie a proiectului (.json) în folderul de descărcări — fișierul proiectului nu se schimbă">⬇<span class="xl"> Descarcă</span></button>
   <span class="spacer"></span>
   <span id="projName"></span>
   <button class="tb" type="button" data-act="wpanel" id="bWp" title="Panoul cu sondele proiectului (afișare, ordine, sonda activă, corelare)">▤ Sonde</button>
@@ -3518,7 +3523,7 @@ function initMouse(){
       : hit.strip === 'hide' ? 'Scoate sonda ' + hit.w.name + ' din secțiune (rămâne în proiect; o reafișați din panoul „Sonde”)'
       : hit.strip ? 'Clic: sonda activă · dublu-clic: Info sondă și curbe' : hit.depth ? 'Clic: alegeți adâncimea principală (implicită) și a doua coloană'
       : hit.litho ? 'Litolog (cuttings) · dublu-clic: simboluri accesorii, lățime, legendă'
-      : hit.paper ? 'Paper log · dublu-clic: reglare (top, bază, ancore)'
+      : hit.paper ? 'Paper log · dublu-clic: listă, scan nou alături, ordine, reglare'
       : hit.wel ? (wellOff(hit.w, hit.wel.k) ? 'Clic: afișează ' : 'Clic: ascunde ') + hit.wel.l + ' · Ctrl + clic: doar acest element · Shift + clic: în toate sondele afișate'
       : (hit.e.off ? 'Clic: afișează ' : 'Clic: ascunde ') + hit.e.label + ' · Ctrl + clic: doar această curbă pe trasă (încă o dată: toate) · Shift + clic: în toate sondele afișate · clic dreapta: deplasare în adâncime · dublu-clic: setări';
   });
@@ -3747,7 +3752,8 @@ function openCtx(cx, cy, md, hh){
     if (ct && tkind(ct.def) === 'paper'){
       const pl = paperMdUnder(w, ct.def.title, md);
       if (pl) add(`📌 Paper log: punct de ancorare aici (${fmt(md, 2)} m)…`, () => paperAnchorAt(w, pl, md));
-      add('📜 Paper log: reglare top / bază / ancore…', () => pl ? dlgPaperEdit(w, pl, null) : dlgPaper()); sep();
+      add('📜 Paper log: reglare top / bază / ancore…', () => pl ? dlgPaperEdit(w, pl, null) : dlgPaper());
+      add('📜 Paper loguri: adaugă alt scan alături, ordine…', () => dlgPaper()); sep();
     }
     if (ct && tkind(ct.def) === 'curves' && !ct.def.disc){ add(`🎨 Editează umplerile trasei „${ct.def.title}”…`, () => dlgFills(ct.id)); sep(); }
     add(`Comentariu la ${fmt(d, 1)} m`, () => dlgComments({md:d}));
@@ -4099,13 +4105,12 @@ function dlgPerfTable(){
       const P = perfPasses(w);
       sortBy(w.perfs.filter(perfValid), 'top').forEach((p, i) => {
         const n = P.get(p.id) || 1;
-        const dt = topDepths(w, p.top), db = topDepths(w, p.bot), ss = v => isNum(v) ? v : '—';
-        out.push({w, p, n, cells:[w.name, i + 1, perfStareL(p), n > 1 ? (p.rep ? `Reperforare ${n - 1} (trecerea ${n})` : `Suprapusă (trecerea ${n})`) : 'Perforare', p.top, p.bot, ss(dt.tvdss), ss(db.tvdss), p.bot - p.top, p.obiectiv || '', p.date || '', p.note || '']});
+        out.push({w, p, n, cells:[w.name, i + 1, perfStareL(p), n > 1 ? (p.rep ? `Reperforare ${n - 1} (trecerea ${n})` : `Suprapusă (trecerea ${n})`) : 'Perforare', p.top, p.bot, p.bot - p.top, p.obiectiv || '', p.date || '', p.note || '']});
       });
     }
     return out;
   };
-  const HEAD = ['Sonda', 'Nr.', 'Stare', 'Tip', 'Top (m MD)', 'Bază (m MD)', 'Top (m TVDSS)', 'Bază (m TVDSS)', 'Grosime (m MD)', 'Obiectiv / strat', 'Data', 'Observații'];
+  const HEAD = ['Sonda', 'Nr.', 'Stare', 'Tip', 'Top (m MD)', 'Bază (m MD)', 'Grosime (m)', 'Obiectiv / strat', 'Data', 'Observații'];
   const sumTxt = () => wellsIn().map(w => {
     const act = w.perfs.filter(p => p.stare === 'activ' && perfValid(p)), cum = act.reduce((s, p) => s + p.bot - p.top, 0), net = unionLen(act);
     const prop = w.perfs.filter(p => p.stare === 'propus' && perfValid(p));
@@ -4120,7 +4125,7 @@ function dlgPerfTable(){
     box.appendChild(h('div', {class:'row'}, sel, h('span', {class:'hint'}, 'Adâncimile sunt în MD. „Net” numără o singură dată zona reperforată.')));
     const R = rowsOf(), multi = scope === '*';
     const tb = h('tbody');
-    if (!R.length) tb.appendChild(h('tr', {}, h('td', {colspan:12, class:'ro'}, 'Nicio perforatură cu top și bază.')));
+    if (!R.length) tb.appendChild(h('tr', {}, h('td', {colspan:11, class:'ro'}, 'Nicio perforatură cu top și bază.')));
     for (const r of R){
       const tr = h('tr', r.n > 1 ? {style:'background:#fff6e0'} : {});
       r.cells.forEach((c, i) => { if (i === 0 && !multi) return; tr.appendChild(h('td', {class:'ro', style:typeof c === 'number' && i > 1 ? 'text-align:right' : 'text-align:left'}, typeof c === 'number' ? (i === 1 ? String(c) : fmt(c, 2)) : String(c))); });
@@ -4129,19 +4134,17 @@ function dlgPerfTable(){
     }
     const heads = (multi ? HEAD : HEAD.slice(1)).concat(['']);
     box.appendChild(h('div', {class:'etwrap', style:'max-height:52vh'}, h('table', {class:'etable'}, h('thead', {}, h('tr', {}, heads.map(x => h('th', {}, x)))), tb)));
-    const miss = wellsIn().map(w => !trajOf(w) ? `${w.name}: fără deviație (TVDSS indisponibil; pentru sondă verticală alegeți „verticală” în Deviație și elevații)` : !isNum(mrOf(w)) ? `${w.name}: lipsește elevația MR (TVDSS indisponibil)` : null).filter(Boolean);
     box.appendChild(h('div', {class:'msg info', style:'margin-top:8px', html:sumTxt() || '—'}));
-    box.appendChild(h('div', {class:'hint', style:'margin-top:4px', html:(miss.length ? esc(miss.join(' · ')) + '. ' : '') + 'TVDSS: ' + (S.settings.display.tvdssNeg ? 'negativ sub nivelul mării' : 'pozitiv în jos') + ' (Setări → Afișare).'}));
   };
   let dlg;
   const closeAllPerfTable = () => { if (dlg) dlg.close(); };
-  const tsv = () => HEAD.join('\t') + '\r\n' + rowsOf().map(r => r.cells.map(c => typeof c === 'number' ? numIn(Math.round(c * 100) / 100) : (c === '—' ? '' : String(c).replace(/[\t\r\n]+/g, ' '))).join('\t')).join('\r\n');
+  const tsv = () => HEAD.join('\t') + '\r\n' + rowsOf().map(r => r.cells.map(c => typeof c === 'number' ? numIn(Math.round(c * 100) / 100) : String(c).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\r\n');
   draw();
   dlg = modal({title:'Perforaturi — top și bază (MD)', width:1000, body:box, buttons:[
     {label:'📋 Copiază pentru Excel', left:true, onClick:async () => { try { await navigator.clipboard.writeText(tsv()); toast('Tabel copiat — lipiți în Excel cu Ctrl+V.'); } catch (e){ toast('Browserul nu permite copierea; folosiți „Descarcă .xlsx”.'); } }},
     {label:'⬇ Descarcă Excel (.xlsx)', left:true, onClick:() => {
-      const rows = rowsOf().map(r => r.cells.map(c => typeof c === 'number' ? Math.round(c * 100) / 100 : (c === '—' ? '' : c)));
-      download(xlsxBlob([{name:'Perforaturi', head:1, rows:[HEAD].concat(rows), widths:[18, 6, 22, 24, 12, 12, 14, 14, 12, 24, 12, 30]}]), 'Perforaturi_' + (scope === '*' ? 'toate_sondele' : safeName(wellsIn()[0].name)) + '.xlsx');
+      const rows = rowsOf().map(r => r.cells.map(c => typeof c === 'number' ? Math.round(c * 100) / 100 : c));
+      download(xlsxBlob([{name:'Perforaturi', head:1, rows:[HEAD].concat(rows), widths:[18, 6, 22, 24, 12, 12, 12, 24, 12, 30]}]), 'Perforaturi_' + (scope === '*' ? 'toate_sondele' : safeName(wellsIn()[0].name)) + '.xlsx');
     }},
     {label:'↻ Reperforare nouă…', onClick:a => { const w = wellsIn()[0]; a.close(); if (w && w !== W()) setActive(w); dlgPerfs({stare:'propus', tip:'rep'}); }},
     {label:'✎ Editează perforaturile', onClick:a => { const w = wellsIn()[0]; a.close(); if (w && w !== W()) setActive(w); dlgPerfs(); }},
@@ -7825,18 +7828,45 @@ function suggestName(){
   const w = S.wells[0]; const d = new Date(), p = n => String(n).padStart(2, '0');
   return `Proiect_loguri_${safeName(S.wells.length === 1 && w ? w.name : 'sonde')}_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.json`;
 }
+/* v25: Salvează scrie direct în fișierul din care a fost deschis proiectul; la un proiect nou se alege locul. Descărcarea este o comandă separată. */
+const PROJ_TYPES = [{description:'Proiect loguri (JSON)', accept:{'application/json':['.json']}}], PROJ_PICK = 'vlas-proiect';
+let saveBusy = false;
 async function saveProject(saveAs){
   if (!S.wells.length){ toast('Proiectul este gol — nu există nimic de salvat.'); return; }
-  const txt = projectJSON();
-  if (window.showSaveFilePicker){
+  if (saveBusy) return;
+  if (!window.showSaveFilePicker){ downloadProject('Browserul acesta nu poate scrie direct în fișier (folosiți Chrome sau Edge).'); return; }
+  saveBusy = true;
+  try {
+    let hd = saveAs ? null : S.fileHandle; const inPlace = !!hd;
+    if (!hd){
+      const opt = {suggestedName:suggestName(), types:PROJ_TYPES, id:PROJ_PICK}; if (S.fileHandle) opt.startIn = S.fileHandle;
+      try { hd = await window.showSaveFilePicker(opt); }
+      catch (e){
+        if (e && e.name === 'AbortError') return;
+        if (e && e.name === 'SecurityError'){ downloadProject('Aplicația este deschisă într-o previzualizare care nu permite salvarea în fișier — deschideți fișierul HTML direct în Chrome sau Edge.'); return; }
+        toast('Proiectul NU a fost salvat: ' + esc((e && e.message) || e) + '. Încercați din nou sau folosiți ⬇ Descarcă.', 9000); return;
+      }
+    }
     try {
-      if (!S.fileHandle || saveAs) S.fileHandle = await window.showSaveFilePicker({suggestedName:suggestName(), types:[{description:'Proiect loguri (JSON)', accept:{'application/json':['.json']}}]});
-      const ws = await S.fileHandle.createWritable(); await ws.write(txt); await ws.close();
-      S.fileName = S.fileHandle.name; S.dirty = false; updateTitle(); toast('Proiect salvat: <b>' + esc(S.fileName) + '</b>'); return;
-    } catch (e){ if (e && e.name === 'AbortError') return; S.fileHandle = null; }
-  }
-  const name = suggestName(); download(new Blob([txt], {type:'application/json'}), name);
-  S.fileName = name; S.dirty = false; updateTitle(); toast('Proiectul a fost descărcat ca <b>' + esc(name) + '</b> (în folderul de descărcări).');
+      if (hd.queryPermission && (await hd.queryPermission({mode:'readwrite'})) !== 'granted' && (await hd.requestPermission({mode:'readwrite'})) !== 'granted'){
+        toast('Proiectul NU a fost salvat: browserul nu are voie să scrie în <b>' + esc(hd.name) + '</b>. Apăsați din nou Salvează și alegeți „Salvați modificările” / „Permiteți”.', 9000); return;
+      }
+      const ws = await hd.createWritable();
+      try { await ws.write(projectJSON()); await ws.close(); } catch (e){ try { await ws.abort(); } catch (e2){} throw e; }
+    } catch (e){   // fișierul rămâne cel vechi, proiectul rămâne „nesalvat”; nu se descarcă nimic pe ascuns
+      const gone = e && e.name === 'NotFoundError';
+      toast('Proiectul NU a fost salvat în <b>' + esc(hd.name) + '</b>: ' + (gone ? 'fișierul sau folderul a fost mutat, redenumit ori șters' : esc((e && e.message) || e)) + '. Folosiți Fișier → Salvează proiectul ca… sau ⬇ Descarcă.', 10000); return;
+    }
+    S.fileHandle = hd; S.fileName = hd.name; S.dirty = false; updateTitle();
+    toast('Proiect salvat ' + (inPlace ? 'în fișierul lui: ' : 'în: ') + '<b>' + esc(hd.name) + '</b>');
+  } finally { saveBusy = false; }
+}
+/* o copie în folderul de descărcări; proiectul rămâne legat de fișierul lui. why = Salvează nu e posibil în acest browser */
+function downloadProject(why){
+  if (!S.wells.length){ toast('Proiectul este gol — nu există nimic de descărcat.'); return; }
+  const name = suggestName(); download(new Blob([projectJSON()], {type:'application/json'}), name);
+  if (why){ S.fileName = name; S.dirty = false; updateTitle(); }
+  toast((why ? why + ' Proiectul a fost descărcat' : 'Copie descărcată') + ' ca <b>' + esc(name) + '</b> (în folderul de descărcări).' + (!why && S.dirty ? ' Modificările nu sunt încă salvate în fișierul proiectului (Ctrl+S).' : ''), why ? 8000 : 4500);
 }
 function normalizeWell(o){
   const w = Object.assign(newWell(o.name), o);
@@ -7895,7 +7925,7 @@ async function openProject(){
   if (S.dirty && !(await askConfirm('Există modificări nesalvate. Deschideți alt proiect fără să le salvați?', 'Deschide', true))) return;
   if (window.showOpenFilePicker){
     try {
-      const [hd] = await window.showOpenFilePicker({types:[{description:'Proiect loguri (JSON)', accept:{'application/json':['.json']}}]});
+      const [hd] = await window.showOpenFilePicker({types:PROJ_TYPES, id:PROJ_PICK});
       const f = await hd.getFile(); loadProjectObj(JSON.parse(await readFileText(f)), f.name, hd); return;
     } catch (e){ if (e && e.name === 'AbortError') return; if (e instanceof SyntaxError){ toast('Fișierul JSON este deteriorat: ' + esc(e.message)); return; } }
   }
@@ -8023,9 +8053,10 @@ function dlgHelp(){
 <li><b>Curbe discrete (ca facies în Petrel)</b>: în „Trase și curbe”, lista de sub o curbă alege „discretă: Facies” (sau alt șablon) — curba se desenează ca benzi colorate după cod (0, 1, 2 …) în trasa „Facies / discrete”, cu mostrele de culoare în antet. Șabloanele (cod → culoare → denumire) se modifică în Setări → „Șabloane discrete”: coduri noi, culori, denumiri, șabloane noi sau duplicate. Valorile se rotunjesc la cel mai apropiat întreg; un cod lipsă din șablon apare hașurat gri. Exemplu de curbă de facies din calculator: <code>FAC = IF(SP_N &lt; 50, 1, 0)</code>.</li>
 <li><b>🎨 Editează umplerile (margine ↔ log, log ↔ log)</b> — butonul 🎨 de lângă 👻, meniul Date sondă sau clic dreapta pe o trasă. Fereastra stă în dreapta (se mută de titlu), iar logul se schimbă pe loc. 1) alegeți trasa; 2) un clic adaugă umplerea: „⟵ margine”, „margine ⟶”, „valoare fixă” sau „↔ altă curbă”; 3) la fiecare umplere alegeți capetele „între … și …”, ce se colorează (tot spațiul sau doar unde prima curbă e la stânga / la dreapta), culoarea, opacitatea, modelul (plin / hașurat / puncte), eticheta din antet și ordinea (▲ ▼). „⇶ Toată succesiunea” creează margine → curba 1 → curba 2 → … → margine; „↺ Din fabrică” revine la umplerile implicite. Între curbe din fișiere LAS diferite, a doua se interpolează pe adâncimile primei. „Anulează” renunță la toate modificările din fereastră.</li></ul>
 <h4>📜 Paper log — diagrafie scanată de pe hârtie (Date sondă → Paper log)</h4><ul>
-<li>„＋ Adaugă scan” primește o imagine JPG, PNG, WEBP, GIF sau BMP (un PDF sau TIFF se salvează mai întâi ca imagine). Dați numele trasei, <b>Top</b> și <b>Bază</b> în m MD, apoi trageți linia verde și linia roșie pe rândurile din scan care au aceste adâncimi. Liniile punctate verticale taie marginile; „↻ Rotește 90°” îndreaptă un scan culcat.</li>
+<li>„＋ Adaugă scanuri” primește una sau mai multe imagini JPG, PNG, WEBP, GIF sau BMP (un PDF sau TIFF se salvează mai întâi ca imagine). Dați numele trasei, <b>Top</b> și <b>Bază</b> în m MD, apoi trageți linia verde și linia roșie pe rândurile din scan care au aceste adâncimi. Liniile punctate verticale taie marginile; „↻ Rotește 90°” îndreaptă un scan culcat.</li>
 <li><b>Puncte de ancorare</b>: dacă hârtia e întinsă neuniform, legați un rând din scan de adâncimea lui reală (în fereastră: „＋ Punct de ancorare”; pe log: clic dreapta pe trasă). Scanul se întinde separat între ancore.</li>
-<li><b>Corelare</b>: scanul urmează adâncimea și scara logului (și axele TVD / TVDSS), iar topurile îl traversează. <b>Shift + trage</b> pe trasă îl mută în sus / jos (Ctrl+Z anulează); marginea trasei se trage pentru lățime; dublu-clic pe antet = reglare. Pagini ale aceleiași diagrafii cu același nume de trasă apar în aceeași coloană.</li>
+<li><b>Corelare</b>: scanul urmează adâncimea și scara logului (și axele TVD / TVDSS), iar topurile îl traversează. <b>Shift + trage</b> pe trasă îl mută în sus / jos (Ctrl+Z anulează); marginea trasei se trage pentru lățime; dublu-clic pe antet = lista scanurilor.</li>
+<li><b>Mai multe paper loguri alături</b>: fiecare scan nou primește propria trasă, lângă cele existente, pe aceeași scară de adâncime — diagrafii diferite de la aceeași adâncime se văd una lângă alta. Fiecare trasă are lățimea, vizibilitatea și deplasarea ei; <b>◀ ▶</b> din listă schimbă ordinea. Pentru paginile succesive ale aceleiași diagrafii alegeți „în aceeași coloană cu…”. Dacă două scanuri se acoperă în aceeași coloană (și în proiecte mai vechi), <b>⇆ Pune alături</b> le separă.</li>
 <li>Imaginea se salvează în fișierul de proiect, care devine mai mare.</li></ul>
 <h4>▤ Litolog — coloana „Cuttings” din procente (Date sondă → Litolog, butonul ▤)</h4><ul>
 <li><b>Încărcare</b>: un tabel Excel (.xlsx) sau CSV cu o coloană de adâncime (Depth) și câte o coloană pentru fiecare litologie, în procente. Se alege din meniu sau se trage peste aplicație. În fereastră verificați ce înseamnă fiecare coloană (se recunosc numele din legendă: Claystone (Calcareous), Sand (Medium), Tuff…).</li>
@@ -8037,7 +8068,7 @@ function dlgHelp(){
 <li>În <b>Topuri / markeri</b> scrieți adâncimea în oricare din cele trei coloane; celelalte două se calculează din deviație (minimum curvature) și din elevația MR. Se salvează MD. Semnul TVDSS este cel din antetul coloanei (cel ales în Setări).</li>
 <li>TVD / TVDSS cer deviație (sau „Verticală”) în „Deviație și elevații”; TVDSS cere și elevația. Dacă o sondă urcă și atinge de două ori aceeași TVD, se ia prima adâncime și se afișează toate.</li></ul>
 <h4>⛏ Tabel perforaturi și reperforare</h4><ul>
-<li>Dacă sonda are perforaturi, apare butonul cu simbolul de perforatură lângă 📊 (și în meniul Date sondă). Deschide tabelul: pentru fiecare interval <b>Top și Bază în MD</b>, grosime, stare, tip, obiectiv, dată. Metrajul „net” numără o singură dată zona perforată de mai multe ori. Se afișează și <b>TVDSS</b> pentru top și bază (din deviație și elevația MR; convenția de semn din Setări → Afișare). Butoane: copiere pentru Excel, descărcare .xlsx, trecere la editare. Lista „Toate sondele cu perforaturi” apare când sunt mai multe.</li>
+<li>Dacă sonda are perforaturi, apare butonul cu simbolul de perforatură lângă 📊 (și în meniul Date sondă). Deschide tabelul: pentru fiecare interval <b>Top și Bază în MD</b>, grosime, stare, tip, obiectiv, dată. Metrajul „net” numără o singură dată zona perforată de mai multe ori. Butoane: copiere pentru Excel, descărcare .xlsx, trecere la editare. Lista „Toate sondele cu perforaturi” apare când sunt mai multe.</li>
 <li><b>Reperforare</b>: într-o zonă deja perforată puteți adăuga alt interval care se suprapune. Moduri: clic dreapta pe o perforatură → „Reperforează acest interval”; selectați un interval cu mouse-ul → „Reperforare pe interval”; în tabel butonul „↻ Reperforează”; în Perforaturi coloana <b>Tip</b> = Reperforare. Suprapunerile nu sunt erori.</li>
 <li>Pe trasa Sondă, lângă fiecare interval se scriu <b>top și bază (MD)</b> (se oprește din Setări → Afișare). Pe grafic, intervalele suprapuse se desenează în benzi paralele (spre exterior) cu marcajul <b>R1, R2…</b> (reperforare) sau <b>×2, ×3…</b> (suprapunere fără marcaj Tip); în tabel rândurile suprapuse au fundal galben. Cursorul pe o bandă arată trecerea. Proiectele vechi se încarcă neschimbate.</li></ul>
 <h4>│↕ Linia verticală a cursorului</h4><ul>
@@ -8076,7 +8107,8 @@ function dlgHelp(){
 <li>Butonul <b>📊</b> din bara de scară (sau Date sondă → Statistici; sau clic dreapta după selectarea unui interval cu mouse-ul) deschide statisticile logurilor sondei: N, valori lipsă, minim, P10, P50 (mediana), P90, maxim, medie, abatere standard (de selecție, n − 1) și asimetrie — pe tot logul, pe fereastra afișată, pe un interval manual sau pe o zonă / complex.</li>
 <li><b>Histogramă</b>: număr de clase automat (regula Freedman–Diaconis) sau ales, scară liniară sau logaritmică, curba cumulativă (%) și reperele P10 / P50 / medie / P90; pentru o curbă discretă — frecvența fiecărui cod, cu culorile șablonului. <b>Crossplot</b>: X–Y cu axe liniare sau logaritmice, colorare după a treia curbă, coeficientul de corelație r, R² și dreapta de regresie. Tabelul se exportă în CSV (Excel).</li></ul>
 <h4>Salvare</h4><ul>
-<li><b>Ctrl+S</b> sau <b>💾 Salvează</b> din bara de sus salvează proiectul (.json) cu <b>toate sondele</b>: logurile, deviația, coloanele, perforaturile, comentariile, markerii, setările, sondele afișate, ordinea lor și alinierea (flatten). Se redeschide cu Fișier → Deschide proiect sau trăgând fișierul în fereastră.</li>
+<li><b>Ctrl+S</b> sau <b>💾 Salvează</b> scrie proiectul <b>direct în fișierul din care a fost deschis</b> (cu Deschide proiect sau tras în fereastră); la un proiect nou alegeți folderul și numele, apoi se salvează tot acolo. La prima salvare browserul poate cere permisiunea de a modifica fișierul. <b>Salvează proiectul ca…</b> (Ctrl+Shift+S) alege alt loc. <b>⬇ Descarcă</b> pune o copie în folderul de descărcări, fără să schimbe fișierul proiectului. Scrierea directă merge în Chrome și Edge; în Firefox, Salvează descarcă fișierul.</li>
+<li>Proiectul (.json) cuprinde <b>toate sondele</b>: logurile, deviația, coloanele, perforaturile, comentariile, markerii, setările, sondele afișate, ordinea lor și alinierea (flatten). </li>
 <li><b>↶ Undo</b> (Ctrl+Z) anulează ultima modificare a datelor sau setărilor (încărcări, editări, calcule, ștergerea unei sonde, curbe ascunse, lățimi de trase…), pas cu pas (până la 60); <b>↷</b> (Ctrl+Y) o reface. Afișarea (sondele afișate, ordinea, flatten, scara) nu se anulează.</li>
 <li>Setări → Valori implicite: salvați limitele / culorile / grosimile preferate pentru proiectele noi.</li>
 <li>Export PNG: zona vizibilă, toată sonda sau un interval, la scara curentă.</li>
@@ -8621,7 +8653,7 @@ function wellSwitch(w, reopen){
 function updateTitle(){
   const n = S.fileName || 'Proiect nou';
   document.title = (S.dirty ? '• ' : '') + n + ' — Vizualizator loguri LAS';
-  $('#projName').innerHTML = esc(n) + (S.dirty ? ' <span style="color:#ffd27a">●</span>' : '');
+  $('#projName').title = n; $('#projName').innerHTML = (S.dirty ? '<span style="color:#ffd27a">●</span> ' : '') + esc(n);
   updateStatus();
 }
 function updateWellSel(){
@@ -8693,7 +8725,7 @@ function switchWell(id){
   if (!w.show){ w.show = true; S.activeId = w.id; V.sel = null; markView(); refresh(); scrollWellIntoView(w); return; }
   setActive(w); scrollWellIntoView(w);
 }
-async function handleFiles(files){
+async function handleFiles(files, handles){   // handles: fișierele trase în fereastră își păstrează locul de pe disc (pentru Salvează)
   const las = [], json = [], dev = [], unk = [], xls = [];
   for (const f of files){
     if (/\.las$/i.test(f.name)) las.push(f);
@@ -8711,7 +8743,7 @@ async function handleFiles(files){
     const f = json[0];
     try {
       const obj = JSON.parse(await readFileText(f));
-      if (obj.format === APP_FORMAT){ if (!S.dirty || await askConfirm('Există modificări nesalvate. Deschideți proiectul ' + f.name + '?', 'Deschide', true)) loadProjectObj(obj, f.name); }
+      if (obj.format === APP_FORMAT){ if (!S.dirty || await askConfirm('Există modificări nesalvate. Deschideți proiectul ' + f.name + '?', 'Deschide', true)) loadProjectObj(obj, f.name, handles ? await handles[files.indexOf(f)] : null); }
       else if (obj.format === VTPL_FORMAT) dlgViewTpl(obj);
       else if (obj.casings || obj.perfs || obj.meta) dlgSchita(obj);
       else toast('Fișierul JSON nu este recunoscut (nici proiect, nici Schița sondei).');
@@ -8721,7 +8753,7 @@ async function handleFiles(files){
   if (unk.length) toast('Tip de fișier nerecunoscut: ' + esc(unk.map(f => f.name).join(', ')) + '. Se acceptă .las, proiecte .json, litolog .xlsx și fișiere de deviație (.dev, .txt, .csv).');
 }
 const ACTIONS = {
-  new:newProject, open:openProject, save:() => saveProject(false), saveas:() => saveProject(true),
+  new:newProject, open:openProject, save:() => saveProject(false), saveas:() => saveProject(true), dlproj:() => downloadProject(),
   las:() => openImport(), addlas:() => { const w = needWell(); if (w) openImport(null, {targetId:w.id}); }, addwell:() => openImport(null, {addWell:true}), newwell:newEmptyWell,
   undo:() => undo(), redo:() => redo(), wpanel:() => wpToggle(), dev:() => dlgDeviation(), schita:() => $('#fileSchita').click(), png:dlgPNG, lasexp:() => dlgLasExport(), tpls:() => dlgViewTpl(),
   info:dlgInfo, casing:() => dlgCasing(), perfs:() => dlgPerfs(), comments:() => dlgComments(), tops:() => dlgTops(), zones:() => dlgZones(), salinity:() => dlgSalinity(), swcalc:() => dlgSwCalc(), spnorm:() => dlgSpNorm(), shift:() => openShiftPanel(), calc:() => dlgCalc(), stats:() => dlgStats(), perftab:() => dlgPerfTable(), fills:() => { if (needWell()) dlgFills(); }, paper:() => dlgPaper(), litho:() => dlgLitho(), lithoimp:() => lithoPickFile(), topsheet:() => dlgTopsSheet(), devexp:() => dlgDevExport(), vline:() => toggleVline(), dndcurves:() => dlgSettings('dnd'), delwell:deleteWell, licenta:dlgLicenta, ghost:() => toggleGhost(), ctable:dlgCurveTableActive, newcurve:() => dlgNewCurve(), splice:() => dlgSplice(),
@@ -8759,7 +8791,7 @@ function initUI(){
   window.addEventListener('dragenter', e => { if (!hasFiles(e)) return; dragN++; if (!openModals.length) $('#dropov').style.display = 'flex'; });
   window.addEventListener('dragleave', e => { if (!hasFiles(e)) return; dragN = Math.max(0, dragN - 1); if (!dragN) $('#dropov').style.display = 'none'; });
   window.addEventListener('dragover', e => { if (hasFiles(e)){ e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
-  window.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); dragN = 0; $('#dropov').style.display = 'none'; handleFiles([...e.dataTransfer.files]); });
+  window.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); dragN = 0; $('#dropov').style.display = 'none'; const fi = [...e.dataTransfer.items].filter(x => x.kind === 'file'), fs = [...e.dataTransfer.files]; handleFiles(fs, fi.length === fs.length ? fi.map(x => x.getAsFileSystemHandle ? x.getAsFileSystemHandle().then(hd => hd && hd.kind === 'file' ? hd : null).catch(() => null) : null) : null); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape'){ hideCtx(); if (openModals.length){ openModals[openModals.length - 1].close(); e.preventDefault(); return; } if (V.tdrag){ V.tdrag.tp.md = V.tdrag.md0; V.tdrag = null; V.tdAbort = true; V.tdEnd = performance.now(); render(); return; } if (V.gdrag || V.gsel){ if (V.gdrag && V.gdrag.at0){ V.gdrag.g.at = V.gdrag.at0; if (V.gdrag.kn0) V.gdrag.g.kn = V.gdrag.kn0; } V.gdrag = null; V.gsel = null; render(); return; } if (V.sel){ V.sel = null; drawOverlay(); return; } if (V.ghostMode) toggleGhost(false); return; }
     const k = e.key.toLowerCase();
@@ -9047,6 +9079,29 @@ function fixPaper(w){
     col.pos = ['first', 'depth', 'last'].includes(c.pos) ? c.pos : 'depth';
   }
 }
+/* v25: mai multe paper loguri alături — fiecare trasă (nume) e o coloană; ordinea coloanelor = ordinea primei apariții în w.paper */
+const paperNames = w => [...new Set((w.paper || []).map(p => p.name))];
+function paperFreeName(w, base){
+  const used = new Set(paperNames(w)), b = String(base || 'Paper log').replace(/ \d+$/, '') || 'Paper log';
+  if (!used.has(b)) return b;
+  let i = 2; while (used.has(b + ' ' + i)) i++; return b + ' ' + i;
+}
+/* scanurile din aceeași coloană care se acoperă (peste 10 % din cel mai scurt; paginile succesive se pot suprapune puțin la capete) */
+function paperOverlaps(w, p, name){
+  return (w.paper || []).filter(x => x.id !== p.id && x.name === name && Math.min(x.base, p.base) - Math.max(x.top, p.top) > 0.1 * Math.min(x.base - x.top, p.base - p.top));
+}
+function paperSplit(w, p){   // scoate scanul din coloana comună și îl pune în propria coloană, imediat la dreapta
+  const old = p.name, c0 = paperCol(w, old), rest = w.paper.filter(x => x !== p), i = rest.findIndex(x => x.name === old);
+  if (i < 0) return;
+  p.name = paperFreeName(w, old); rest.splice(i + 1, 0, p); w.paper = rest;
+  const c = paperCol(w, p.name); c.width = c0.width; c.pos = c0.pos; c.visible = true;
+}
+function paperNeighbor(w, name, dir){ const g = paperNames(w).filter(n => paperCol(w, n).pos === paperCol(w, name).pos); return g[g.indexOf(name) + dir]; }
+function paperMove(w, name, dir){
+  const nb = paperNeighbor(w, name, dir); if (nb == null) return;
+  const o = paperNames(w).map(n => n === name ? nb : n === nb ? name : n);
+  w.paper = o.flatMap(n => w.paper.filter(p => p.name === n));
+}
 /* desenarea: imaginea se întinde pe segmente între punctele de ancorare (și la fiecare 5 m când axa este TVD / TVDSS) */
 function drawPaperTrack(ctx, w, t, axTop, H, mode){
   const ppm = pxPerM(), yOf = md => (axisOfMd(w, md, mode) - axTop) * ppm;
@@ -9130,44 +9185,55 @@ function loadImageFile(file){
 function dlgPaper(){
   const w = needWell(); if (!w) return;
   const box = h('div'), errBox = h('div');
-  const fin = h('input', {type:'file', accept:'image/png,image/jpeg,image/webp,image/gif,image/bmp', hidden:true});
+  const fin = h('input', {type:'file', accept:'image/png,image/jpeg,image/webp,image/gif,image/bmp', multiple:true, hidden:true});
   let api = null;
   const draw = () => {
     box.innerHTML = '';
     const tb = h('tbody');
     for (const p of (w.paper || [])){
-      const col = paperCol(w, p.name);
+      const col = paperCol(w, p.name), shared = w.paper.some(x => x !== p && x.name === p.name), over = paperOverlaps(w, p, p.name);
+      const mv = (dir, l, t) => h('button', {class:'btn small', type:'button', title:t, disabled:paperNeighbor(w, p.name, dir) == null, onclick:() => { paperMove(w, p.name, dir); afterEdit(); draw(); }}, l);
       const vis = h('input', {type:'checkbox', checked:col.visible, title:'Afișează trasa'}); vis.addEventListener('change', () => { col.visible = vis.checked; markDirty(); refresh(); });
-      tb.appendChild(h('tr', {}, h('td', {style:'text-align:center'}, vis), h('td', {}, h('b', {}, p.name)), h('td', {}, p.file), h('td', {class:'ro'}, fmt(p.top, 2)), h('td', {class:'ro'}, fmt(p.base, 2)),
+      tb.appendChild(h('tr', {}, h('td', {style:'text-align:center'}, vis), h('td', {style:'white-space:nowrap'}, mv(-1, '◀', 'Mută trasa spre stânga'), ' ', mv(1, '▶', 'Mută trasa spre dreapta')), h('td', {}, h('b', {}, p.name), over.length ? h('div', {style:'color:#c62828;font-size:11px'}, '⚠ suprapus cu ' + over.map(x => x.file || 'alt scan').join(', ')) : null), h('td', {}, p.file), h('td', {class:'ro'}, fmt(p.top, 2)), h('td', {class:'ro'}, fmt(p.base, 2)),
         h('td', {style:'white-space:nowrap'}, h('button', {class:'btn small', type:'button', onclick:() => { api.close(); dlgPaperEdit(w, p, null); }}, '✎ Reglează'), ' ',
+          shared ? h('button', {class:'btn small', type:'button', title:'Scoate scanul din coloana comună și îl pune într-o trasă proprie, alături', onclick:() => { paperSplit(w, p); afterEdit(); draw(); }}, '⇆ Pune alături') : null, shared ? ' ' : null,
           h('button', {class:'btn small danger', type:'button', onclick:async () => { if (!(await askConfirm(`Ștergeți paper logul „${esc(p.name)}” (${esc(p.file)}) din sonda ${esc(w.name)}?`, 'Șterge', true))) return; w.paper = w.paper.filter(x => x !== p); if (!w.paper.some(x => x.name === p.name)) delete w.paperCols[p.name]; afterEdit(); draw(); }}, '✕'))));
     }
-    if (!(w.paper || []).length) tb.appendChild(h('tr', {}, h('td', {colspan:'6', class:'hint', style:'padding:10px'}, 'Sonda nu are încă niciun paper log.')));
-    box.appendChild(h('table', {class:'etable'}, h('thead', {}, h('tr', {}, ['Vizibil', 'Trasă', 'Fișier', 'Top MD (m)', 'Bază MD (m)', ''].map(x => h('th', {}, x)))), tb));
-    box.appendChild(h('div', {class:'row'}, h('button', {class:'btn green', type:'button', onclick:() => fin.click()}, '＋ Adaugă scan (JPG / PNG)…'), fin));
+    if (!(w.paper || []).length) tb.appendChild(h('tr', {}, h('td', {colspan:'7', class:'hint', style:'padding:10px'}, 'Sonda nu are încă niciun paper log.')));
+    box.appendChild(h('table', {class:'etable'}, h('thead', {}, h('tr', {}, ['Vizibil', 'Ordine', 'Trasă', 'Fișier', 'Top MD (m)', 'Bază MD (m)', ''].map(x => h('th', {}, x)))), tb));
+    box.appendChild(h('div', {class:'row'}, h('button', {class:'btn green', type:'button', onclick:() => fin.click()}, '＋ Adaugă scanuri (JPG / PNG, unul sau mai multe)…'), fin));
     box.appendChild(errBox);
-    box.appendChild(h('div', {class:'msg info'}, 'Scanul se potrivește pe adâncime după linia de top și linia de bază pe care le puneți pe imagine (plus puncte de ancorare, dacă hârtia e întinsă neuniform). Pagini ale aceleiași diagrafii: dați-le același nume de trasă. Pe log: Shift + trage pe trasă = mută scanul în adâncime; clic dreapta = punct de ancorare la cursor. Imaginea se salvează în fișierul de proiect (.json), care devine mai mare.'));
+    box.appendChild(h('div', {class:'msg info'}, 'Scanul se potrivește pe adâncime după linia de top și linia de bază pe care le puneți pe imagine (plus puncte de ancorare, dacă hârtia e întinsă neuniform). Fiecare scan nou primește propria trasă, alături de celelalte, deci mai multe diagrafii de la aceeași adâncime se văd una lângă alta (◀ ▶ schimbă ordinea). Pagini succesive ale aceleiași diagrafii: alegeți „în aceeași coloană cu…”. Pe log: Shift + trage pe trasă = mută scanul în adâncime; clic dreapta = punct de ancorare la cursor. Imaginea se salvează în fișierul de proiect (.json), care devine mai mare.'));
   };
   fin.addEventListener('change', async () => {
-    const f = fin.files[0]; fin.value = ''; if (!f) return;
-    try { const im = await loadImageFile(f); api.close(); dlgPaperEdit(w, null, {img:im, file:f.name}); }
-    catch (e){ showErrs(errBox, [e.message]); }
+    const fs = [...fin.files]; fin.value = ''; if (!fs.length) return;
+    try { const im = await loadImageFile(fs[0]); api.close(); dlgPaperEdit(w, null, {img:im, file:fs[0].name, rest:fs.slice(1), i:1, n:fs.length}); }
+    catch (e){ showErrs(errBox, [fs[0].name + ': ' + e.message]); }
   });
   draw();
-  api = modal({title:'Paper log — ' + w.name, width:820, body:box, head:wellSwitch(w, () => dlgPaper()), buttons:[{label:'Închide'}]});
+  api = modal({title:'Paper log — ' + w.name, width:960, body:box, head:wellSwitch(w, () => dlgPaper()), buttons:[{label:'Închide'}]});
 }
 /* reglarea unui scan: liniile de top / bază / ancorare se trag direct pe imagine */
 function dlgPaperEdit(w, item, src){
   const isNew = !item;
   let rot = 0;
-  const p = isNew ? Object.assign({id:uid(), name:(w.paper && w.paper.length) ? w.paper[w.paper.length - 1].name : 'Paper log', file:src.file, top:NaN, base:NaN, f0:0.02, f1:0.98, cl:0, cr:1, alpha:1, ties:[]}, paperTiles(src.img, 0))
+  const p = isNew ? Object.assign({id:uid(), name:paperFreeName(w, 'Paper log'), file:src.file, top:NaN, base:NaN, f0:0.02, f1:0.98, cl:0, cr:1, alpha:1, ties:[]}, paperTiles(src.img, 0))
     : Object.assign(clone(Object.assign({}, item, {tiles:undefined})), {tiles:item.tiles});
   const oldName = isNew ? null : item.name;
-  const col0 = w.paperCols && w.paperCols[p.name];
+  const last = isNew && w.paper && w.paper.length ? w.paper[w.paper.length - 1].name : null;   // scan nou: lângă ultimul, cu aceeași lățime
+  const col0 = w.paperCols && w.paperCols[last || p.name];
   const errBox = h('div'), inner = h('div', {class:'pl-in'}), view = h('div', {class:'pl-view'}, inner), readout = h('div', {class:'pl-read'}, '');
   let zoom = 420, adding = false;
   const mkIn = (v, w2) => h('input', {type:'text', value:v, style:'width:' + (w2 || 90) + 'px'});
-  const fName = h('input', {type:'text', value:p.name, style:'width:100%', list:'plNames'});
+  const fName = h('input', {type:'text', value:p.name, style:'width:100%'});
+  const others = paperNames(w).filter(n => n !== oldName), fCol = h('select', {style:'width:100%'});
+  fCol.appendChild(h('option', {value:''}, isNew ? 'trasă nouă, alături de celelalte' : 'trasa cu numele de mai jos'));
+  others.forEach(n => fCol.appendChild(h('option', {value:'=' + n}, `în aceeași coloană cu „${n}”`)));
+  let ownName = p.name;
+  fCol.addEventListener('change', () => {
+    const n = fCol.value.slice(1); if (!fName.disabled) ownName = fName.value; fName.disabled = !!n; fName.value = n || ownName;
+    if (n){ const c = paperCol(w, n); fPos.value = c.pos; fW.value = String(c.width); }
+  });
   const fTop = mkIn(numIn(p.top)), fBase = mkIn(numIn(p.base));
   const fPos = h('select'); [['depth', 'lângă trasa Adâncime'], ['first', 'prima (stânga)'], ['last', 'ultima (dreapta)']].forEach(([v, l]) => fPos.appendChild(h('option', {value:v}, l))); fPos.value = col0 ? col0.pos : 'depth';
   const fW = mkIn(String(col0 ? col0.width : 240), 70);
@@ -9229,9 +9295,8 @@ function dlgPaperEdit(w, item, src){
     p.ties.push({f, md:Math.round(paperMdAtF(pts, f) * 100) / 100}); adding = false; inner.classList.remove('adding'); showErrs(errBox, []); lines(); drawTies();
   });
   const rotBtn = isNew ? h('button', {class:'btn small', type:'button', onclick:() => { rot = (rot + 90) % 360; Object.assign(p, paperTiles(src.img, rot)); p.f0 = 0.02; p.f1 = 0.98; p.cl = 0; p.cr = 1; p.ties = []; images(); drawTies(); }}, '↻ Rotește 90°') : null;
-  const names = [...new Set((w.paper || []).map(x => x.name))];
   const form = h('div', {class:'pl-form'},
-    h('label', {}, 'Numele trasei', fName), h('datalist', {id:'plNames'}, names.map(n => h('option', {value:n}))),
+    others.length ? h('label', {}, 'Unde se afișează', fCol) : null, h('label', {}, 'Numele trasei', fName),
     h('div', {class:'row'}, h('label', {}, 'Top (m MD)', fTop), h('button', {class:'btn small', type:'button', title:'Mergi la linia de top', onclick:() => jump(p.f0)}, '⌖')),
     h('div', {class:'row'}, h('label', {}, 'Bază (m MD)', fBase), h('button', {class:'btn small', type:'button', title:'Mergi la linia de bază', onclick:() => jump(p.f1)}, '⌖')),
     h('div', {class:'hint'}, 'Trageți liniile verde (TOP) și roșie (BAZĂ) exact pe rândurile din scan care au aceste adâncimi. Liniile punctate verticale taie marginile.'),
@@ -9241,17 +9306,23 @@ function dlgPaperEdit(w, item, src){
     h('label', {}, 'Opacitate', fA), h('label', {}, 'Zoom previzualizare', fZ), readout, errBox);
   images(); drawTies();
   const back = () => setTimeout(dlgPaper, 0);
-  modal({title:(isNew ? 'Paper log nou — ' : 'Reglează paper logul — ') + p.file, width:1120, body:h('div', {class:'pl-grid'}, view, form), buttons:[
+  modal({title:(isNew ? 'Paper log nou' + (src.n > 1 ? ` (${src.i} din ${src.n})` : '') + ' — ' : 'Reglează paper logul — ') + p.file, width:1120, body:h('div', {class:'pl-grid'}, view, form), buttons:[
     {label:'Anulează', onClick:a => { a.close(); if (!isNew) back(); }},
-    {label:isNew ? 'Adaugă pe log' : 'Aplică', cls:'primary', onClick:a => {
-      nextMd();
-      const errs = [], name = fName.value.trim(), width = parseNum(fW.value);
+    {label:isNew ? 'Adaugă pe log' : 'Aplică', cls:'primary', onClick:async a => {
+      nextMd(); let name; const errs = [];
+      name = fName.value.trim(); const width = parseNum(fW.value);
       if (!name) errs.push('Dați un nume trasei.');
+      else if (!fCol.value && others.includes(name)) errs.push(`Există deja o trasă „${name}”. Dați alt nume ca să stea alături sau alegeți „în aceeași coloană cu „${name}””.`);
       if (!isNum(p.top) || !isNum(p.base)) errs.push('Completați Top și Bază (m MD).');
       else if (!(p.base > p.top)) errs.push('Baza trebuie să fie mai adâncă decât topul.');
       else if (!paperValid(paperPts(p))) errs.push('Punctele de ancorare trebuie să crească în adâncime de sus în jos, între top și bază.');
       if (!isNum(width) || width < 40 || width > 1200) errs.push('Lățimea trebuie să fie între 40 și 1200 px.');
       if (errs.length){ showErrs(errBox, errs); return; }
+      const over = name !== oldName ? paperOverlaps(w, p, name) : [];
+      if (over.length){   // aceeași coloană și aceeași adâncime: unul l-ar acoperi pe celălalt
+        const c = await paperAskOverlap(name, over); if (!c || a.closed) return;
+        if (c === 'split') name = paperFreeName(w, name);
+      }
       p.name = name; p.alpha = +fA.value / 100;
       w.paper = w.paper || [];
       if (isNew) w.paper.push(p); else Object.assign(w.paper.find(x => x.id === p.id), p);
@@ -9259,8 +9330,23 @@ function dlgPaperEdit(w, item, src){
       const col = paperCol(w, name); col.width = width; col.pos = fPos.value; col.visible = true;
       p.tiles.forEach(imgOf);
       a.close(); afterEdit();
-      if (isNew) setTimeout(() => { const q = panelOf(w); if (q) scrollToSec(secOfMd(q, p.top), 40); render(); }, 30);
+      if (isNew) setTimeout(() => { const q = panelOf(w); if (q) scrollToSec(secOfMd(q, p.top), 40); render(); paperNext(w, src); }, 30);
     }}]});
+}
+function paperAskOverlap(name, over){
+  return new Promise(res => {
+    let v = null; const pick = x => a => { v = x; a.close(); };
+    modal({title:'Scanuri la aceeași adâncime', width:540, onClose:() => res(v),
+      body:h('div', {style:'line-height:1.45'}, `În coloana „${name}” există deja la această adâncime: ${over.map(x => `${x.file || 'scan'} (${fmt(x.top, 1)} – ${fmt(x.base, 1)} m)`).join(', ')}. În aceeași coloană, un scan îl acoperă pe celălalt.`),
+      buttons:[{label:'Înapoi'}, {label:'Lasă suprapuse', onClick:pick('keep')}, {label:'⇆ Pune alături', cls:'primary', onClick:pick('split')}]});
+  });
+}
+/* mai multe scanuri alese deodată: se reglează pe rând */
+async function paperNext(w, src){
+  const rest = (src && src.rest) || []; if (!rest.length) return;
+  const f = rest[0], nx = {file:f.name, rest:rest.slice(1), i:src.i + 1, n:src.n};
+  try { nx.img = await loadImageFile(f); } catch (e){ toast(esc(f.name) + ': ' + esc(e.message), 7000); return paperNext(w, nx); }
+  dlgPaperEdit(w, null, nx);
 }
 /* meniul de clic dreapta pe o trasă paper log */
 function paperMdUnder(w, name, md){ return (w.paper || []).find(p => p.name === name && md >= p.top && md <= p.base) || null; }
