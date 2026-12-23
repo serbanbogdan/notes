@@ -1,0 +1,14 @@
+﻿JURNAL ORGANIZARE · calculator q8m7n1 · salvat 2026-12-23 13:40:55
+2026-12-23 13:40:43 INFO ──────── PORNIRE NOUĂ ────────
+2026-12-23 13:40:43 INFO Fișier deschis — file://10.11.1.13/bkpdate/Geologic/Serviciul Geologic/Organizare/Organizare echipa.html
+2026-12-23 13:40:43 INFO Browser — Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 | Google Chrome 159, Not/A)Brand 8, Chromium 159
+2026-12-23 13:40:43 INFO Ecran — 1920×911
+2026-12-23 13:40:43 INFO Acces la foldere (showDirectoryPicker) — disponibil
+2026-12-23 13:40:43 INFO Context — securizat: da · în altă pagină (previzualizare): nu · memorie locală: da · IndexedDB: da · criptografie: da
+2026-12-23 13:40:43 INFO Program — versiunea 2.8 din 05.11.2026, cu jurnal de pornire (23.12.2026)
+2026-12-23 13:40:43 INFO Folder ținut minte pe acest calculator — niciunul (trebuie ales)
+2026-12-23 13:40:43 INFO Ecran afișat — folder
+2026-12-23 13:40:45 CLIC alege-folder
+2026-12-23 13:40:45 INFO Se deschide fereastra de alegere a folderului
+2026-12-23 13:40:49 ATENȚIE Folderul nu a fost ales (după 4.1 s; sub 1 s = fereastra probabil blocată de browser sau de politica calculatorului) — AbortError: Failed to execute 'showDirectoryPicker' on 'Window': The user aborted a request. | 
+2026-12-23 13:40:55 INFO Jurnal salvat ca fișier
