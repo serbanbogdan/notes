@@ -5004,10 +5004,15 @@ div.pc { cursor: default; }
     }
     S.accesLipsa = r; return r;
   }
+  function copiazaCaleProgram() {
+    var c = IO.caleaPaginii(); if (!c || !navigator.clipboard) return;
+    navigator.clipboard.writeText(c).then(function () { jp('INFO', 'Calea folderului a fost copiată', c); }, function (e) { jp('ATENȚIE', 'Calea folderului nu a putut fi copiată', e); });
+  }
   async function alegeFolder() {
     var h;
     var t0 = Date.now(); jp('INFO', 'Se deschide fereastra de alegere a folderului');
-    try { h = await IO.alegeFolder(); } catch (e) { jp(e && e.name === 'AbortError' ? 'ATENȚIE' : 'EROARE', 'Folderul nu a fost ales (după ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s; sub 1 s = fereastra probabil blocată de browser sau de politica calculatorului)', e); if (e && e.name === 'AbortError') return; toast('Folderul nu a putut fi deschis: ' + e.message, 'eroare'); return; }
+    copiazaCaleProgram();
+    try { h = await IO.alegeFolder(); } catch (e) { jp(e && e.name === 'AbortError' ? 'ATENȚIE' : 'EROARE', 'Folderul nu a fost ales (după ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s; sub 1 s = fereastra probabil blocată de browser sau de politica calculatorului)', e); if (e && e.name === 'AbortError') { S.ajutorFolder = true; redeseneaza(); return; } toast('Folderul nu a putut fi deschis: ' + e.message, 'eroare'); return; }
     var l = await IO.lista(h).catch(function () { return []; });
     var nume = l.map(function (x) { return x.nume; });
     jp('INFO', 'Folder ales: „' + h.name + '”, ' + nume.length + ' elemente', nume.slice(0, 40).join(' | '));
@@ -5934,6 +5939,7 @@ div.pc { cursor: default; }
         '<h2>Acces la folderele programului</h2><p>Programul lucrează cu folderele de mai jos. Apasă o dată „Acordă accesul” și, la fiecare întrebare a browserului, alege <b>„Permite la fiecare vizită”</b> (Allow on every visit) — după aceea nu mai întreabă și totul funcționează automat.</p><ul class="lista-acces">' + (S.accesLipsa || []).map(function (x) { return '<li><b>' + esc(x.nume) + '</b>' + (x.h ? ' — „' + esc(x.h.name) + '”' : '') + (x.cale ? '<br><code class="cale">' + esc(x.cale) + '</code>' : '') + '<br><span class="nota">' + (x.p === 'neales' ? 'nu a fost ales încă: calea se copiază automat, o lipești (Ctrl+V) în bara de adrese a ferestrei, apoi „Select Folder”' : x.p === 'denied' ? 'acces refuzat anterior' : 'așteaptă confirmarea') + '</span></li>'; }).join('') + '</ul><div class="rand-flex"><button class="btn principal" data-a="permisiune">Acordă accesul</button>' + ((S.accesLipsa || []).some(function (x) { return x.k === 'org'; }) ? '' : '<button class="btn simplu" data-a="fara-acces">Continuă fără ele</button>') + '<button class="btn simplu" data-a="alege-folder">Alege alt folder</button></div>' :
         '<h2>Alege folderul programului</h2><p>Datele echipei stau în <b>folderul în care se află acest fișier</b>. Alege-l o singură dată; programul îl va deschide singur de acum înainte.</p>' +
         (cale ? '<p>Folderul acestui fișier: <code class="cale">' + esc(cale) + '</code><br><span class="nota">În fereastra care se deschide poți lipi calea în bara de adrese, apoi „Selectare folder”.</span></p>' : '') +
+        (S.ajutorFolder ? '<div class="alerta urgent" role="alert"><span class="ic">!</span><span class="text"><b>Folderul nu a fost ales.</b> Apasă din nou „Alege folderul”, apoi:<br>1. în fereastra deschisă apasă <b>Ctrl+L</b>, apoi <b>Ctrl+V</b> (calea este deja copiată) și <b>Enter</b>;<br>2. apasă <b>Select Folder / Selectare folder</b>;<br>3. la întrebarea browserului apasă <b>Edit files / Editare fișiere</b> (sau „Permite”), nu „Anulează”.<br>Dacă tot nu merge, scrie în jurnal (stânga jos) ce vezi pe ecran și apasă „Salvează jurnalul”.</span></div>' : '') +
         '<div><button class="btn principal" data-a="alege-folder">Alege folderul</button></div>') + '</div>';
     } else if (S.etapa === 'login') {
       st += '<h2>Cine ești?</h2><div class="lista-utilizatori" role="group" aria-label="Utilizatori">' + membri().map(function (m) {
